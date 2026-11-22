@@ -44,7 +44,7 @@ const tiers = [
           <div class="card__head"><h3>Consulting</h3><span class="chip">on request</span></div>
           <p class="for">for the whole working perspective, not one tool</p>
           <p>entrosana’s way of working applied to your situation: what is worth automating, what stays with your people, and what the record has to capture for either to be checkable. Delivered with the decision path, so a recommendation can be traced rather than taken on trust.</p>
-          <a class="link" href={href("/request-access/?interest=consulting")}>Ask for consulting</a>
+          <a class="link" href="#consulting">How consulting works</a>
         </article>
       </div>
       <p class="xref small">Looking for learning modules for a class? <a href={href("/modules/")}>They have their own page</a>.</p>
@@ -97,6 +97,43 @@ const tiers = [
         ))}
       </div>
       <p class="xref small">What this site itself processes is on the <a href={href("/privacy/")}>privacy page</a>.</p>
+    </div>
+  </section>
+
+  <!-- Consulting: the procedure in five stages, simplified from the guide «Leitfaden Beratungsablauf» 2.0 -->
+  <section class="section" id="consulting">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Consulting</p>
+        <h2 class="h2">From a concern to a change that works.</h2>
+        <p>We help organisations shape how they communicate, how their work flows and how it is structured: companies, administrations, schools and non-profits of any size. The path is the same every time, in five stages.</p>
+        <p>We shape how you communicate and decide; we do not do either in your place. Every concern keeps a number and a source, proposals are marked as proposals, and personal data stays with you.</p>
+        <div class="actions">
+          <a class="btn btn--ghost" href={href("/request-access/?interest=consulting")}>Ask for consulting</a>
+        </div>
+      </div>
+      <ol class="steps steps--stack">
+        <li>
+          <h3>Clarify</h3>
+          <p>Who gives the mandate, who decides, and what belongs to it. Every concern is written down in its own words; what is out of scope stays listed.</p>
+        </li>
+        <li>
+          <h3>Sort</h3>
+          <p>Each concern is placed with structures, processes or tools, checked against research and practice, and given a first priority.</p>
+        </li>
+        <li>
+          <h3>Choose together</h3>
+          <p>Your project group reads and edits the list, then picks one process to try first.</p>
+        </li>
+        <li>
+          <h3>Plan and propose</h3>
+          <p>The pilot is planned from how it runs today to how it should run. Your management gets one to two pages and decides.</p>
+        </li>
+        <li>
+          <h3>Carry out and evaluate</h3>
+          <p>The pilot runs for a set period with agreed check-ins. Then it is measured, and either adjusted or made the regular way of working.</p>
+        </li>
+      </ol>
     </div>
   </section>
 

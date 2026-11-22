@@ -559,6 +559,15 @@ body:not([data-page="home"]) .band :is(.intro, .evidence li) { color: #c7cbd2; }
     opacity: .8;
   }
 }
+/* stacked variant: the same numbered nodes as one column at every width, number left of the text
+   (the five consulting stages on /service/). It switches the row timeline off again. */
+.steps.steps--stack { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 0; padding-top: 0; }
+.steps.steps--stack::before { content: none; }
+.steps.steps--stack > li { padding: 0 0 0 3.6rem; min-height: 2.4rem; }
+.steps.steps--stack > li::before { top: -.2rem; left: 0; }
+.steps.steps--stack > li:not(:last-child)::after { content: none; }
+.steps.steps--stack p { margin: 0; color: var(--ink-2); max-width: 52ch; }
+@media (max-width: 819.98px) { .split > .steps.steps--stack { margin-top: 1rem; } }   /* stacked split: a little air after the button above */
 
 
 /* ══ SUBPAGE COMPONENTS — measured on entrosana.com 2026-10-16 ═══════════════

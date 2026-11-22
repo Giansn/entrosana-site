@@ -18,7 +18,7 @@ Signature element: the **record illustration** on the home page (`src/components
 
 ## Routes
 - `/`: home (modules and the back office, how we work, the Hub, where we stand)
-- `/service/`: back office (tools, consulting, data boundary, connectors, where it runs `#deploy`, pilot)
+- `/service/`: back office (tools, consulting, data boundary, connectors, where it runs `#deploy`, how consulting works `#consulting`, pilot)
 - `/modules/`: learning modules (first module, three areas, request form; proposals go to the Hub)
 - `/hub/`: the Learning Hub (entrosana.app)
 - `/request-access/`: contact form (`?interest=<id>` preselects; ids in `src/lib/site.ts`); it and the request form on `/modules/` send through `POST /api/contact`

@@ -48,7 +48,7 @@ DATEIEN = [
     ("Seiten", [
         ("pages/index.astro", "Startseite", "/", "Kopf, zwei Dienste, Arbeitsweise, Hub, Stand"),
         ("pages/modules.astro", "Modules", "/modules/", "erstes Modul, drei Bereiche, Anfrage"),
-        ("pages/service.astro", "Back office", "/service/", "Werkzeuge, Datenbild, Anbieter, Betriebsarten, Pilot"),
+        ("pages/service.astro", "Back office", "/service/", "Werkzeuge, Datenbild, Anbieter, Betriebsarten, Beratung, Pilot"),
         ("pages/hub.astro", "Hub", "/hub/", "Aufbau, Rollen, was der Hub tut"),
         ("pages/request-access.astro", "Request access", "/request-access/", "Kontaktseite um das Formular"),
         ("pages/404.astro", "404-Seite", "/404.html", "Text bei unbekannter Adresse"),
