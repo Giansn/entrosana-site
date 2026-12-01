@@ -1,12 +1,12 @@
 ---
 // The German privacy statement at its old address. Once German is published
-// (config: enabledLocales) it lives at /de/privacy/, and this page becomes a
+// (config: enabledLocales, onlyPages) it lives at /de/privacy/, and this page becomes a
 // redirect there; the web server should answer the old address with a 301 as
 // well (nginx on the VPS, see the gap analysis).
 import Legal from "../../views/Legal.astro";
 import { href } from "../../lib/site";
-import { enabledLocales } from "../../i18n/config";
+import { isPublished } from "../../i18n/paths";
 
-if (enabledLocales.includes("de")) return Astro.redirect(href("/de/privacy/"), 301);
+if (isPublished("de", "/privacy/")) return Astro.redirect(href("/de/privacy/"), 301);
 ---
 <Legal page="privacy" lang="de" />

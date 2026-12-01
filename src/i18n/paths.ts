@@ -2,7 +2,7 @@
 // languages sit under their prefix (/de/modules/). Paths here are without the
 // base path; `href()` in lib/site.ts adds it.
 
-import { appLangParam, defaultLocale, enabledLocales, isLocale, type Locale } from "./config";
+import { appLangParam, defaultLocale, enabledLocales, isLocale, onlyPages, type Locale } from "./config";
 import { href, pagePath } from "../lib/site";
 
 /** Language of a request, read from the first path segment. */
@@ -31,14 +31,23 @@ export function isTranslated(path: string): boolean {
   return translated.has(path.split("#")[0]);
 }
 
+/** Whether a page has its own version in `lang` in this build: English always;
+ *  another language once it is published (enabledLocales), the page has a
+ *  [lang] route, and the language is not limited to other pages (onlyPages). */
+export function isPublished(lang: Locale, path: string): boolean {
+  if (lang === defaultLocale) return true;
+  const p = path.split("#")[0];
+  const only = onlyPages[lang];
+  return enabledLocales.includes(lang) && isTranslated(p) && (!only || only.includes(p));
+}
+
 /** Same page in another language: localePath("de", "/modules/") → "/de/modules/".
  *  Pages without a translated version, and languages not yet published, keep
  *  the English path. */
 export function localePath(lang: Locale, path: string): string {
   if (/^(?:[a-z]+:|#|\/\/)/i.test(path)) return path;
   const p = unprefixed(path.startsWith("/") ? path : `/${path}`);
-  const published = lang !== defaultLocale && enabledLocales.includes(lang) && isTranslated(p);
-  return published ? `/${lang}${p}` : p;
+  return lang !== defaultLocale && isPublished(lang, p) ? `/${lang}${p}` : p;
 }
 
 /** Link maker for one page language: to("/modules/") → base path + the
@@ -60,14 +69,16 @@ export function appLink(url: string, lang: Locale): string {
  *  Empty for a page that exists in English only. */
 export function alternatesOf(url: URL): { lang: Locale; path: string }[] {
   const p = unprefixed(pagePath(url));
-  if (!isTranslated(p)) return [];
-  return enabledLocales.map((lang) => ({ lang, path: localePath(lang, p) }));
+  const versions = enabledLocales.filter((lang) => isPublished(lang, p));
+  return versions.length > 1 ? versions.map((lang) => ({ lang, path: localePath(lang, p) })) : [];
 }
 
 /** getStaticPaths for src/pages/[lang]/…: one page per published language
- *  other than English. Empty while only English is enabled, so nothing is built. */
-export function translatedPaths() {
+ *  other than English. Empty while only English is enabled, so nothing is built.
+ *  Astro passes the route ("/[lang]/hub"), which names the page for onlyPages. */
+export function translatedPaths(opts?: { routePattern?: string }) {
+  const page = opts?.routePattern ? (opts.routePattern.replace(/^\/\[lang\]/, "") + "/").replace(/\/+$/, "/") : undefined;
   return enabledLocales
-    .filter((lang) => lang !== defaultLocale)
+    .filter((lang) => lang !== defaultLocale && (!page || isPublished(lang, page)))
     .map((lang) => ({ params: { lang } }));
 }

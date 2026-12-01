@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { enabledLocales, defaultLocale } from "../i18n/config";
-import { localePath } from "../i18n/paths";
+import { isPublished, localePath } from "../i18n/paths";
 
 // One <url> per page in src/pages, so a new page cannot be left out. Kept out:
 // the 404 page; the redirects from the June 2026 version are config, not pages.
@@ -14,7 +14,7 @@ const route = (f: string) => {
   return p.endsWith("/") ? p : `${p}/`;
 };
 // /privacy/de/ turns into a redirect to /de/privacy/ once German is published.
-const moved = enabledLocales.includes("de") ? ["/privacy/de/"] : [];
+const moved = isPublished("de", "/privacy/") ? ["/privacy/de/"] : [];
 const pages = files.filter((f) => !f.startsWith("./[lang]/")).map(route).filter((p) => p !== "/404/" && !moved.includes(p)).sort();
 const translated = new Set(files.filter((f) => f.startsWith("./[lang]/")).map((f) => route(f.slice("./[lang]".length))));
 const others = enabledLocales.filter((l) => l !== defaultLocale);
@@ -23,7 +23,8 @@ export const GET: APIRoute = ({ site }) => {
   const entry = (loc: string, siblings: string) => `  <url><loc>${new URL(loc, site)}</loc>${siblings}</url>`;
   const urls = pages.flatMap((p) => {
     if (!translated.has(p) || others.length === 0) return [entry(p, "")];
-    const versions = enabledLocales.map((l) => ({ l, loc: localePath(l, p) }));
+    const versions = enabledLocales.filter((l) => isPublished(l, p)).map((l) => ({ l, loc: localePath(l, p) }));
+    if (versions.length < 2) return [entry(p, "")];
     const siblings = versions.map((v) => `<xhtml:link rel="alternate" hreflang="${v.l}" href="${new URL(v.loc, site)}"/>`).join("");
     return versions.map((v) => entry(v.loc, siblings));
   }).join("\n");

@@ -7,8 +7,8 @@
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import { href } from "../lib/site";
-import { bindingLegalLocale, defaultLocale, enabledLocales, type Locale } from "../i18n/config";
-import { localePath } from "../i18n/paths";
+import { bindingLegalLocale, defaultLocale, type Locale } from "../i18n/config";
+import { isPublished, localePath } from "../i18n/paths";
 import { translator } from "../i18n/t";
 import { bundle } from "../i18n/legal";
 
@@ -23,7 +23,7 @@ const body = own ?? files[`../legal/${page}.${defaultLocale}.html`];
 // The German privacy text predates the language prefixes: it lives at
 // /privacy/de/ until German is published, then at /de/privacy/ (the old
 // address redirects, src/pages/privacy/de.astro).
-const deLive = enabledLocales.includes("de");
+const deLive = isPublished("de", "/privacy/");
 const versionOf = (l: Locale) => (l === "de" && !deLive ? "/privacy/de/" : localePath(l, "/privacy/"));
 // privacy names the other version in its lede: German on every page but the German one
 const other: Locale = lang === "de" ? "en" : "de";
@@ -34,7 +34,7 @@ const alternate = page === "privacy" && !deLive && (lang === "en" || lang === "d
 // long as that text exists and has an address (German privacy: /privacy/de/
 // until German is published; anything else: once its language is published)
 const bindingText = bindingLegalLocale && files[`../legal/${page}.${bindingLegalLocale}.html`];
-const bindingReachable = bindingLegalLocale && (page === "privacy" || enabledLocales.includes(bindingLegalLocale));
+const bindingReachable = bindingLegalLocale && (page === "privacy" || isPublished(bindingLegalLocale, `/${page}/`));
 const binding = own && bindingText && bindingReachable && lang !== bindingLegalLocale && lang !== defaultLocale ? bindingLegalLocale : null;
 const bindingHref = binding ? href(page === "privacy" ? versionOf(binding) : localePath(binding, `/${page}/`)) : "";
 ---

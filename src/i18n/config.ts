@@ -24,6 +24,12 @@ export const enabledLocales: readonly Locale[] = fromEnv.length
   ? [defaultLocale, ...fromEnv.filter((l) => l !== defaultLocale)]
   : PUBLISHED;
 
+/** Publishing a language page by page: a language listed here gets only these
+ *  pages (English paths, e.g. de: ["/", "/privacy/", "/imprint/"]); its other
+ *  pages are not built, and links from its pages go to the English ones. A
+ *  published language that is not listed gets every translated page. */
+export const onlyPages: Partial<Record<Locale, readonly string[]>> = {};
+
 /** Each language named in itself, as the switcher shows it. */
 export const localeNames: Record<Locale, string> = {
   en: "English",
