@@ -66,7 +66,7 @@ const noindex = import.meta.env.BASE_URL !== "/" || process.env.ASTRO_NOINDEX ==
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     {alternates.length > 1 && ogLocale(lang) && <meta property="og:locale" content={ogLocale(lang)} />}
-    {alternates.length > 1 && alternates.filter((a) => a.lang !== lang && ogLocale(a.lang)).map((a) => <meta property="og:locale:alternate" content={ogLocale(a.lang)} />)}
+    {alternates.length > 1 && ogLocale(lang) && alternates.filter((a) => a.lang !== lang && ogLocale(a.lang)).map((a) => <meta property="og:locale:alternate" content={ogLocale(a.lang)} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={href("/favicon.svg")} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={href("/apple-touch-icon.png")} />

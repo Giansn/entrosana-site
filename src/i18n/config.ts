@@ -56,8 +56,8 @@ export const intlLocales: Record<Locale, string> = {
 /** og:locale per language (Open Graph: language_TERRITORY, ISO 3166 territory).
  *  Latin American Spanish has no such code: «419» is not a territory, and
  *  Facebook's own umbrella code es_LA is outside the standard (LA is Laos).
- *  null: the Spanish pages carry no og:locale and are not listed as
- *  og:locale:alternate; previews still read the page's html lang. */
+ *  null: the Spanish pages carry no og:locale tags at all and are not listed
+ *  as og:locale:alternate elsewhere; previews still read the html lang. */
 export const ogLocales: Record<Locale, string | null> = {
   en: "en_GB",
   de: "de_CH",
