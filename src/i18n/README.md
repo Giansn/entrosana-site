@@ -79,6 +79,7 @@ Then:
 | Switch | Default | Effect |
 |---|---|---|
 | `PUBLISHED` | `["en"]` | languages with pages, switcher, hreflang, sitemap pairs |
+| `onlyPages` | `{}` | publish a language page by page, e.g. `de: ["/", "/privacy/", "/imprint/", "/404/"]` |
 | `HINT` | `false` | one-time hint for visitors whose browser prefers another published language |
 | `appLangParam` | `"lang"` | links to entrosana.app from /de/ and /es/ carry `?lang=de`; `null` turns it off |
 | `bindingLegalLocale` | `"de"` | translated legal texts point to the German one as binding; `null`: no note |
@@ -92,7 +93,8 @@ Add it to `PUBLISHED`. That changes, in one build:
 - the header shows the switcher on every page that exists in more than one language;
 - `hreflang`, `x-default` and `og:locale` go into the head;
 - the sitemap pairs the versions;
-- `/privacy/de/` becomes a redirect page to `/de/privacy/` and leaves the sitemap.
+- `/privacy/de/` becomes a redirect page to `/de/privacy/` and leaves the sitemap (as soon as the
+  German privacy page is published, also under `onlyPages`).
 
 The web server needs two lines as well (301 for the old privacy address, the German 404 page); the
 checklist is in the gap analysis outside this repo.
