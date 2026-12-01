@@ -67,8 +67,7 @@ const bindingHref = binding ? href(page === "privacy" ? versionOf(binding) : loc
       <div class="prose legal" lang={own ? undefined : defaultLocale}>
         {opening && <Fragment set:html={opening} />}
         {opening && (
-          <nav class="toc" aria-labelledby="toc-h">
-            <p class="toc__h" id="toc-h">{t("privacy.toc")}</p>
+          <nav class="toc" aria-label={t("privacy.eyebrow")}>
             <ol>
               {sections.map((x) => <li><a href={`#${x.id}`}>{x.title.replace(/^\d+\.\s*/, "")}</a></li>)}
             </ol>
