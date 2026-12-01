@@ -186,18 +186,16 @@ const doors = [
   }
   .hero .actions { margin-top: 1.9rem; }
 
-  /* facts under the hero = live .chips: plain mono facts separated by space alone */
+  /* facts under the hero, packaged: one compact 2x2 block with the site's seal "›" marker (as on request-access),
+     not four chips spread across the full line; one per line on phones */
   .hero__facts {
     list-style: none; padding: 0; margin: 0;
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 2rem;
+    display: grid; grid-template-columns: repeat(2, max-content); gap: .15rem 2.25rem;
   }
-  @media (min-width: 1000px) { .hero__facts { margin-top: clamp(.9rem, 2vh, 1.35rem); max-width: 28rem; } }
-  /* the facts row may use the full measure: the platform fact is long, and four in one row read as one line */
-  .hero__copy > .hero__facts { max-width: none; }
-  /* below the desktop row the four facts stand two by two, and one per line on phones: no fact left alone by a wrap */
-  @media (max-width: 999.98px) { .hero__facts { display: grid; grid-template-columns: repeat(2, max-content); } }
+  @media (min-width: 1000px) { .hero__facts { margin-top: clamp(.9rem, 2vh, 1.35rem); } }
   @media (max-width: 559.98px) { .hero__facts { grid-template-columns: 1fr; } }
   .hero__facts > li { font-family: var(--font-mono); font-size: var(--step--1); font-weight: 400; line-height: 1.9; color: var(--ink-2); }
+  .hero__facts > li::before { content: "\203A  "; white-space: pre; color: var(--seal); }   /* "› " */
 
   /* live entrance: a 10px rise, no fade, staggered */
   @media (prefers-reduced-motion: no-preference) {

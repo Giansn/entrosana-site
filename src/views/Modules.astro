@@ -71,7 +71,7 @@ const areas = (["social", "nature", "technical"] as const)
           <article class="card area">
             <h3>{a.name}</h3>
             <p class="area__short">{a.short}</p>
-            <p class="for">{a.keys}</p>
+            <p class="for keys">{a.keys.split(" · ").map((k, i) => <>{i > 0 && " · "}<span>{k}</span></>)}</p>
             <Disclosure summary={t("areas.more")} variant="inline">
               <p>{a.body}</p>
             </Disclosure>
