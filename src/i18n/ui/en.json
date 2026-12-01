@@ -29,5 +29,7 @@
   "foot.openSource": "Open source · AGPL-3.0",
   "hint.text": "This page is also available in English.",
   "hint.go": "Read it in English",
-  "hint.dismiss": "Dismiss"
+  "hint.dismiss": "Dismiss",
+  "og.tagline": "Adaptive solutions for educational organisations.",
+  "og.residency": "Swiss/EU data residency by design"
 }

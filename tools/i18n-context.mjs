@@ -33,6 +33,7 @@ export const rules = [
   [/^ui:nav\.menu$/, "menu button on phones (screen-reader label)", null, null],
   [/^ui:theme\./, "theme switch: tooltip / screen-reader label", null, null],
   [/^ui:hint\./, "one-time language hint bar (off by default)", null, "Speaks to readers of YOUR language on a page in another language: name your own language (German: «Diese Seite gibt es auch auf Deutsch.»)."],
+  [/^ui:og\./, "text in the link preview image (og:image, 1200×630)", "x1.2", "After translating, run node tools/og-image.mjs <lang> to draw public/og.<lang>.png."],
   [/^ui:foot\.languages$/, "footer, plain list", null, "The three languages, named in your language."],
   [/^ui:foot\./, "footer", null, null],
   [/:meta\.title$|\.meta\.title$/, "browser tab and search result title (the site adds « | entrosana»)", 55, null],

@@ -1,4 +1,5 @@
 ---
+import { existsSync } from "node:fs";
 import "@fontsource/carlito/latin-400.css";
 import "@fontsource/carlito/latin-700.css";
 import "@fontsource/carlito/latin-ext-400.css";
@@ -35,7 +36,8 @@ const alternates = enabledLocales.length > 1 ? alternatesOf(Astro.url) : [];
 // og:locale (en_GB, de_CH, es_ES) once more than one language is published
 const ogLocale = (l: Locale) => intlLocales[l].replace("-", "_");
 const canonical = new URL(Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/", Astro.site);
-const ogImage = new URL("/og.png", Astro.site);
+// link preview image: public/og.<lang>.png where one exists (tools/og-image.mjs), else the English one
+const ogImage = new URL(lang !== "en" && existsSync(`public/og.${lang}.png`) ? `/og.${lang}.png` : "/og.png", Astro.site);
 // Project-page previews (GitHub Pages under /entrosana-site/) stay out of
 // search results; the canonical origin is indexable.
 // live marks the front page on <body> (home-only button and focus details)
