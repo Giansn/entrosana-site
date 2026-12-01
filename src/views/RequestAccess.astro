@@ -1,0 +1,96 @@
+---
+// Request access: the page in any language (src/pages/request-access.astro
+// for English, src/pages/[lang]/request-access.astro for the others).
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import ContactForm from "../components/islands/ContactForm";
+import { ext, href, interests, MAIL } from "../lib/site";
+import type { Locale } from "../i18n/config";
+import { localePath } from "../i18n/paths";
+import { resolved, translator } from "../i18n/t";
+import { bundle } from "../i18n/request-access";
+import { bundle as form } from "../i18n/form";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = translator(bundle, lang);
+const formText = resolved(form, lang);
+// the mail to info@ names the topic in English, whatever the page language
+const options = interests.map((id) => ({ id, value: form.en[`interest.${id}`], label: formText[`interest.${id}`] }));
+---
+<Layout lang={lang} title={t("meta.title")} description={t("meta.description")}>
+  <PageHero
+    eyebrow={t("hero.eyebrow")}
+    title={t("hero.title")}
+    lede={t("hero.lede")} />
+
+  <section class="section access">
+    <div class="wrap">
+      <div class="access__form">
+        <h2 class="vh">{t("form.heading")}</h2>
+        <ContactForm client:idle interests={options} mail={MAIL} text={formText} />
+        <p class="small muted" set:html={t("form.hubHint_html", { contribute: ext.contribute })} />
+      </div>
+    </div>
+  </section>
+
+  <!-- live: "What to expect" as three pillars on its own band -->
+  <section class="section band">
+    <div class="wrap">
+      <aside class="access__aside" aria-labelledby="expect-h">
+        <p class="eyebrow" id="expect-h">{t("expect.eyebrow")}</p>
+        <ul class="facts">
+          {(["small", "measured", "honest"] as const).map((k) => (
+            <li class="fact"><span class="fact__k">{t(`expect.${k}.k`)}</span><p class="fact__v">{t(`expect.${k}.v`)}</p></li>
+          ))}
+        </ul>
+        <p class="small muted access__mail" set:html={t("expect.mail_html", { mail: MAIL, privacy: href(localePath(lang, "/privacy/")) })} />
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+/* Live: the form stands alone in one 560px column, no card; "What to expect"
+   follows as three pillars on an ink band. */
+.access > .wrap.split { display: block; }
+.access__form {
+  display: block;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.access__form .form { margin-top: 1.5rem; }                       /* 24px */
+
+/* What to expect: live .pillars (works in place, or moved into its own .band section) */
+.access__aside { display: block; margin-top: var(--section); }
+.band .access__aside { margin-top: 0; }
+.access__aside .facts {
+  display: grid;
+  gap: clamp(1rem, .5rem + 2vw, 2rem);                              /* 32px */
+  margin-top: 2.5rem;                                               /* 40px */
+  border: 0;
+  list-style: none;
+}
+@media (min-width: 760px) { .access__aside .facts { grid-template-columns: repeat(3, 1fr); } }
+.access__aside .facts > .fact { display: block; padding: 0; border: 0; }
+.access__aside .facts > .fact > .fact__k {                          /* live .pillar__n */
+  display: block;
+  margin: 0 0 .5rem;                                                /* 8px */
+  font-family: var(--font-mono);
+  font-size: var(--step-0);                                         /* 16.8px */
+  line-height: 1.6;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #fff;
+}
+.access__aside .facts > .fact > .fact__k::before { content: "\203A  "; white-space: pre; color: var(--seal); }   /* "› " */
+:root[data-theme="light"] .access__aside .facts > .fact > .fact__k { color: var(--ink); }
+.access__aside .facts > .fact > .fact__v { margin: 0 0 1rem; max-width: 62ch; color: var(--ink-2); }
+.band .access__aside .facts > .fact > .fact__v { color: #c7cbd2; }
+:root[data-theme="light"] .band .access__aside .facts > .fact > .fact__v { color: var(--ink-2); }
+.access__mail { margin-top: 1rem; font-family: var(--font-mono); font-size: var(--step--1); line-height: 1.6; color: var(--muted); }   /* live p.mono.muted */
+
+</style>

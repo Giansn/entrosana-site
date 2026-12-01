@@ -5,10 +5,18 @@ import StatusLine from "./StatusLine";
 // Request-access form. `?interest=<id>` (from a call to action elsewhere)
 // preselects the topic. Without JS the form still works: it posts to the
 // visitor's mail app (mailto action, plain text).
+// Texts come in the page's language (`text`, from src/i18n/form). The mail to
+// info@ stays English: each topic's `value` is its English label.
 
-interface Props { interests: readonly { id: string; label: string }[]; mail: string }
+import type en from "../../i18n/form/en.json";
 
-export default function ContactForm({ interests, mail }: Props) {
+interface Props {
+  interests: readonly { id: string; value: string; label: string }[];
+  mail: string;
+  text: typeof en;
+}
+
+export default function ContactForm({ interests, mail, text }: Props) {
   const [status, setStatus] = useState<Status>(idle);
   const [busy, setBusy] = useState(false);
   const select = useRef<HTMLSelectElement>(null);
@@ -16,7 +24,7 @@ export default function ContactForm({ interests, mail }: Props) {
   useEffect(() => {
     const want = new URLSearchParams(location.search).get("interest");
     const hit = interests.find((i) => i.id === want);
-    if (hit && select.current) select.current.value = hit.label;
+    if (hit && select.current) select.current.value = hit.value;
   }, []);
 
   const onSubmit = async (e: Event) => {
@@ -24,13 +32,13 @@ export default function ContactForm({ interests, mail }: Props) {
     const form = e.currentTarget as HTMLFormElement;
     const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
     setBusy(true);
-    setStatus({ state: "", parts: ["Sending…"] });
+    setStatus({ state: "", parts: [text.sending] });
     const r = await send({
       name: f.name, email: f.email, org: f.org ?? "", interest: f.interest, msg: f.msg ?? "",
       subject: `Access request: ${f.interest}`,
       body: `Name: ${f.name}\nOrganisation: ${f.org || "—"}\nEmail: ${f.email}\nInterested in: ${f.interest}\n\n${f.msg || ""}`,
       honeypot: f.website ?? "",
-    });
+    }, text);
     setStatus(r.status);
     setBusy(false);
     if (r.sent) form.reset();
@@ -40,40 +48,40 @@ export default function ContactForm({ interests, mail }: Props) {
     <form class="form" action={`mailto:${mail}`} method="post" encType="text/plain" onSubmit={onSubmit}>
       <div class="form__row">
         <label class="field">
-          <span>Name</span>
+          <span>{text.name}</span>
           <input name="name" type="text" autocomplete="name" required />
         </label>
         <label class="field">
-          <span>Email</span>
+          <span>{text.email}</span>
           <input name="email" type="email" autocomplete="email" required />
         </label>
       </div>
       <div class="form__row">
         <label class="field">
-          <span>Organisation <span class="opt">(optional)</span></span>
+          <span>{`${text.org} `}<span class="opt">{text.optional}</span></span>
           <input name="org" type="text" autocomplete="organization" />
         </label>
         <label class="field">
-          <span>Interested in</span>
+          <span>{text.interest}</span>
           <select name="interest" required ref={select}>
-            <option value="" disabled selected>Choose one…</option>
-            {interests.map((i) => <option key={i.id} value={i.label}>{i.label}</option>)}
+            <option value="" disabled selected>{text.choose}</option>
+            {interests.map((i) => <option key={i.id} value={i.value}>{i.label}</option>)}
           </select>
         </label>
       </div>
       <label class="field">
-        <span>Message <span class="opt">(optional)</span></span>
-        <textarea name="msg" rows={5} placeholder="One or two sentences is plenty." />
+        <span>{`${text.message} `}<span class="opt">{text.optional}</span></span>
+        <textarea name="msg" rows={5} placeholder={text.messagePlaceholder} />
       </label>
       {/* honeypot: hidden from people and assistive tech */}
       <div class="vh" aria-hidden="true">
-        <label>Website <input name="website" type="text" tabIndex={-1} autocomplete="off" /></label>
+        <label>{`${text.website} `}<input name="website" type="text" tabIndex={-1} autocomplete="off" /></label>
       </div>
       <div class="form__foot">
-        <button class="btn" type="submit" disabled={busy}>Send request</button>
+        <button class="btn" type="submit" disabled={busy}>{text.send}</button>
         <StatusLine status={status} />
       </div>
-      <p class="small muted">Goes to <a href={`mailto:${mail}`}>{mail}</a>.</p>
+      <p class="small muted">{`${text.goesTo} `}<a href={`mailto:${mail}`}>{mail}</a>.</p>
     </form>
   );
 }

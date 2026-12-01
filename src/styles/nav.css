@@ -171,3 +171,12 @@
   .nav__menu .nav__links > .nav__cta-item { display: block; }
   .nav__menu .nav__link--cta { color: var(--seal); }
 }
+
+/* language switcher: only rendered once a second language is published
+   (src/i18n/config.ts enabledLocales); short codes in the mono face, the
+   current one in the seal colour. Hidden in the narrow bar like the CTA. */
+.nav__langs { display: flex; gap: .6rem; font-family: var(--font-mono); font-size: var(--step--1); }
+.nav__lang { color: var(--muted); text-decoration: none; }
+.nav__lang:hover { color: var(--ink); }
+.nav__lang[aria-current] { color: var(--seal); }
+@media (max-width: 759.98px) { .nav__langs { gap: .45rem; } }

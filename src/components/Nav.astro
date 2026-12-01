@@ -1,16 +1,40 @@
 ---
-// Server side of the header: resolves URLs (base path) and the current page,
-// then hands plain data to the SiteNav island.
+// Server side of the header: resolves URLs (base path, language prefix) and
+// the current page, then hands plain data and the texts in the page's
+// language to the SiteNav island.
 import SiteNav from "./islands/SiteNav";
 import { href, nav, pagePath } from "../lib/site";
+import { enabledLocales, localeNames, type Locale } from "../i18n/config";
+import { alternatesOf, localePath, unprefixed } from "../i18n/paths";
+import { resolved } from "../i18n/t";
+import { ui } from "../i18n/ui";
 
-const current = pagePath(Astro.url);
-const links = nav.map((l) => ({ href: href(l.href), label: l.label, current: current === l.href }));
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const text = resolved(ui, lang);
+
+const current = unprefixed(pagePath(Astro.url));
+const to = (path: string) => href(localePath(lang, path));
+const links = nav.map((l) => ({ href: to(l.href), label: text[l.key], current: current === l.href }));
+// the language switcher appears once a second language is published
+const languages = enabledLocales.length > 1
+  ? alternatesOf(Astro.url).map((a) => ({ lang: a.lang, name: localeNames[a.lang], href: href(a.path), current: a.lang === lang }))
+  : [];
 ---
 <SiteNav
   client:load
-  home={href("/")}
+  home={to("/")}
   homeCurrent={current === "/"}
   links={links}
-  cta={{ href: href("/request-access/"), label: "Request access", current: current === "/request-access/" }}
+  cta={{ href: to("/request-access/"), label: text["nav.cta"], current: current === "/request-access/" }}
+  languages={languages}
+  text={{
+    homeAria: text["nav.homeAria"],
+    primaryAria: text["nav.primaryAria"],
+    menu: text["nav.menu"],
+    languageAria: text["nav.languageAria"],
+    toLight: text["theme.toLight"],
+    toDark: text["theme.toDark"],
+    themeLabel: text["theme.label"],
+  }}
 />

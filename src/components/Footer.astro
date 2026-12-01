@@ -1,50 +1,58 @@
 ---
 import Mark from "./Mark.astro";
 import { href, ext, MAIL } from "../lib/site";
+import type { Locale } from "../i18n/config";
+import { localePath } from "../i18n/paths";
+import { translator } from "../i18n/t";
+import { ui } from "../i18n/ui";
+
+interface Props { lang: Locale }
+const t = translator(ui, Astro.props.lang);
+const to = (path: string) => href(localePath(Astro.props.lang, path));
 const year = new Date().getFullYear();
 ---
 <footer class="foot">
   <div class="wrap foot__inner">
     <div class="foot__brand">
-      <a href={href("/")} class="foot__logo" aria-label="entrosana — home">
+      <a href={to("/")} class="foot__logo" aria-label={t("nav.homeAria")}>
         <Mark size={30} />
         <span>entrosana</span>
       </a>
-      <p>Adaptive solutions for educational organisations, from the ground up. Swiss/EU data residency by design.</p>
+      <p>{t("foot.tagline")}</p>
       <p><a href={`mailto:${MAIL}`}>{MAIL}</a></p>
     </div>
-    <nav class="foot__cols" aria-label="Footer">
+    <nav class="foot__cols" aria-label={t("foot.aria")}>
       <div>
-        <h2 class="foot__h">Offer</h2>
+        <h2 class="foot__h">{t("foot.offer")}</h2>
         <ul>
-          <li><a href={href("/modules/")}>Modules</a></li>
-          <li><a href={href("/service/")}>Back office</a></li>
-          <li><a href={href("/hub/")}>Hub</a></li>
-          <li><a href={href("/service/#deploy")}>Where it runs</a></li>
+          <li><a href={to("/modules/")}>{t("nav.modules")}</a></li>
+          <li><a href={to("/service/")}>{t("nav.service")}</a></li>
+          <li><a href={to("/hub/")}>{t("nav.hub")}</a></li>
+          <li><a href={to("/service/#deploy")}>{t("foot.whereItRuns")}</a></li>
         </ul>
       </div>
       <div>
-        <h2 class="foot__h">Company</h2>
+        <h2 class="foot__h">{t("foot.company")}</h2>
         <ul>
-          <li><a href={href("/request-access/")}>Request access</a></li>
-          <li><a href={href("/imprint/")}>Imprint</a></li>
-          <li><a href={href("/privacy/")}>Privacy</a></li>
-          <li><a href={ext.hubSource}>Platform source (AGPL-3.0)</a></li>
-          <li><a href={ext.toolsSource}>Tools source (AGPL-3.0)</a></li>
+          <li><a href={to("/request-access/")}>{t("nav.cta")}</a></li>
+          <li><a href={to("/imprint/")}>{t("foot.imprint")}</a></li>
+          <li><a href={to("/privacy/")}>{t("foot.privacy")}</a></li>
+          <li><a href={ext.hubSource}>{t("foot.platformSource")}</a></li>
+          <li><a href={ext.toolsSource}>{t("foot.toolsSource")}</a></li>
         </ul>
       </div>
       <div>
-        <h2 class="foot__h">Residency &amp; language</h2>
+        <h2 class="foot__h">{t("foot.residency")}</h2>
         <ul class="foot__plain">
-          <li>Switzerland / EU</li>
-          <li>English · German · Spanish</li>
+          <li>{t("foot.region")}</li>
+          <li>{t("foot.languages")}</li>
         </ul>
       </div>
     </nav>
   </div>
   <div class="wrap foot__base">
     <span>© {year} entrosana</span>
-    <span>Open source · AGPL-3.0</span>
+    <span>{t("foot.openSource")}</span>
   </div>
 </footer>
 

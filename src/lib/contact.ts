@@ -10,6 +10,22 @@
 // really gone out.
 import { MAIL } from "./site";
 
+/** Status texts, in the page's language (src/i18n/form); English if not given. */
+export interface SendText {
+  sent: string; mailAppOpens: string; tryAgain: string; orWriteTo: string;
+  tooMany: string; failed: string; stillHere: string; fromMailApp: string;
+}
+const EN: SendText = {
+  sent: "Sent.",
+  mailAppOpens: "Your mail app opens with the message filled in. Nothing opened? ",
+  tryAgain: "Try again",
+  orWriteTo: " or write to ",
+  tooMany: "Too many messages from here in the last hour.",
+  failed: "Sending failed.",
+  stillHere: "Your text is still here: ",
+  fromMailApp: "send it from your mail app",
+};
+
 const SET = import.meta.env.PUBLIC_CONTACT_ENDPOINT as string | undefined;
 const ENDPOINT: string | undefined =
   SET !== undefined ? SET || undefined : import.meta.env.BASE_URL === "/" ? "/api/contact" : undefined;
@@ -24,9 +40,9 @@ export interface Message {
   honeypot: string;
 }
 
-export async function send(m: Message): Promise<{ status: Status; sent: boolean }> {
+export async function send(m: Message, x: SendText = EN): Promise<{ status: Status; sent: boolean }> {
   // honeypot: people never see this field, bots fill it in
-  if (m.honeypot) return { status: { state: "ok", parts: ["Sent."] }, sent: true };
+  if (m.honeypot) return { status: { state: "ok", parts: [x.sent] }, sent: true };
 
   const mailto = `mailto:${MAIL}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
 
@@ -35,8 +51,8 @@ export async function send(m: Message): Promise<{ status: Status; sent: boolean 
     return {
       sent: false,
       status: { state: "ok", parts: [
-        "Your mail app opens with the message filled in. Nothing opened? ",
-        ["Try again", mailto], " or write to ", [MAIL, `mailto:${MAIL}`], ".",
+        x.mailAppOpens,
+        [x.tryAgain, mailto], x.orWriteTo, [MAIL, `mailto:${MAIL}`], ".",
       ] },
     };
   }
@@ -49,15 +65,15 @@ export async function send(m: Message): Promise<{ status: Status; sent: boolean 
     });
     if (!r.ok) {
       const j = await r.json().catch(() => ({}));
-      throw new Error(r.status === 429 ? "Too many messages from here in the last hour." : (j && j.error) || "Sending failed.");
+      throw new Error(r.status === 429 ? x.tooMany : (j && j.error) || x.failed);
     }
-    return { status: { state: "ok", parts: ["Sent."] }, sent: true };
+    return { status: { state: "ok", parts: [x.sent] }, sent: true };
   } catch (err) {
     return {
       sent: false,
       status: { state: "warn", parts: [
-        `${err instanceof Error ? err.message : "Sending failed."} Your text is still here: `,
-        ["send it from your mail app", mailto], ".",
+        `${err instanceof Error ? err.message : x.failed} ${x.stillHere}`,
+        [x.fromMailApp, mailto], ".",
       ] },
     };
   }

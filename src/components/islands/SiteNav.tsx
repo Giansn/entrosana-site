@@ -11,16 +11,24 @@ import "../../styles/nav.css";
 // off the narrow-screen menu simply stays expanded (see nav.css).
 
 export interface NavLink { href: string; label: string; current: boolean }
+export interface LanguageLink { lang: string; name: string; href: string; current: boolean }
+export interface NavText {
+  homeAria: string; primaryAria: string; menu: string; languageAria: string;
+  toLight: string; toDark: string; themeLabel: string;
+}
 interface Props {
   home: string;
   homeCurrent: boolean;
   links: NavLink[];
   cta: { href: string; label: string; current: boolean };
+  /** Empty while the site is published in one language only. */
+  languages: LanguageLink[];
+  text: NavText;
 }
 
 const WIDE = "(min-width: 760px)";   // live breakpoint
 
-export default function SiteNav({ home, homeCurrent, links, cta }: Props) {
+export default function SiteNav({ home, homeCurrent, links, cta, languages, text }: Props) {
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
@@ -54,12 +62,12 @@ export default function SiteNav({ home, homeCurrent, links, cta }: Props) {
   return (
     <header class="nav" data-open={String(open)} ref={header}>
       <div class="nav__bar">
-        <a href={home} class="brand" aria-label="entrosana — home" aria-current={homeCurrent ? "page" : undefined}>
+        <a href={home} class="brand" aria-label={text.homeAria} aria-current={homeCurrent ? "page" : undefined}>
           <Mark size={40} class="brand__mark" />
           <span class="brand__word">entrosana</span>
         </a>
 
-        <nav class="nav__menu" id="site-menu" aria-label="Primary">
+        <nav class="nav__menu" id="site-menu" aria-label={text.primaryAria}>
           <ul class="nav__links">
             {links.map((l) => (
               <li key={l.href}>
@@ -81,10 +89,17 @@ export default function SiteNav({ home, homeCurrent, links, cta }: Props) {
           aria-controls="site-menu"
           onClick={() => setOpen(!open)}
         >
-          <span class="vh">Menu</span>
+          <span class="vh">{text.menu}</span>
           <span class="nav__burger-lines" aria-hidden="true" />
         </button>
-        <ThemeToggle />
+        {languages.length > 1 && (
+          <nav class="nav__langs" aria-label={text.languageAria}>
+            {languages.map((l) => (
+              <a key={l.lang} href={l.href} hreflang={l.lang} lang={l.lang} class="nav__lang" aria-current={l.current ? "true" : undefined}>{l.lang.toUpperCase()}<span class="vh"> {l.name}</span></a>
+            ))}
+          </nav>
+        )}
+        <ThemeToggle toLight={text.toLight} toDark={text.toDark} label={text.themeLabel} />
         <a href={cta.href} class="btn btn--ghost nav__cta" aria-current={cta.current ? "page" : undefined}>{cta.label}</a>
       </div>
     </header>

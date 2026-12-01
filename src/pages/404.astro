@@ -2,12 +2,15 @@
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import { href, nav } from "../lib/site";
+import { translator } from "../i18n/t";
+import { ui } from "../i18n/ui";
+const t = translator(ui, "en");
 ---
 <Layout title="Page not found">
   <PageHero eyebrow="404" title="This page does not exist." lede="The link may be old: the site was reorganised. One of these is probably what you were looking for.">
     <ul class="lost">
-      {nav.map((l) => <li><a class="link" href={href(l.href)}>{l.label}</a></li>)}
-      <li><a class="link" href={href("/request-access/")}>Request access</a></li>
+      {nav.map((l) => <li><a class="link" href={href(l.href)}>{t(l.key)}</a></li>)}
+      <li><a class="link" href={href("/request-access/")}>{t("nav.cta")}</a></li>
       <li><a class="link" href={href("/")}>Home</a></li>
     </ul>
   </PageHero>
