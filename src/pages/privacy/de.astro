@@ -1,16 +1,12 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import PageHero from "../../components/PageHero.astro";
-import body from "../../legal/privacy.de.html?raw";
+// The German privacy statement at its old address. Once German is published
+// (config: enabledLocales) it lives at /de/privacy/, and this page becomes a
+// redirect there; the web server should answer the old address with a 301 as
+// well (nginx on the VPS, see the gap analysis).
+import Legal from "../../views/Legal.astro";
 import { href } from "../../lib/site";
+import { enabledLocales } from "../../i18n/config";
+
+if (enabledLocales.includes("de")) return Astro.redirect(href("/de/privacy/"), 301);
 ---
-<Layout lang="de" title="Datenschutzerklärung" description="Wie entrosana.com mit Daten umgeht: Datenresidenz Schweiz/EU, was die Seite verarbeitet und was sie bewusst nicht erhebt." alternate={{ lang: "en", path: "/privacy/" }}>
-  <PageHero eyebrow="Datenschutz" title="Datenschutzerklärung">
-    <p class="lede">Was diese Seite und der Hub über Sie wissen, wo es liegt und wo es verarbeitet wird. <a href={href("/privacy/")} hreflang="en" lang="en">English version</a>.</p>
-  </PageHero>
-  <section class="section legal-wrap">
-    <div class="wrap">
-      <div class="prose legal" set:html={body} />
-    </div>
-  </section>
-</Layout>
+<Legal page="privacy" lang="de" />

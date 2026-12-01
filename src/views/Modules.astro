@@ -1,26 +1,42 @@
 ---
+// Modules page in any language (src/pages/modules.astro for English,
+// src/pages/[lang]/modules.astro for the others). Texts: src/i18n/modules;
+// the form's texts: src/i18n/form and src/i18n/module-form.
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import ModuleForm from "../components/islands/ModuleForm";
-import { ext, href, MAIL } from "../lib/site";
+import { ext, MAIL } from "../lib/site";
+import type { Locale } from "../i18n/config";
+import { appLink } from "../i18n/paths";
+import { resolved, translator } from "../i18n/t";
+import { bundle } from "../i18n/modules";
+import { bundle as form } from "../i18n/form";
+import { bundle as moduleForm } from "../i18n/module-form";
 
-const areas = [
-  { name: "Social", keys: "social work driven · social skills · community building · self-care",
-    body: "How we create values, talk, decide, and live together or alone, including how to read the influences around us. And the other way around: how do we influence our surroundings? We help move learning towards a process that puts relations into perspective." },
-  { name: "Nature-based", keys: "nature driven · ecology · outdoor learning · elements",
-    body: "Out of the classroom and into the forest, with experiences that revitalise mind and body. Learning where the physical boundaries of nature and of ourselves can be found in a healthy way. Adventures, science and gardening are examples of nature-driven learning." },
-  { name: "Technical", keys: "code · computing · data features · ethics",
-    body: "How software, data and machines actually work, and how they can be used productively. Taught in different depths and from different approaches, always with one question in mind: how can I learn with the technology, instead of replacing learning with technology?" },
-];
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = translator(bundle, lang);
+const app = (url: string) => appLink(url, lang);
+
+// the form's choices: label in the page's language, value in English (the mail to info@)
+const mt = translator(moduleForm, lang);
+const choice = (key: keyof typeof moduleForm.en) => ({ value: moduleForm.en[key], label: mt(key) });
+const moduleOptions = {
+  org: (["school", "family", "association", "practitioner", "other"] as const).map((k) => choice(`org.${k}`)),
+  area: (["social", "nature", "technical", "unsure"] as const).map((k) => choice(`area.${k}`)),
+};
+
+const areas = (["social", "nature", "technical"] as const)
+  .map((k) => ({ name: t(`areas.${k}`), keys: t(`areas.${k}.keys`), body: t(`areas.${k}.body`) }));
 ---
-<Layout title="Learning modules for schools and homeschooling" description="Learning modules for private schools and homeschooling in Switzerland: social, nature-based, and technical. Scoped on request, documented for parents.">
+<Layout lang={lang} title={t("meta.title")} description={t("meta.description")}>
   <PageHero
-    eyebrow="Learning modules"
-    title="Experience adapted to you."
-    lede="Individually built learning modules for organisations, schools and homeschooling: social, nature-based or technical, always hands-on. Scoped on request and delivered online, at your site, or both.">
+    eyebrow={t("hero.eyebrow")}
+    title={t("hero.title")}
+    lede={t("hero.lede")}>
     <div class="actions">
-      <a class="btn" href="#request">Request a module</a>
-      <a class="link" href="#available">Try the first module</a>
+      <a class="btn" href="#request">{t("hero.request")}</a>
+      <a class="link" href="#available">{t("hero.try")}</a>
     </div>
   </PageHero>
 
@@ -29,15 +45,15 @@ const areas = [
     <div class="wrap">
       <article class="card avail">
         <div class="avail__main">
-          <p class="eyebrow">Available now · no account needed</p>
-          <h2 class="h2">The first module you can run yourself.</h2>
-          <div class="card__head"><h3>Value System</h3><span class="chip chip--live">self-implementation</span></div>
-          <p class="for">social · 9 slides + 2-page worksheet · English and German</p>
-          <p>A session on the value system we hold and how it relates to the different roles we take through the day. Run it with your class or at your kitchen table, adapt it, develop it, and give feedback if you feel like it. Slides, worksheet and the full description are in the Hub.</p>
+          <p class="eyebrow">{t("avail.eyebrow")}</p>
+          <h2 class="h2">{t("avail.title")}</h2>
+          <div class="card__head"><h3>{t("avail.module")}</h3><span class="chip chip--live">{t("avail.chip")}</span></div>
+          <p class="for">{t("avail.for")}</p>
+          <p>{t("avail.body")}</p>
         </div>
         <div class="avail__cta">
-          <a class="btn" href={ext.firstModule}>Open the module</a>
-          <p class="small muted">Modules are the part of entrosana that does not wait on software. This one is usable, and it is yours.</p>
+          <a class="btn" href={app(ext.firstModule)}>{t("avail.open")}</a>
+          <p class="small muted">{t("avail.note")}</p>
         </div>
       </article>
     </div>
@@ -46,9 +62,9 @@ const areas = [
   <!-- Areas: all three visible at once (no tabs to click through) -->
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow">Module areas</p>
-      <h2 class="h2">Three areas, scoped on request.</h2>
-      <p class="intro">Sometimes social-work driven, nature-oriented or tech-inspired, but always hands-on: self-directed learning as a pillar of self-development. The Learning Hub stays in the background, keeping plans, materials and the record transparent for learners, parents and teachers.</p>
+      <p class="eyebrow">{t("areas.eyebrow")}</p>
+      <h2 class="h2">{t("areas.title")}</h2>
+      <p class="intro">{t("areas.intro")}</p>
       <div class="grid grid--3">
         {areas.map((a) => (
           <article class="card">
@@ -65,28 +81,28 @@ const areas = [
   <section class="section" id="request">
     <div class="wrap split">
       <div class="market">
-        <p class="eyebrow">Request or propose</p>
-        <h2 class="h2">The Hub works as a market.</h2>
+        <p class="eyebrow">{t("market.eyebrow")}</p>
+        <h2 class="h2">{t("market.title")}</h2>
         <div class="market__paths">
           <div>
-            <h3 class="h3">Request a module</h3>
-            <p>A private school or a homeschooling family makes a request; we answer with a proposal. The module is developed in cooperation and delivered as agreed. There is no licence or subscription cost: the module is yours and, if you allow it, ours to share and distribute.</p>
+            <h3 class="h3">{t("market.request.title")}</h3>
+            <p>{t("market.request.body")}</p>
           </div>
           <div id="propose">
-            <h3 class="h3">Propose a module</h3>
-            <p>Educators, practitioners and parents propose a module, an idea wanting to be shared. The Hub reviews it and grows its library of openly available modules. We pair the proposal with concrete needs where there are any, and help with the development.</p>
-            <a class="link" href={ext.submit}>Propose it in the Hub</a>
+            <h3 class="h3">{t("market.propose.title")}</h3>
+            <p>{t("market.propose.body")}</p>
+            <a class="link" href={app(ext.submit)}>{t("market.propose.link")}</a>
           </div>
         </div>
         <ul class="facts market__facts">
-          <li class="fact"><span class="fact__k">Curriculum</span><p class="fact__v">References are checked, not trusted. The Swiss education plan (Lehrplan 21) is the common ground, and the Hub's <a href={ext.lp21Tool}>Lehrplan 21 tool</a> resolves a competence code to its exact wording.</p></li>
-          <li class="fact"><span class="fact__k">Contributors</span><p class="fact__v">Social workers, nature pedagogues and engineers who teach or feel the drive to share. Every module is composed in open-source collaboration.</p></li>
-          <li class="fact"><span class="fact__k">Transparency</span><p class="fact__v">The plan, the materials and the process stay visible to parents and teachers.</p></li>
+          <li class="fact"><span class="fact__k">{t("market.curriculum.k")}</span><p class="fact__v" set:html={t("market.curriculum.v_html", { lp21: app(ext.lp21Tool) })} /></li>
+          <li class="fact"><span class="fact__k">{t("market.contributors.k")}</span><p class="fact__v">{t("market.contributors.v")}</p></li>
+          <li class="fact"><span class="fact__k">{t("market.transparency.k")}</span><p class="fact__v">{t("market.transparency.v")}</p></li>
         </ul>
-        <p class="small"><a class="link" href={ext.hub}>Open the Hub</a></p>
+        <p class="small"><a class="link" href={app(ext.hub)}>{t("market.open")}</a></p>
       </div>
       <div class="card market__form">
-        <ModuleForm client:visible mail={MAIL} />
+        <ModuleForm client:visible mail={MAIL} submit={app(ext.submit)} text={resolved(form, lang)} mtext={resolved(moduleForm, lang)} options={moduleOptions} lang={lang === "en" ? undefined : lang} />
       </div>
     </div>
   </section>

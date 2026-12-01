@@ -1,27 +1,39 @@
 ---
+// Home: the page in any language (src/pages/index.astro for English,
+// src/pages/[lang]/index.astro for the others). Texts: src/i18n/home.
 import Layout from "../layouts/Layout.astro";
 import HubStack from "../components/HubStack.astro";
-import { href, ext } from "../lib/site";
+import { ext } from "../lib/site";
+import type { Locale } from "../i18n/config";
+import { appLink, linker } from "../i18n/paths";
+import { translator } from "../i18n/t";
+import { bundle } from "../i18n/home";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = translator(bundle, lang);
+const to = linker(lang);
+const hub = appLink(ext.hub, lang);
 ---
-<Layout>
+<Layout lang={lang}>
   <!-- Hero: who it is for, the two promises (the classroom first), one primary action -->
   <section class="section hero">
     <div class="wrap hero__copy">
-      <p class="eyebrow">For schools &amp; educational organisations</p>
+      <p class="eyebrow">{t("hero.eyebrow")}</p>
       <h1 class="hero__h">
-        <span>Enhance and extend learning.</span>
-        <span class="hero__h2">Reduce administrative load.</span>
+        <span>{t("hero.title1")}</span>
+        <span class="hero__h2">{t("hero.title2")}</span>
       </h1>
-      <p class="lede">We bring adaptive learning modules to you, on site or online. We design administrative work, accounting, contracts and the recurring tasks, with respect for the system you already use.</p>
+      <p class="lede">{t("hero.lede")}</p>
       <div class="actions">
-        <a class="btn" href={href("/request-access/")}>Request pilot access</a>
-        <a class="link" href={href("/modules/#available")}>Try the first module</a>
+        <a class="btn" href={to("/request-access/")}>{t("hero.cta")}</a>
+        <a class="link" href={to("/modules/#available")}>{t("hero.tryModule")}</a>
       </div>
-      <ul class="hero__facts" aria-label="Facts">
-        <li>Networking platform · first version live</li>
-        <li>Modules online &amp; on site</li>
-        <li>Swiss/EU residency</li>
-        <li>Open source · AGPL&#8209;3.0</li>
+      <ul class="hero__facts" aria-label={t("hero.factsAria")}>
+        <li>{t("hero.fact1")}</li>
+        <li>{t("hero.fact2")}</li>
+        <li>{t("hero.fact3")}</li>
+        <li>{t("hero.fact4")}</li>
       </ul>
     </div>
   </section>
@@ -29,21 +41,21 @@ import { href, ext } from "../lib/site";
   <!-- What we do: two services, the classroom before the back office -->
   <section class="section" id="what">
     <div class="wrap">
-      <p class="eyebrow">What we do</p>
-      <h2 class="h2">Two services: the classroom and the back office.</h2>
-      <p class="intro">Both come in formats adapted to your needs. You can implement and self-host the modules and tools yourself; otherwise we guide, implement, host and maintain them for you.</p>
+      <p class="eyebrow">{t("what.eyebrow")}</p>
+      <h2 class="h2">{t("what.title")}</h2>
+      <p class="intro">{t("what.intro")}</p>
       <div class="grid grid--2">
         <article class="card card--link">
-          <div class="card__head"><h3>Learning modules</h3><span class="chip chip--live">online &amp; on site</span></div>
-          <p class="for">for a class, a family, or a single student</p>
-          <p>Scoped and built on request by contributors in social work, nature-based and technical fields, matched to the age and size of the class. Delivered online, at your site, or both, with materials, transport and evaluation included where desired.</p>
-          <a class="link" href={href("/modules/")}>See the modules</a>
+          <div class="card__head"><h3>{t("what.modules.title")}</h3><span class="chip chip--live">{t("what.modules.chip")}</span></div>
+          <p class="for">{t("what.modules.for")}</p>
+          <p>{t("what.modules.body")}</p>
+          <a class="link" href={to("/modules/")}>{t("what.modules.link")}</a>
         </article>
         <article class="card card--link">
-          <div class="card__head"><h3>The back office</h3><span class="chip chip--open">as an engagement</span></div>
-          <p class="for">for the work nobody went into education to do</p>
-          <p>Accounting, contracts and the recurring administration around them, taken on with you and against the system you already run, whether that is CashCtrl, bexio or another. Scoped per organisation as a pilot. Decisions stay with your people; we do the work around them.</p>
-          <a class="link" href={href("/service/")}>Back-office tooling</a>
+          <div class="card__head"><h3>{t("what.office.title")}</h3><span class="chip chip--open">{t("what.office.chip")}</span></div>
+          <p class="for">{t("what.office.for")}</p>
+          <p>{t("what.office.body")}</p>
+          <a class="link" href={to("/service/")}>{t("what.office.link")}</a>
         </article>
       </div>
     </div>
@@ -52,23 +64,17 @@ import { href, ext } from "../lib/site";
   <!-- How we work -->
   <section class="section band" id="how">
     <div class="wrap">
-      <p class="eyebrow">How we work</p>
-      <h2 class="h2">Built from the ground up,<br />not configured.</h2>
-      <p class="human">Most solutions for educational organisations can only be configured.</p>
-      <p class="human small">entrosana opens the room to decide what you need from the ground up: no tools full of functions nobody uses, and no learning tasks designed for repetitive mass learning.</p>
+      <p class="eyebrow">{t("how.eyebrow")}</p>
+      <h2 class="h2" set:html={t("how.title_html")} />
+      <p class="human">{t("how.human")}</p>
+      <p class="human small">{t("how.human2")}</p>
       <ol class="steps">
-        <li>
-          <h3>Tell us what you envision</h3>
-          <p>Map out your specific needs, intended solutions and known obstacles. We take your instructions into account while we build your solution.</p>
-        </li>
-        <li>
-          <h3>Review our suggestions</h3>
-          <p>This is the time to make room for process optimisations, potential automations and mapping out the implementation.</p>
-        </li>
-        <li>
-          <h3>Progressive adaptation</h3>
-          <p>For us an implementation is never finished: the use case may stay while the options change, or the other way around. Want to maintain a solution yourself? Get in touch.</p>
-        </li>
+        {([1, 2, 3] as const).map((n) => (
+          <li>
+            <h3>{t(`how.step${n}.title`)}</h3>
+            <p>{t(`how.step${n}.body`)}</p>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
@@ -76,22 +82,22 @@ import { href, ext } from "../lib/site";
   <!-- The Hub + how data is handled (one column, figure at full width; the data figure itself lives on the back-office page) -->
   <section class="section" id="hub">
     <div class="wrap">
-      <p class="eyebrow">One ground. What stands on it.</p>
-      <h2 class="h2">The Hub, and what runs in it.</h2>
-      <p class="intro">The Hub is the networking platform: one place where users find what contributors make. Shared identity, one sealed record, one licence. Everything on it leaves the same trail, so what happened can be shown rather than asserted.</p>
-      <HubStack />
+      <p class="eyebrow">{t("hub.eyebrow")}</p>
+      <h2 class="h2">{t("hub.title")}</h2>
+      <p class="intro">{t("hub.intro")}</p>
+      <HubStack lang={lang} />
       <div class="hub__text">
-        <p>Students, parents and teachers work alongside outside contributors, in the open under AGPL-3.0. The Hub is being built at <a href={ext.hub}><b>entrosana.app</b></a>.</p>
+        <p set:html={t("hub.text_html", { hub })} />
         <div class="actions">
-          <a class="btn btn--hub" href={ext.hub}>Open the Hub →</a>
-          <a class="link" href={href("/hub/")}>Learn about the Hub</a>
+          <a class="btn btn--hub" href={hub}>{t("hub.open")}</a>
+          <a class="link" href={to("/hub/")}>{t("hub.learn")}</a>
         </div>
       </div>
       <article class="card datanote">
-        <p class="eyebrow">How data is handled</p>
-        <h3>Two model layers, by design.</h3>
-        <p>Anything touching delicate records is designed to run on a model served on your own or our hardware. Only data that is not sensitive goes to an online provider. That boundary is what keeps data management local rather than merely promised.</p>
-        <a class="link" href={href("/service/#data")}>How the two layers work</a>
+        <p class="eyebrow">{t("data.eyebrow")}</p>
+        <h3>{t("data.title")}</h3>
+        <p>{t("data.body")}</p>
+        <a class="link" href={to("/service/#data")}>{t("data.link")}</a>
       </article>
     </div>
   </section>
@@ -100,23 +106,22 @@ import { href, ext } from "../lib/site";
   <section class="section band" id="status">
     <div class="wrap split split--stack">
       <div>
-        <p class="eyebrow">Where we stand</p>
-        <h2 class="h2">In development.<br />In the open.</h2>
+        <p class="eyebrow">{t("status.eyebrow")}</p>
+        <h2 class="h2" set:html={t("status.title_html")} />
       </div>
       <div>
-        <p>entrosana is in development, and we say so wherever it matters. The platform runs today as a first version at <a href={ext.hub}>entrosana.app</a>, public under AGPL-3.0. It is not finished: parts are still being built, and modules are delivered by people rather than by software. Pilot access is opening to a small group of Swiss organisations. The aim is systemic: an open platform that serves the people who use it and the people who contribute to it.</p>
-        <p>Founded by Gianluca Kühne.</p>
-        <ul class="status-list" aria-label="Status by part">
-          <li><span class="what">Modules</span><span class="chip chip--live">online &amp; on site</span></li>
-          <li><span class="what">Back-office workflows</span><span class="chip chip--dev">in development</span></li>
-          <li><span class="what">Sign-in &amp; separation</span><span class="chip chip--built">built</span></li>
-          <li><span class="what">Audit trail</span><span class="chip chip--built">built</span></li>
+        <p set:html={t("status.body_html", { hub })} />
+        <p>{t("status.founder")}</p>
+        <ul class="status-list" aria-label={t("status.listAria")}>
+          {([["modules", "live"], ["office", "dev"], ["signin", "built"], ["audit", "built"]] as const).map(([k, chip]) => (
+            <li><span class="what">{t(`status.${k}`)}</span><span class={`chip chip--${chip}`}>{t(`status.${k}.chip`)}</span></li>
+          ))}
         </ul>
-        <p>To see current prototypes, open the Arboro showcase, developed for our first collaboration partner.</p>
+        <p>{t("status.arboro")}</p>
         <div class="actions">
-          <a class="btn" href={href("/request-access/")}>Request pilot access</a>
-          <a class="link" href={ext.hubSource}>View the source</a>
-          <a class="link" href={ext.arboro}>Arboro showcase</a>
+          <a class="btn" href={to("/request-access/")}>{t("status.cta")}</a>
+          <a class="link" href={ext.hubSource}>{t("status.source")}</a>
+          <a class="link" href={ext.arboro}>{t("status.showcase")}</a>
         </div>
       </div>
     </div>

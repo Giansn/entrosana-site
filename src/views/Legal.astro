@@ -1,0 +1,52 @@
+---
+// Imprint and privacy in any language. The legal text itself is a file per
+// language, src/legal/<page>.<lang>.html, so the binding wording stays
+// byte for byte what was written; a language without its own file shows the
+// English text, marked as English. Titles and the framing around the text
+// are in src/i18n/legal.
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import { href } from "../lib/site";
+import { bindingLegalLocale, defaultLocale, enabledLocales, type Locale } from "../i18n/config";
+import { localePath } from "../i18n/paths";
+import { translator } from "../i18n/t";
+import { bundle } from "../i18n/legal";
+
+interface Props { page: "imprint" | "privacy"; lang: Locale }
+const { page, lang } = Astro.props;
+const t = translator(bundle, lang);
+
+const files = import.meta.glob<string>("../legal/*.html", { query: "?raw", import: "default", eager: true });
+const own = files[`../legal/${page}.${lang}.html`];
+const body = own ?? files[`../legal/${page}.${defaultLocale}.html`];
+
+// The German privacy text predates the language prefixes: it lives at
+// /privacy/de/ until German is published, then at /de/privacy/ (the old
+// address redirects, src/pages/privacy/de.astro).
+const deLive = enabledLocales.includes("de");
+const versionOf = (l: Locale) => (l === "de" && !deLive ? "/privacy/de/" : localePath(l, "/privacy/"));
+// privacy names the other version in its lede: German on every page but the German one
+const other: Locale = lang === "de" ? "en" : "de";
+const alternate = page === "privacy" && !deLive && (lang === "en" || lang === "de")
+  ? { lang: other, path: versionOf(other) }
+  : undefined;
+// a translation points to the binding text (config: bindingLegalLocale)
+const binding = own && bindingLegalLocale && lang !== bindingLegalLocale && lang !== defaultLocale ? bindingLegalLocale : null;
+const bindingHref = binding ? href(page === "privacy" ? versionOf(binding) : localePath(binding, `/${page}/`)) : "";
+---
+<Layout lang={lang} title={t(`${page}.meta.title`)} description={t(`${page}.meta.description`)} alternate={alternate}>
+  {page === "privacy" ? (
+    <PageHero eyebrow={t("privacy.eyebrow")} title={t("privacy.title")}>
+      <p class="lede">{t("privacy.lede")} <a href={href(versionOf(other))} hreflang={other} lang={other}>{t("privacy.otherVersion")}</a>.</p>
+    </PageHero>
+  ) : (
+    <PageHero eyebrow={t("imprint.eyebrow")} title={t("imprint.title")} />
+  )}
+  <section class="section legal-wrap">
+    <div class="wrap">
+      {binding && <p class="small muted" set:html={t("bindingNote_html", { binding: bindingHref, lang: binding })} />}
+      {!own && <p class="small muted">{t("fallbackNote")}</p>}
+      <div class="prose legal" lang={own ? undefined : defaultLocale} set:html={body} />
+    </div>
+  </section>
+</Layout>

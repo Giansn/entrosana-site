@@ -13,7 +13,9 @@ const route = (f: string) => {
   const p = f.replace(/^\.\//, "/").replace(/\.astro$/, "").replace(/(^|\/)index$/, "$1");
   return p.endsWith("/") ? p : `${p}/`;
 };
-const pages = files.filter((f) => !f.startsWith("./[lang]/")).map(route).filter((p) => p !== "/404/").sort();
+// /privacy/de/ turns into a redirect to /de/privacy/ once German is published.
+const moved = enabledLocales.includes("de") ? ["/privacy/de/"] : [];
+const pages = files.filter((f) => !f.startsWith("./[lang]/")).map(route).filter((p) => p !== "/404/" && !moved.includes(p)).sort();
 const translated = new Set(files.filter((f) => f.startsWith("./[lang]/")).map((f) => route(f.slice("./[lang]".length))));
 const others = enabledLocales.filter((l) => l !== defaultLocale);
 

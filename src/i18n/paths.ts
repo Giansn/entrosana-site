@@ -2,8 +2,8 @@
 // languages sit under their prefix (/de/modules/). Paths here are without the
 // base path; `href()` in lib/site.ts adds it.
 
-import { defaultLocale, enabledLocales, isLocale, type Locale } from "./config";
-import { pagePath } from "../lib/site";
+import { appLangParam, defaultLocale, enabledLocales, isLocale, type Locale } from "./config";
+import { href, pagePath } from "../lib/site";
 
 /** Language of a request, read from the first path segment. */
 export function localeOf(url: URL): Locale {
@@ -39,6 +39,21 @@ export function localePath(lang: Locale, path: string): string {
   const p = unprefixed(path.startsWith("/") ? path : `/${path}`);
   const published = lang !== defaultLocale && enabledLocales.includes(lang) && isTranslated(p);
   return published ? `/${lang}${p}` : p;
+}
+
+/** Link maker for one page language: to("/modules/") → base path + the
+ *  page in that language (or the English page, if it has no translation). */
+export function linker(lang: Locale) {
+  return (path: string) => href(localePath(lang, path));
+}
+
+/** A link to entrosana.app from a page in `lang`: German and Spanish pages
+ *  pass their language on (config: appLangParam); English links stay as they are. */
+export function appLink(url: string, lang: Locale): string {
+  if (lang === defaultLocale || !appLangParam) return url;
+  const u = new URL(url);
+  u.searchParams.set(appLangParam, lang);
+  return u.toString();
 }
 
 /** This page in every published language, for hreflang and the switcher.

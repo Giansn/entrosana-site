@@ -2,30 +2,35 @@
 // Where it runs: one axis — how much of the stack you hold. A real table, so
 // it reads in order with a screen reader and compares at a glance; on phones
 // each tier becomes a labelled block.
-const tiers = [
-  { name: "Hosted", docs: "Swiss/EU", model: "CH/EU or USA", storage: "Swiss/EU" },
-  { name: "Hybrid", docs: "on site", model: "on site", storage: "Swiss/EU" },
-  { name: "On-premises", docs: "your hardware", model: "your hardware", storage: "your hardware" },
-];
+// Texts: src/i18n/figures (table.*).
+import type { Locale } from "../i18n/config";
+import { translator } from "../i18n/t";
+import { bundle } from "../i18n/figures";
+
+interface Props { lang: Locale }
+const t = translator(bundle, Astro.props.lang);
+const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
+  name: t(`table.${k}`), docs: t(`table.${k}.docs`), model: t(`table.${k}.model`), storage: t(`table.${k}.storage`),
+}));
 ---
 <div class="dt">
   <table>
-    <caption class="vh">Where documents, the model and storage sit in each tier</caption>
+    <caption class="vh">{t("table.caption")}</caption>
     <thead>
       <tr>
-        <th scope="col">Tier</th>
-        <th scope="col">Documents</th>
-        <th scope="col">Model</th>
-        <th scope="col">Storage</th>
+        <th scope="col">{t("table.tier")}</th>
+        <th scope="col">{t("table.docs")}</th>
+        <th scope="col">{t("table.model")}</th>
+        <th scope="col">{t("table.storage")}</th>
       </tr>
     </thead>
     <tbody>
-      {tiers.map((t) => (
+      {tiers.map((tier) => (
         <tr>
-          <th scope="row">{t.name}</th>
-          <td data-label="Documents">{t.docs}</td>
-          <td data-label="Model">{t.model}</td>
-          <td data-label="Storage">{t.storage}</td>
+          <th scope="row">{tier.name}</th>
+          <td data-label={t("table.docs")}>{tier.docs}</td>
+          <td data-label={t("table.model")}>{tier.model}</td>
+          <td data-label={t("table.storage")}>{tier.storage}</td>
         </tr>
       ))}
     </tbody>
@@ -134,6 +139,8 @@ const tiers = [
   .dt tbody td { display: inline; color: var(--muted); }
   .dt tbody td::before { content: attr(data-label) " "; text-transform: lowercase; }
   .dt tbody td + td::before { content: " · " attr(data-label) " "; }
+  /* German capitalises nouns: the labels keep their case there */
+  :lang(de) .dt tbody td::before { text-transform: none; }
 }
 
 </style>

@@ -1,17 +1,27 @@
 ---
+// 404 in any language: /404.html (English, the web server's error page) and
+// /<lang>/404/ for the others. Texts: src/i18n/notfound.
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
-import { href, nav } from "../lib/site";
+import { nav } from "../lib/site";
+import type { Locale } from "../i18n/config";
+import { linker } from "../i18n/paths";
 import { translator } from "../i18n/t";
 import { ui } from "../i18n/ui";
-const t = translator(ui, "en");
+import { bundle } from "../i18n/notfound";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = translator(bundle, lang);
+const tu = translator(ui, lang);
+const to = linker(lang);
 ---
-<Layout title="Page not found">
-  <PageHero eyebrow="404" title="This page does not exist." lede="The link may be old: the site was reorganised. One of these is probably what you were looking for.">
+<Layout lang={lang} title={t("meta.title")}>
+  <PageHero eyebrow={t("eyebrow")} title={t("title")} lede={t("lede")}>
     <ul class="lost">
-      {nav.map((l) => <li><a class="link" href={href(l.href)}>{t(l.key)}</a></li>)}
-      <li><a class="link" href={href("/request-access/")}>{t("nav.cta")}</a></li>
-      <li><a class="link" href={href("/")}>Home</a></li>
+      {nav.map((l) => <li><a class="link" href={to(l.href)}>{tu(l.key)}</a></li>)}
+      <li><a class="link" href={to("/request-access/")}>{tu("nav.cta")}</a></li>
+      <li><a class="link" href={to("/")}>{t("home")}</a></li>
     </ul>
   </PageHero>
 </Layout>

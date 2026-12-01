@@ -1,26 +1,34 @@
 ---
 // "One ground. What stands on it." Modules and tools stand on the Hub; the
 // sealed record runs underneath all of it. Strata, read bottom-up.
-import { href } from "../lib/site";
+// Texts: src/i18n/figures (stack.*).
+import type { Locale } from "../i18n/config";
+import { linker } from "../i18n/paths";
+import { translator } from "../i18n/t";
+import { bundle } from "../i18n/figures";
+
+interface Props { lang: Locale }
+const t = translator(bundle, Astro.props.lang);
+const to = linker(Astro.props.lang);
 ---
-<figure class="hs" aria-label="The Hub carries Modules and Tools; the sealed record runs underneath both">
+<figure class="hs" aria-label={t("stack.aria")}>
   <div class="hs__top">
-    <a class="hs__block" href={href("/modules/")}>
-      <span class="hs__k mono">Modules</span>
-      <span class="hs__v">classroom</span>
+    <a class="hs__block" href={to("/modules/")}>
+      <span class="hs__k mono">{t("stack.modules")}</span>
+      <span class="hs__v">{t("stack.modules.v")}</span>
     </a>
-    <a class="hs__block" href={href("/service/")}>
-      <span class="hs__k mono">Tools</span>
-      <span class="hs__v">back office</span>
+    <a class="hs__block" href={to("/service/")}>
+      <span class="hs__k mono">{t("stack.tools")}</span>
+      <span class="hs__v">{t("stack.tools.v")}</span>
     </a>
   </div>
-  <a class="hs__slab hs__slab--hub" href={href("/hub/")}>
-    <span class="hs__k mono">The Hub</span>
-    <span class="hs__v">shared identity · one licence · open under AGPL&#8209;3.0</span>
+  <a class="hs__slab hs__slab--hub" href={to("/hub/")}>
+    <span class="hs__k mono">{t("stack.hub")}</span>
+    <span class="hs__v">{t("stack.hub.v")}</span>
   </a>
   <div class="hs__slab hs__slab--record">
-    <span class="hs__k mono">Sealed record</span>
-    <span class="hs__v">the audit trail beneath everything</span>
+    <span class="hs__k mono">{t("stack.record")}</span>
+    <span class="hs__v">{t("stack.record.v")}</span>
   </div>
 </figure>
 
