@@ -5,6 +5,7 @@
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import ModuleForm from "../components/islands/ModuleForm";
+import Disclosure from "../components/Disclosure.astro";
 import { ext, MAIL } from "../lib/site";
 import type { Locale } from "../i18n/config";
 import { appLink } from "../i18n/paths";
@@ -27,7 +28,7 @@ const moduleOptions = {
 };
 
 const areas = (["social", "nature", "technical"] as const)
-  .map((k) => ({ name: t(`areas.${k}`), keys: t(`areas.${k}.keys`), body: t(`areas.${k}.body`) }));
+  .map((k) => ({ name: t(`areas.${k}`), keys: t(`areas.${k}.keys`), short: t(`areas.${k}.short`), body: t(`areas.${k}.body`) }));
 ---
 <Layout lang={lang} title={t("meta.title")} description={t("meta.description")}>
   <PageHero
@@ -59,50 +60,70 @@ const areas = (["social", "nature", "technical"] as const)
     </div>
   </section>
 
-  <!-- Areas: all three visible at once (no tabs to click through) -->
-  <section class="section">
+  <!-- Areas: one sentence each on the first layer, the full description one click away -->
+  <section class="section" id="areas">
     <div class="wrap">
       <p class="eyebrow">{t("areas.eyebrow")}</p>
       <h2 class="h2">{t("areas.title")}</h2>
       <p class="intro">{t("areas.intro")}</p>
       <div class="grid grid--3">
         {areas.map((a) => (
-          <article class="card">
+          <article class="card area">
             <h3>{a.name}</h3>
+            <p class="area__short">{a.short}</p>
             <p class="for">{a.keys}</p>
-            <p>{a.body}</p>
+            <Disclosure summary={t("areas.more")} variant="inline">
+              <p>{a.body}</p>
+            </Disclosure>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Request or propose: one market, one form -->
-  <section class="section" id="request">
+  <!-- Request a module: three steps, then the form -->
+  <section class="section band" id="request">
     <div class="wrap split">
       <div class="market">
-        <p class="eyebrow">{t("market.eyebrow")}</p>
-        <h2 class="h2">{t("market.title")}</h2>
-        <div class="market__paths">
-          <div>
-            <h3 class="h3">{t("market.request.title")}</h3>
-            <p>{t("market.request.body")}</p>
-          </div>
-          <div id="propose">
-            <h3 class="h3">{t("market.propose.title")}</h3>
-            <p>{t("market.propose.body")}</p>
-            <a class="link" href={app(ext.submit)}>{t("market.propose.link")}</a>
-          </div>
-        </div>
-        <ul class="facts market__facts">
-          <li class="fact"><span class="fact__k">{t("market.curriculum.k")}</span><p class="fact__v" set:html={t("market.curriculum.v_html", { lp21: app(ext.lp21Tool) })} /></li>
-          <li class="fact"><span class="fact__k">{t("market.contributors.k")}</span><p class="fact__v">{t("market.contributors.v")}</p></li>
-          <li class="fact"><span class="fact__k">{t("market.transparency.k")}</span><p class="fact__v">{t("market.transparency.v")}</p></li>
-        </ul>
-        <p class="small"><a class="link" href={app(ext.hub)}>{t("market.open")}</a></p>
+        <p class="eyebrow">{t("request.eyebrow")}</p>
+        <h2 class="h2">{t("request.title")}</h2>
+        <ol class="steps steps--stack">
+          {([1, 2, 3] as const).map((n) => (
+            <li>
+              <h3>{t(`request.step${n}.title`)}</h3>
+              <p>{t(`request.step${n}.body`)}</p>
+            </li>
+          ))}
+        </ol>
       </div>
       <div class="card market__form">
         <ModuleForm client:visible mail={MAIL} submit={app(ext.submit)} text={resolved(form, lang)} mtext={resolved(moduleForm, lang)} options={moduleOptions} lang={lang === "en" ? undefined : lang} />
+      </div>
+    </div>
+  </section>
+
+  <!-- More details: the deeper layer (#propose is an old address of this page) -->
+  <section class="section" id="details">
+    <div class="wrap split split--rows">
+      <div>
+        <p class="eyebrow">{t("more.eyebrow")}</p>
+        <h2 class="h2">{t("more.title")}</h2>
+      </div>
+      <div class="more-list">
+        <Disclosure summary={t("more.propose.q")} id="propose">
+          <p>{t("more.propose.a")}</p>
+          <div class="actions"><a class="link" href={app(ext.submit)}>{t("more.propose.link")}</a></div>
+        </Disclosure>
+        <Disclosure summary={t("more.curriculum.q")}>
+          <p set:html={t("more.curriculum.a_html", { lp21: app(ext.lp21Tool) })} />
+        </Disclosure>
+        <Disclosure summary={t("more.contributors.q")}>
+          <p>{t("more.contributors.a")}</p>
+        </Disclosure>
+        <Disclosure summary={t("more.transparency.q")}>
+          <p>{t("more.transparency.a")}</p>
+          <div class="actions"><a class="btn btn--hub" href={app(ext.hub)}>{t("more.open")}</a></div>
+        </Disclosure>
       </div>
     </div>
   </section>
@@ -120,11 +141,10 @@ const areas = (["social", "nature", "technical"] as const)
 /* live modules.css: eyebrows are block flex, no line-box strut above them */
 main .eyebrow { display: flex; width: fit-content; max-width: none; }
 .avail__cta { display: grid; gap: 0.9rem; justify-items: start; }
-.market__paths { display: grid; gap: 1.25rem; margin-bottom: 1.5rem; }
-.market__paths h3 { margin-bottom: 0.35rem; }
-
-/* facts: live 14rem key column (the 9rem override goes) */
-.market__facts { list-style: none; margin-bottom: 1rem; }
+/* area cards: the one-sentence line carries the card; the keywords follow quietly */
+.area .area__short { margin: 0; font-size: var(--step-1); line-height: 1.35; color: var(--ink); }
+.area > .for { margin-top: .2rem; }
+.market .steps--stack { margin-top: .4rem; }
 
 /* the form surface = live .market__modal (card-bg, 1px line, 14px, 2rem) */
 .card.market__form {

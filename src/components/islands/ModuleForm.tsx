@@ -106,7 +106,8 @@ export default function ModuleForm({ mail, submit, text, mtext, options, lang }:
           </div>
           <label class="field">
             <span>{mtext.details}</span>
-            <textarea name="msg" rows={5} required placeholder={mtext.detailsPlaceholder} />
+            <span class="hint">{mtext.detailsHint}</span>
+            <textarea name="msg" rows={5} required />
           </label>
           <div class="vh" aria-hidden="true">
             <label>{`${text.website} `}<input name="website" type="text" tabIndex={-1} autocomplete="off" /></label>

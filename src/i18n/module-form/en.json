@@ -16,6 +16,6 @@
   "area.technical": "Technical",
   "area.unsure": "Not sure yet",
   "details": "Details",
-  "detailsPlaceholder": "Age group, group size, and roughly how long it should run.",
-  "storageNote": "Storage for materials and records can be requested from entrosana as part of it."
+  "storageNote": "Storage for materials and records can be requested from entrosana as part of it.",
+  "detailsHint": "Age group, group size, and roughly how long it should run."
 }
