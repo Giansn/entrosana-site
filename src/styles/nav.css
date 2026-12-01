@@ -18,6 +18,11 @@
 @media (min-width: 1260px) {
   .nav { width: 100%; max-width: 1200px; margin-inline: auto; }
 }
+/* short screens: the sticky pill takes less of the height (owner 2026-12-01: fit the screen) */
+@media (max-height: 720px) and (min-width: 821px) {
+  .nav { top: .5rem; margin-top: .5rem; }
+  .nav .nav__bar { height: 52px; }
+}
 .nav .nav__bar {
   display: flex;
   align-items: center;

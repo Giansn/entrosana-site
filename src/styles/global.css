@@ -50,7 +50,7 @@
   --gutter: clamp(1.25rem, .8rem + 2.5vw, 3.0rem);
   --radius: 14px;     /* live card/panel radius (shapes.css 2f); live's own --radius token is 4px */
   --radius-sm: 8px;
-  --section: clamp(3.5rem, 2rem + 7vw, 7rem);
+  --section: min(clamp(3.5rem, 2rem + 7vw, 7rem), max(3rem, 11vh));   /* also follows screen height: 112px from ~1020px tall, 66px at 600 (owner 2026-12-01: fit the screen) */
   font-size: 100%;
 }
 /* Live "Heller Arbeitsplatz" (owner 2026-09-11): still the DARK theme, never a

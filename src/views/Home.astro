@@ -160,10 +160,12 @@ const doors = [
 
 <style>
   /* ── hero: one column, the headline across the full measure ── */
-  .hero { padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2rem, 4vw, 3.25rem); }
+  /* every vertical measure also follows the screen height, so short laptop screens see the whole hero (owner 2026-12-01) */
+  .hero { padding-block: min(clamp(3rem, 6vw, 5.5rem), max(2rem, 8vh)) min(clamp(2rem, 4vw, 3.25rem), max(1.5rem, 5vh)); }
   /* the three doors start on the first screen of a laptop */
-  .hero + :global(.section) { padding-top: clamp(2.25rem, 4vw, 3.5rem); }
+  .hero + :global(.section) { padding-top: min(clamp(2.25rem, 4vw, 3.5rem), max(1.75rem, 5vh)); }
   .hero__copy > :not(.hero__h) { max-width: 46rem; }
+  .hero__copy > .actions { max-width: none; }   /* the four links stay on one line where the width allows */
 
   /* hero headline: the owner's three-line tagline, one sentence per line, regular weight (owner 2026-12-01) */
   .hero__h {
@@ -178,14 +180,14 @@ const doors = [
   .hero__h span { display: block; }
   .hero__h span + span { margin-top: .3em; }
   @media (min-width: 1000px) {
-    .hero__h { font-size: clamp(2rem, .9rem + 2.6vw, 3.6rem); line-height: 1.08; margin: 0 0 2rem; }
+    .hero__h { font-size: min(clamp(2rem, .9rem + 2.6vw, 3.6rem), max(2rem, 6.4vh)); line-height: 1.08; margin: 0 0 min(2rem, max(1.25rem, 4vh)); }
   }
 
   .hero__copy > .lede { margin: 0 0 1rem; }
   @media (min-width: 1000px) {
     .hero__copy > .lede { margin: 0; font-size: clamp(1.1rem, 1.02rem + .4vw, 1.3rem); line-height: 1.55; }   /* UX pass: the sentence that says what entrosana is reads at 20px */
   }
-  .hero .actions { margin-top: 1.9rem; }
+  .hero .actions { margin-top: min(1.9rem, max(1.1rem, 3vh)); }
 
   /* facts under the hero, packaged: one compact 2x2 block with the site's seal "›" marker (as on request-access),
      not four chips spread across the full line; one per line on phones */
