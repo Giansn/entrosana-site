@@ -1,0 +1,18 @@
+/* Card groups: B · divided frame (owner 2026-12-01, «i like the b3»; replaces the dark filled boxes).
+   One frame for the group, columns split by hair lines, like plates in a book (Oxide, IBM).
+   Scope: card grids (.grid > .card); offer/ladder rows and the forms are untouched. */
+.grid:has(> .card) {
+  gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.grid > .card {
+  background: none; border: 0; border-radius: 0; box-shadow: none; padding: 1.9rem 2rem 2.1rem;
+}
+@media (min-width: 820px) {
+  .grid > .card + .card { border-left: 1px solid var(--line); }
+  .grid > .card:first-child { padding-left: 0; }
+  .grid > .card:last-child { padding-right: 0; }
+}
+@media (max-width: 819.98px) {
+  .grid > .card { padding-left: 0; padding-right: 0; }
+  .grid > .card + .card { border-top: 1px solid var(--line); }
+}
