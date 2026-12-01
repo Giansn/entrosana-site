@@ -46,7 +46,8 @@ English pages do not show it).
 under the header, never over content, and is closed with a 44 px button.
 
 **What it offers.** Only a language into which this page is fully translated (`pages.ts`,
-`pageShare(path, lang) === 1`, worked out at build time and handed to the script). A German browser
+`fullyTranslated(path, lang)`: every text of the page and of the header and footer, worked out at
+build time and handed to the script). A German browser
 on an English page gets «Diese Seite gibt es auch auf Deutsch.» only if the German version of that
 page has every text; otherwise there is no hint. So the hint can never offer what the switcher
 calls «not translated yet, shown in English».

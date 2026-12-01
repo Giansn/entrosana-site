@@ -16,6 +16,7 @@ import { bundle as notfound } from "./notfound";
 import { bundle as form } from "./form";
 import { bundle as moduleForm } from "./module-form";
 import { bundle as figures } from "./figures";
+import { ui } from "./ui";
 
 const pageBundles: Record<string, Bundle<Dict>[]> = {
   "/": [home],
@@ -46,12 +47,21 @@ const legalPages: Record<string, string> = { "/privacy/": "privacy", "/imprint/"
 
 /** How much of a page a visitor gets in `lang` (0 to 1), for every kind of page:
  *  bundle pages by their texts, legal pages by their file, anything else 1.
- *  The language switcher and the one-time hint go by this: the hint offers a
- *  language only at 1, the switcher says "shown in English" at 0. */
+ *  The language switcher goes by this: it says "shown in English" at 0. */
 export function pageShare(path: string, lang: Locale): number {
   if (lang === defaultLocale) return 1;
   const p = path.split("#")[0];
   const legal = legalPages[p];
   if (legal) return legalFiles.includes(`/src/legal/${legal}.${lang}.html`) ? 1 : 0;
   return translatedShare(p, lang) ?? 1;
+}
+
+/** Whether a visitor gets this page entirely in `lang`: every text of the page
+ *  (pageShare === 1) and every text of the header and footer around it (the ui
+ *  bundle). Only then does the one-time hint offer the language: «this page is
+ *  also available in German» must be true for the whole screen. */
+export function fullyTranslated(path: string, lang: Locale): boolean {
+  if (lang === defaultLocale) return true;
+  const chrome = (ui[lang] ?? {}) as Dict;
+  return pageShare(path, lang) === 1 && Object.keys(ui.en).every((k) => chrome[k] !== undefined);
 }

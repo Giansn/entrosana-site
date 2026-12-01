@@ -130,7 +130,8 @@ entrosana.app's `lang-rule.js` (tests: `node --test tools/lang-rule.test.mjs`). 
 4. English.
 
 The hint appears when that language differs from the page's **and this page is fully translated
-into it** (`pages.ts`, `pageShare === 1`, decided at build time). A page that would still show
+into it** (`pages.ts`, `fullyTranslated`: every text of the page plus header and footer, decided
+at build time). A page that would still show
 English is never offered.
 
 **What is stored (owner 2026-12-01).** One flag, `localStorage["entrosana-lang-hint"] = "1"`: the

@@ -8,8 +8,9 @@
 // it speaks to its readers.
 //
 // What it offers (owner 2026-12-01): only a language into which THIS page is
-// fully translated (i18n/pages.ts pageShare === 1, worked out at build time
-// and handed to the script as data-offers). A page that would still show
+// fully translated (i18n/pages.ts fullyTranslated: every text of the page and
+// of the header and footer, worked out at build time and handed to the script
+// as data-offers). A page that would still show
 // English is never offered, so the hint cannot contradict the switcher's
 // «not translated yet, shown in English». No such language: no hint.
 //
@@ -29,7 +30,7 @@ import { enabledLocales, localeNames, type Locale } from "../i18n/config";
 import { countryCookie, countryHint, homeRedirect } from "../i18n/country";
 import countryTable from "../i18n/country-lang.json";
 import ruleSource from "../i18n/lang-rule.js?raw";
-import { pageShare } from "../i18n/pages";
+import { fullyTranslated } from "../i18n/pages";
 import { unprefixed } from "../i18n/paths";
 import { translator } from "../i18n/t";
 import { ui } from "../i18n/ui";
@@ -39,7 +40,7 @@ interface Props { lang: Locale; alternates: { lang: Locale; path: string }[] }
 const { lang, alternates } = Astro.props;
 const here = unprefixed(pagePath(Astro.url));
 const offers = alternates
-  .filter((a) => a.lang !== lang && pageShare(here, a.lang) === 1)
+  .filter((a) => a.lang !== lang && fullyTranslated(here, a.lang))
   .map((a) => {
     const t = translator(ui, a.lang);
     return { lang: a.lang, name: localeNames[a.lang], href: href(a.path), text: t("hint.text"), go: t("hint.go"), close: t("hint.dismiss") };
