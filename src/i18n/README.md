@@ -72,7 +72,8 @@ Then:
 - `npm run build:pseudo`: German filled with stretched, accented English (`⟦Ŝţŕéţçĥéđĥĥ⟧`) into
   `dist-pseudo/`. Plain English on a `/de/` page there is a text that misses the i18n layer; a
   broken layout there is one German may break too.
-- `I18N_HINT=1` shows the language hint in a test build.
+- `I18N_HINT=1` shows the language hint in a test build; `I18N_COUNTRY=1` and `I18N_HOME_REDIRECT=1`
+  turn on the two country switches (with `I18N_LOCALES=en,de`, since a hint needs a second language).
 
 ## Switches (`config.ts`)
 
@@ -81,6 +82,8 @@ Then:
 | `PUBLISHED` | `["en"]` | languages with pages, switcher, hreflang, sitemap pairs |
 | `onlyPages` | `{}` | publish a language page by page, e.g. `de: ["/", "/privacy/", "/imprint/", "/404/"]` |
 | `HINT` | `false` | one-time hint for visitors whose browser prefers another published language |
+| `COUNTRY_HINT` (`country.ts`) | `false` | the hint also uses the visitor's country (cookie `cc` from nginx); implies `HINT` |
+| `HOME_REDIRECT` (`country.ts`) | `false` | first visit to the bare `/` without a stored choice goes to the suggested language once; implies `HINT` |
 | `appLangParam` | `"lang"` | links to entrosana.app from /de/ and /es/ carry `?lang=de`; `null` turns it off |
 | `bindingLegalLocale` | `"de"` | translated legal texts point to the German one as binding; `null`: no note |
 | `intlLocales` | en-GB, de-CH, es-419 | locale for dates and numbers (es-419: `1,234.5`, `35%`) |
@@ -110,3 +113,36 @@ Add it to `PUBLISHED`. That changes, in one build:
 
 The web server needs two lines as well (301 for the old privacy address, the German 404 page); the
 checklist is in the gap analysis outside this repo.
+
+## Country recognition (prepared 2026-12-01, off)
+
+Which language the hint offers is decided by `lang-rule.js`, the same file byte for byte as
+entrosana.app's `lang-rule.js` (tests: `node --test tools/lang-rule.test.mjs`). First match wins:
+
+1. **explicit**: `localStorage["entrosana-lang"]`. A click on a language link of this site (switcher,
+   hint) stores that language; dismissing the hint stores the page's own language.
+2. **browser**: `navigator.languages` in order, matched by primary subtag against the *published*
+   languages. If the browser names languages and none is published, the answer is English, not the
+   country: a Swiss French reader (`fr-CH, fr`) gets no German hint; with `de` in the list, they do.
+3. **country**: only when the browser names no language; `country-lang.json` (CH, DE, AT, LI → de;
+   ES and 19 Latin American countries → es). `XX`, `T1` and junk count as no country.
+4. English.
+
+The hint appears when that language differs from the page's and the page exists in it. Nothing is
+redirected, except with `HOME_REDIRECT`: the bare `/`, a first visit, no stored choice, a browser or
+country match, once (`localStorage["entrosana-lang-auto"]`).
+
+**Where the country comes from.** nginx sets `Set-Cookie: cc=CH; Path=/; Max-Age=3600; SameSite=Lax;
+Secure` on HTML responses, only for requests whose TCP peer is a Cloudflare address
+(`deploy/nginx/cloudflare-country.conf` + `entrosana-com-country.conf`; not installed). The page body is the
+same for everyone, so caching is unchanged (HTML is `DYNAMIC` at Cloudflare; no `Vary`). A spoofed
+`CF-IPCountry` sent straight to the origin gets no cookie, and a forged cookie can only show a wrong hint.
+
+**Turning it on**, in this order: publish a second language; install the two nginx files; set
+`COUNTRY_HINT = true`; add the privacy sentence (`~/entrosana-i18n/GAP.md`, P12).
+
+**HOME_REDIRECT trade-offs.** For: a German or Spanish visitor typing `entrosana.com` lands in their
+language at once. Against: it is a client-side jump after the English page has started to paint
+(a flash); a shared link to `/` opens in a different language for the recipient; analytics and
+"what did you see" support questions get harder; search engines are not affected (crawlers send no
+language and no country, and the jump never repeats). Recommendation: leave it off; the hint is enough.
