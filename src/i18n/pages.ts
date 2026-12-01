@@ -1,8 +1,9 @@
 // Which texts a page is made of, so the site can say plainly when a page in
 // German or Spanish still shows English: in the language switcher before the
 // click ("not translated yet, shown in English") and on the page itself.
-// Legal pages are not listed: they are whole files with their own note
-// (views/Legal.astro).
+// Legal pages are whole files (src/legal/<page>.<lang>.html) with their own
+// note on the page (views/Legal.astro); for the switcher and the hint they
+// count as translated when the language has its own file (pageShare).
 
 import { defaultLocale, type Locale } from "./config";
 import type { Bundle, Dict } from "./t";
@@ -37,4 +38,20 @@ export function translatedShare(path: string, lang: Locale): number | undefined 
     for (const k of Object.keys(b.en)) { all++; if (local[k] !== undefined) done++; }
   }
   return all ? done / all : 1;
+}
+
+// legal pages: translated means the language has its own text file
+const legalFiles = Object.keys(import.meta.glob("/src/legal/*.html"));
+const legalPages: Record<string, string> = { "/privacy/": "privacy", "/imprint/": "imprint" };
+
+/** How much of a page a visitor gets in `lang` (0 to 1), for every kind of page:
+ *  bundle pages by their texts, legal pages by their file, anything else 1.
+ *  The language switcher and the one-time hint go by this: the hint offers a
+ *  language only at 1, the switcher says "shown in English" at 0. */
+export function pageShare(path: string, lang: Locale): number {
+  if (lang === defaultLocale) return 1;
+  const p = path.split("#")[0];
+  const legal = legalPages[p];
+  if (legal) return legalFiles.includes(`/src/legal/${legal}.${lang}.html`) ? 1 : 0;
+  return translatedShare(p, lang) ?? 1;
 }

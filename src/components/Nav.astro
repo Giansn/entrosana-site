@@ -6,7 +6,7 @@ import SiteNav from "./islands/SiteNav";
 import { href, nav, pagePath } from "../lib/site";
 import { enabledLocales, localeNames, type Locale } from "../i18n/config";
 import { isPublished, localePath, unprefixed } from "../i18n/paths";
-import { translatedShare } from "../i18n/pages";
+import { pageShare } from "../i18n/pages";
 import { resolved } from "../i18n/t";
 import { ui } from "../i18n/ui";
 
@@ -25,7 +25,7 @@ const links = nav.map((l) => ({ href: to(l.href), label: text[l.key], current: c
 const languages = enabledLocales.length > 1
   ? enabledLocales.map((l) => {
       const exists = isPublished(l, current);
-      const share = exists ? translatedShare(current, l) : 0;
+      const share = exists ? pageShare(current, l) : 0;
       return {
         lang: l, name: localeNames[l], current: l === lang,
         href: exists ? href(localePath(l, current)) : null,
