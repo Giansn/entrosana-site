@@ -24,7 +24,7 @@
   "who.title": "Learners, parents, teachers and schools.",
   "who.learner": "The learner",
   "who.learner.tag": "on your own",
-  "who.learner.body": "Find your way into the topic or project you want. The search shows modules and contributions that fit the kind of learning you are after, at every school age.",
+  "who.learner.body": "Find your way into the topic or project you want. The search shows the modules and contributions that are there so far.",
   "who.parent": "The parent",
   "who.parent.tag": "support",
   "who.parent.body": "A learning method that does not fit can end in frustration, or in the loss of the will to learn. Adaptive learning is hard to provide alone. We support you with it.",
@@ -78,7 +78,7 @@
   "voice.privacy": "How the room handles your data",
   "part.eyebrow": "Take part",
   "part.title": "Bring a class, a question, or an idea.",
-  "part.body": "Parents, teachers and schools start with an account. Engineers join through the repository. Organisations, groups and families can ask for an individual offer. You work in a field we do not cover yet? Propose it as a new area.",
+  "part.body": "Parents, teachers and schools can create an account: it adds your own page and space for your files. Looking around, proposing and requesting need none. Engineers join through the repository. Organisations, groups and families can ask for an individual offer. You work in a field we do not cover yet? Propose it as a new area.",
   "part.account": "Create an account",
   "part.contribute": "Contribute",
   "part.offer": "Request an individual offer"
