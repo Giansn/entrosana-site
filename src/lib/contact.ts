@@ -16,7 +16,7 @@
 // to the Hub's API. An English form sends exactly what it sent before.
 import { MAIL } from "./site";
 
-/** Status texts, in the page's language (src/i18n/form); English if not given. */
+/** Status texts, in the page's language (src/i18n/form, resolved with the English fallback). */
 export interface SendText {
   sent: string; mailAppOpens: string; tryAgain: string; orWriteTo: string;
   tooMany: string; failed: string; stillHere: string; fromMailApp: string;
@@ -28,16 +28,6 @@ const API_ERRORS: Record<string, keyof SendText> = {
   "bad email": "err.badEmail",
   "name missing": "err.nameMissing",
   "interest missing": "err.interestMissing",
-};
-const EN: SendText = {
-  sent: "Sent.",
-  mailAppOpens: "Your mail app opens with the message filled in. Nothing opened? ",
-  tryAgain: "Try again",
-  orWriteTo: " or write to ",
-  tooMany: "Too many messages from here in the last hour.",
-  failed: "Sending failed.",
-  stillHere: "Your text is still here: ",
-  fromMailApp: "send it from your mail app",
 };
 
 const SET = import.meta.env.PUBLIC_CONTACT_ENDPOINT as string | undefined;
@@ -56,7 +46,7 @@ export interface Message {
   lang?: string;
 }
 
-export async function send(m: Message, x: SendText = EN): Promise<{ status: Status; sent: boolean }> {
+export async function send(m: Message, x: SendText): Promise<{ status: Status; sent: boolean }> {
   // honeypot: people never see this field, bots fill it in
   if (m.honeypot) return { status: { state: "ok", parts: [x.sent] }, sent: true };
 
