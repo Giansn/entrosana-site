@@ -83,7 +83,19 @@ Then:
 | `HINT` | `false` | one-time hint for visitors whose browser prefers another published language |
 | `appLangParam` | `"lang"` | links to entrosana.app from /de/ and /es/ carry `?lang=de`; `null` turns it off |
 | `bindingLegalLocale` | `"de"` | translated legal texts point to the German one as binding; `null`: no note |
-| `intlLocales` | en-GB, de-CH, es-ES | locale for dates and numbers, og:locale |
+| `intlLocales` | en-GB, de-CH, es-419 | locale for dates and numbers (es-419: `1,234.5`, `35%`) |
+| `ogLocales` | en_GB, de_CH, none for es | og:locale; Latin American Spanish has no valid `language_TERRITORY` code |
+
+## Language tags and address form (owner decisions 2026-12-01)
+
+| Where | German | Spanish | Why |
+|---|---|---|---|
+| path | `/de/` | `/es/` | |
+| `<html lang>`, switcher `hreflang`/`lang` | `de` | `es` | one Spanish version for every Spanish reader |
+| `<link hreflang>`, sitemap `xhtml:link` | `de` | `es` | Google accepts only ISO 639-1 + ISO 3166-1 alpha-2; it names `es-419` as unsupported |
+| dates and numbers (`intlLocales`) | `de-CH` (1’234.5) | `es-419` (1,234.5; 35%) | Latin American Spanish, not European |
+| `og:locale` (`ogLocales`) | `de_CH` | none | `es_419` is not `language_TERRITORY`; `es_LA` is Facebook-only and LA is Laos |
+| address form | «Sie» («Ihr Konto») | «usted» («su cuenta»), no «vosotros» | text only, no switch; glossary `~/entrosana-i18n/GLOSSARY.md` |
 
 ## Publishing a language
 

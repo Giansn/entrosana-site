@@ -1,8 +1,13 @@
 // Languages of the site. English is the source: every text exists in English
 // first, and German and Spanish fall back to it key by key.
 //
-// Every open decision about languages is one line in this file (see
+// Every switch about languages is one line in this file (see
 // src/i18n/README.md, "Switches"). Nothing else needs to change to publish.
+//
+// Owner decisions 2026-12-01: German addresses the reader with «Sie» (both
+// sites, mails included), Spanish with «usted», and Spanish is Latin American
+// (es-419), not European. The address form is a matter of the text alone; no
+// code switch depends on it.
 
 export const locales = ["en", "de", "es"] as const;
 export type Locale = (typeof locales)[number];
@@ -37,11 +42,26 @@ export const localeNames: Record<Locale, string> = {
   es: "Español",
 };
 
-/** Locale for dates and numbers (Intl). Swiss formats for German. */
+/** Locale for dates and numbers (Intl). Swiss formats for German, Latin
+ *  American for Spanish (owner 2026-12-01): es-419 writes 1,234.5 and 35%,
+ *  where es-ES would write 1234,5 and 35 %. The language tag itself (html lang,
+ *  hreflang, the /es/ path) stays «es»: there is one Spanish version for every
+ *  Spanish reader, and hreflang does not accept region 419 (Google). */
 export const intlLocales: Record<Locale, string> = {
   en: "en-GB",
   de: "de-CH",
-  es: "es-ES",
+  es: "es-419",
+};
+
+/** og:locale per language (Open Graph: language_TERRITORY, ISO 3166 territory).
+ *  Latin American Spanish has no such code: «419» is not a territory, and
+ *  Facebook's own umbrella code es_LA is outside the standard (LA is Laos).
+ *  null: the Spanish pages carry no og:locale and are not listed as
+ *  og:locale:alternate; previews still read the page's html lang. */
+export const ogLocales: Record<Locale, string | null> = {
+  en: "en_GB",
+  de: "de_CH",
+  es: null,
 };
 
 /** One-time hint for visitors whose browser prefers a published language
