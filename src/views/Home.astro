@@ -27,7 +27,8 @@ const doors = [
       <p class="eyebrow">{t("hero.eyebrow")}</p>
       <h1 class="hero__h">
         <span>{t("hero.title1")}</span>
-        <span class="hero__h2">{t("hero.title2")}</span>
+        <span>{t("hero.title2")}</span>
+        <span>{t("hero.title3")}</span>
       </h1>
       <p class="lede">{t("hero.lede")}</p>
       <div class="actions">
@@ -163,21 +164,20 @@ const doors = [
   .hero + :global(.section) { padding-top: clamp(2.25rem, 4vw, 3.5rem); }
   .hero__copy > :not(.hero__h) { max-width: 46rem; }
 
-  /* hero headline as live: two lines, one ink, weight carries the hierarchy (600 → 350) */
+  /* hero headline: the owner's three-line tagline, one sentence per line, regular weight (owner 2026-12-01) */
   .hero__h {
     font-family: var(--font-sans);
     font-size: clamp(2.2rem, 1.8rem + 2.4vw, 3.5rem);
-    font-weight: 600;
-    line-height: 1.02;
+    font-weight: 350;
+    line-height: 1.08;
     letter-spacing: -.028em;
     color: var(--ink);
     margin: .4rem 0 1.4rem;
   }
   .hero__h span { display: block; }
-  .hero__h2 { font-weight: 350; color: var(--ink); margin-top: 1.4rem; }
+  .hero__h span + span { margin-top: .3em; }
   @media (min-width: 1000px) {
     .hero__h { font-size: clamp(2rem, .9rem + 2.6vw, 3.6rem); line-height: 1.08; margin: 0 0 2rem; }
-    .hero__h2 { margin-top: 0; }
   }
 
   .hero__copy > .lede { margin: 0 0 1rem; }
