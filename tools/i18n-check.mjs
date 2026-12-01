@@ -3,6 +3,8 @@
 //
 //   node tools/i18n-check.mjs                 report every bundle and language
 //   node tools/i18n-check.mjs --strict        also fail on untranslated keys
+//   node tools/i18n-check.mjs --lang de       one language only (with --strict: the
+//                                             gate before publishing German)
 //   node tools/i18n-check.mjs --mark de [b]   record that the German texts (of
 //                                             bundle b, or all) are translated
 //                                             from today's English
@@ -55,8 +57,10 @@ if (args[0] === "--mark") {
 }
 
 const strict = args.includes("--strict");
+const only = args.includes("--lang") ? args[args.indexOf("--lang") + 1] : null;
+if (only && !LANGS.includes(only)) { console.error(`--lang needs one of: ${LANGS.join(", ")}`); process.exit(2); }
 let failed = false;
-for (const lang of LANGS) {
+for (const lang of LANGS.filter((l) => !only || l === only)) {
   for (const b of bundles) {
     const en = read(join(ROOT, b, "en.json"));
     const tr = read(join(ROOT, b, `${lang}.json`));
