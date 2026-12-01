@@ -1,0 +1,21 @@
+{
+  "want": "I want to",
+  "request": "Request a module",
+  "propose": "Propose a module",
+  "hubText": "Proposals go through the Hub: you confirm by mail, follow the proposal on its status page, and a person decides on each one, with the reason.",
+  "hubCta": "Propose it in the Hub",
+  "youAre": "You are",
+  "org.school": "School",
+  "org.family": "Homeschooling family",
+  "org.association": "Association or non-profit",
+  "org.practitioner": "Independent practitioner",
+  "org.other": "Other",
+  "area": "Area",
+  "area.social": "Social",
+  "area.nature": "Nature-based",
+  "area.technical": "Technical",
+  "area.unsure": "Not sure yet",
+  "details": "Details",
+  "storageNote": "Storage for materials and records can be requested from entrosana as part of it.",
+  "detailsHint": "Age group, group size, and roughly how long it should run."
+}

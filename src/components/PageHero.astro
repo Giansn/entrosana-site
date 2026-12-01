@@ -42,19 +42,19 @@ const hasAside = Astro.slots.has("aside");
 }
 /* the text column (live .ph__col--b: a flex column, gap 1rem) */
 .ph .ph__main > :not(.eyebrow):not(.ph__h) + :not(.eyebrow):not(.ph__h) { margin-top: 1rem; }
-.ph .ph__main > .lede { color: var(--ink-2); }                         /* 22.4px / 1.6, max 56ch */
+.ph .ph__main > .lede { color: var(--ink-2); font-size: clamp(1.1rem, 1.02rem + .4vw, 1.3rem); line-height: 1.55; }   /* 17.6 – 20.8px */
 
 /* ── default: lopsided split (live [data-hero="lopsided"]) ── */
 @media (min-width: 821px) {
   .ph:not(.ph--aside):not(:has(+ .legal-wrap)) .ph__main {
     display: grid;
-    grid-template-columns: minmax(0, .82fr) minmax(0, 1.45fr);        /* 391px | 691px at 1440 */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);           /* UX pass: literal headlines are longer than the slogans were; they get half the width */
     grid-template-rows: auto auto auto auto 1fr;
     column-gap: clamp(2rem, 4vw, 4.5rem);                             /* 57.6px */
     align-items: start;
   }
   .ph:not(.ph--aside):not(:has(+ .legal-wrap)) .ph__main > .eyebrow { grid-column: 1 / -1; grid-row: 1; justify-self: start; }
-  .ph:not(.ph--aside):not(:has(+ .legal-wrap)) .ph__main > .ph__h { grid-column: 1; grid-row: 2 / -1; max-width: 12ch; margin-bottom: 0; }    /* 282px */
+  .ph:not(.ph--aside):not(:has(+ .legal-wrap)) .ph__main > .ph__h { grid-column: 1; grid-row: 2 / -1; max-width: 20ch; margin-bottom: 0; text-wrap: balance; }
   .ph:not(.ph--aside):not(:has(+ .legal-wrap)) .ph__main > :not(.eyebrow):not(.ph__h) {
     grid-column: 2;
     max-width: calc(var(--step-0) * 31.39);                           /* live 62ch of the body face = 527px */

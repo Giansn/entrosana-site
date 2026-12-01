@@ -1,0 +1,31 @@
+---
+// 404 in any language: /404.html (English, the web server's error page) and
+// /<lang>/404/ for the others. Texts: src/i18n/notfound.
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import { nav } from "../lib/site";
+import type { Locale } from "../i18n/config";
+import { linker } from "../i18n/paths";
+import { translator } from "../i18n/t";
+import { ui } from "../i18n/ui";
+import { bundle } from "../i18n/notfound";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = translator(bundle, lang);
+const tu = translator(ui, lang);
+const to = linker(lang);
+---
+<Layout lang={lang} title={t("meta.title")}>
+  <PageHero eyebrow={t("eyebrow")} title={t("title")} lede={t("lede")}>
+    <ul class="lost">
+      {nav.map((l) => <li><a class="link" href={to(l.href)}>{tu(l.key)}</a></li>)}
+      <li><a class="link" href={to("/request-access/")}>{tu("nav.cta")}</a></li>
+      <li><a class="link" href={to("/")}>{t("home")}</a></li>
+    </ul>
+  </PageHero>
+</Layout>
+
+<style>
+  .lost { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1rem; }
+</style>

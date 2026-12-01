@@ -33,22 +33,18 @@ export const ext = {
   arboro: "https://arboro.entrosana.com/demo",
 } as const;
 
-/** Primary navigation. One name per area, used everywhere on the site. */
+/** Primary navigation. One name per area, used everywhere on the site; the
+ *  names are in src/i18n/ui (`key`). */
 export const nav = [
-  { href: "/modules/", label: "Modules" },
-  { href: "/service/", label: "Back office" },
-  { href: "/hub/", label: "Hub" },
+  { href: "/modules/", key: "nav.modules" },
+  { href: "/service/", key: "nav.service" },
+  { href: "/hub/", key: "nav.hub" },
 ] as const;
 
-/** Values of the "Interested in" field; `?interest=<id>` preselects one. */
+/** Values of the "Interested in" field; `?interest=<id>` preselects one. The
+ *  labels are in src/i18n/form (`interest.<id>`). */
 export const interests = [
-  { id: "accounting", label: "Back office · accounting" },
-  { id: "hr", label: "Back office · HR & payroll" },
-  { id: "consulting", label: "Back office · consulting" },
-  { id: "hub", label: "Hub · co-created learning" },
-  { id: "modules", label: "Modules · for our school or family" },
-  { id: "offer", label: "Individual offer · organisation, group or family" },
-  { id: "contributing", label: "Contributing · connector or module" },
-  { id: "partnership", label: "Partnership · foundation or research" },
-  { id: "track", label: "Proposing · a new domain" },   // id kept for old ?interest= links
+  "modules", "accounting", "hr", "consulting", "offer", "hub", "contributing", "partnership",
+  "track",   // id kept for old ?interest= links
+  "other",
 ] as const;

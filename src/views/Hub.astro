@@ -1,0 +1,147 @@
+---
+// Hub page in any language (src/pages/hub.astro for English,
+// src/pages/[lang]/hub.astro for the others). Texts: src/i18n/hub.
+import Layout from "../layouts/Layout.astro";
+import HubLangNote from "../components/HubLangNote.astro";
+import PageHero from "../components/PageHero.astro";
+import Disclosure from "../components/Disclosure.astro";
+import HubStack from "../components/HubStack.astro";
+import { ext } from "../lib/site";
+import type { Locale } from "../i18n/config";
+import { appLink, linker } from "../i18n/paths";
+import { translator } from "../i18n/t";
+import { bundle } from "../i18n/hub";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = translator(bundle, lang);
+const to = linker(lang);
+const app = (url: string) => appLink(url, lang);
+
+const structure = (["overview", "tools", "modules", "projects", "record", "contribute"] as const)
+  .map((k) => [t(`plan.${k}`), t(`plan.${k}.v`)]);
+const people = (["learner", "parent", "teacher"] as const)
+  .map((k) => ({ who: t(`who.${k}`), tag: t(`who.${k}.tag`), body: t(`who.${k}.body`) }));
+---
+<Layout lang={lang} title={t("meta.title")} description={t("meta.description")}>
+  <PageHero
+    eyebrow={t("hero.eyebrow")}
+    title={t("hero.title")}
+    lede={t("hero.lede")}>
+    <div class="actions">
+      <a class="btn btn--hub" href={app(ext.hub)}>{t("hero.open")}</a>
+      <a class="link" href={to("/request-access/?interest=offer")}>{t("hero.offer")}</a>
+    </div>
+    <HubLangNote lang={lang} />
+  </PageHero>
+
+  <!-- What you can do there: the same three things entrosana.app/start shows -->
+  <section class="section" id="do">
+    <div class="wrap">
+      <p class="eyebrow">{t("do.eyebrow")}</p>
+      <h2 class="h2">{t("do.title")}</h2>
+      <div class="grid grid--3">
+        <article class="card door">
+          <h3>{t("do.find.title")}</h3>
+          <p class="for">{t("do.find.for")}</p>
+          <p>{t("do.find.body")}</p>
+          <div class="door__actions"><a class="btn btn--hub" href={app(ext.hub)}>{t("do.find.open")}</a></div>
+        </article>
+        <article class="card door">
+          <h3>{t("do.ask.title")}</h3>
+          <p class="for">{t("do.ask.for")}</p>
+          <p>{t("do.ask.body")}</p>
+          <a class="link" href={to("/modules/#request")}>{t("do.ask.link")}</a>
+        </article>
+        <article class="card door">
+          <h3>{t("do.share.title")}</h3>
+          <p class="for">{t("do.share.for")}</p>
+          <p>{t("do.share.body")}</p>
+          <a class="link" href={app(ext.submit)}>{t("do.share.link")}</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who it's for -->
+  <section class="section band" id="who">
+    <div class="wrap">
+      <p class="eyebrow">{t("who.eyebrow")}</p>
+      <h2 class="h2">{t("who.title")}</h2>
+      <div class="grid grid--3">
+        {people.map((p) => (
+          <article class="card">
+            <p class="tag">{p.tag}</p>
+            <h3>{p.who}</h3>
+            <p>{p.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- More details: the deeper layer -->
+  <section class="section" id="details">
+    <div class="wrap">
+      <p class="eyebrow">{t("more.eyebrow")}</p>
+      <h2 class="h2">{t("more.title")}</h2>
+      <!-- rows at full width: the Hub figure needs the room to keep its labels readable -->
+      <div class="more-list">
+        <Disclosure summary={t("more.built.q")} id="structure">
+          <p>{t("more.built.a")}</p>
+          <ul class="plan__list">
+            {structure.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}
+          </ul>
+          <HubStack lang={lang} />
+        </Disclosure>
+        <Disclosure summary={t("more.record.q")} id="record">
+          <p>{t("more.record.a")}</p>
+        </Disclosure>
+        <Disclosure summary={t("more.open.q")} id="open">
+          <p>{t("more.open.a")}</p>
+          <ul class="facts">
+            <li class="fact"><span class="fact__k">{t("open.access.k")}</span><p class="fact__v">{t("open.access.v")}</p></li>
+            <li class="fact"><span class="fact__k">{t("open.data.k")}</span><p class="fact__v" set:html={t("open.data.v_html", { privacy: to("/privacy/") })} /></li>
+            <li class="fact"><span class="fact__k">{t("open.cloud.k")}</span><p class="fact__v">{t("open.cloud.v")}</p></li>
+          </ul>
+          <div class="actions"><a class="btn btn--ghost" href={ext.hubSource}>{t("more.open.repo")}</a></div>
+        </Disclosure>
+        <Disclosure summary={t("more.partners.q")} id="partners">
+          <p>{t("more.partners.p1")}</p>
+          <p set:html={t("more.partners.p2_html", { lp21: app(ext.lp21Tool) })} />
+          <p>{t("more.partners.p3")}</p>
+          <div class="actions"><a class="btn btn--ghost" href={to("/request-access/?interest=partnership")}>{t("more.partners.cta")}</a></div>
+        </Disclosure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Take part -->
+  <section class="section band closing">
+    <div class="wrap split split--stack">
+      <div>
+        <p class="eyebrow">{t("part.eyebrow")}</p>
+        <h2 class="h2 h2--wide">{t("part.title")}</h2>
+      </div>
+      <div>
+        <p>{t("part.body")}</p>
+        <div class="actions">
+          <a class="btn" href={app(ext.account)}>{t("part.account")}</a>
+          <a class="link" href={app(ext.contribute)}>{t("part.contribute")}</a>
+          <a class="link" href={to("/request-access/?interest=offer")}>{t("part.offer")}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+.plan__list { list-style: disc; margin: 0 0 .4rem; padding-left: 1.4rem; display: grid; gap: .35rem; }
+.plan__list li { color: var(--ink-2); max-width: 68ch; }
+.plan__list b { font-weight: 700; color: var(--ink); }
+.plan__list b::after { content: " "; }
+.more__body .fact { grid-template-columns: 1fr; gap: .2rem; padding-block: 1rem; }
+
+/* live /hub/ also loads modules.css: half spacing after the page hero */
+.section.ph + .section { padding-top: clamp(1.75rem, 1rem + 2.5vw, 3.25rem); }
+</style>

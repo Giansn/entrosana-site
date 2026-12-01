@@ -1,50 +1,91 @@
 ---
 import Mark from "./Mark.astro";
 import { href, ext, MAIL } from "../lib/site";
+import { enabledLocales, localeNames, type Locale } from "../i18n/config";
+import { isPublished, localePath, unprefixed } from "../i18n/paths";
+import { pageShare } from "../i18n/pages";
+import { pagePath } from "../lib/site";
+import { translator } from "../i18n/t";
+import { ui } from "../i18n/ui";
+
+interface Props { lang: Locale }
+const t = translator(ui, Astro.props.lang);
+const to = (path: string) => href(localePath(Astro.props.lang, path));
 const year = new Date().getFullYear();
+// The same language list as in the header (Nav.astro): every published
+// language in its own name, a real link to this page in that language.
+const lang = Astro.props.lang;
+const current = unprefixed(pagePath(Astro.url));
+const languages = enabledLocales.length > 1
+  ? enabledLocales.map((l) => {
+      const exists = isPublished(l, current);
+      const share = exists ? pageShare(current, l) : 0;
+      return {
+        lang: l, name: localeNames[l], current: l === lang,
+        href: exists ? href(localePath(l, current)) : null,
+        note: l === lang ? "" : !exists ? t("lang.onlyEnglish") : share === 0 ? t("lang.notYet") : "",
+      };
+    })
+  : [];
 ---
 <footer class="foot">
   <div class="wrap foot__inner">
     <div class="foot__brand">
-      <a href={href("/")} class="foot__logo" aria-label="entrosana — home">
+      <a href={to("/")} class="foot__logo" aria-label={t("nav.homeAria")}>
         <Mark size={30} />
         <span>entrosana</span>
       </a>
-      <p>Adaptive solutions for educational organisations, from the ground up. Swiss/EU data residency by design.</p>
+      <p>{t("foot.tagline")}</p>
       <p><a href={`mailto:${MAIL}`}>{MAIL}</a></p>
     </div>
-    <nav class="foot__cols" aria-label="Footer">
+    <nav class="foot__cols" aria-label={t("foot.aria")}>
       <div>
-        <h2 class="foot__h">Offer</h2>
+        <h2 class="foot__h">{t("foot.offer")}</h2>
         <ul>
-          <li><a href={href("/modules/")}>Modules</a></li>
-          <li><a href={href("/service/")}>Back office</a></li>
-          <li><a href={href("/hub/")}>Hub</a></li>
-          <li><a href={href("/service/#deploy")}>Where it runs</a></li>
+          <li><a href={to("/modules/")}>{t("nav.modules")}</a></li>
+          <li><a href={to("/service/")}>{t("nav.service")}</a></li>
+          <li><a href={to("/hub/")}>{t("nav.hub")}</a></li>
+          <li><a href={to("/service/#deploy")}>{t("foot.whereItRuns")}</a></li>
         </ul>
       </div>
       <div>
-        <h2 class="foot__h">Company</h2>
+        <h2 class="foot__h">{t("foot.company")}</h2>
         <ul>
-          <li><a href={href("/request-access/")}>Request access</a></li>
-          <li><a href={href("/imprint/")}>Imprint</a></li>
-          <li><a href={href("/privacy/")}>Privacy</a></li>
-          <li><a href={ext.hubSource}>Platform source (AGPL-3.0)</a></li>
-          <li><a href={ext.toolsSource}>Tools source (AGPL-3.0)</a></li>
+          <li><a href={to("/request-access/")}>{t("nav.cta")}</a></li>
+          <li><a href={to("/imprint/")}>{t("foot.imprint")}</a></li>
+          <li><a href={to("/privacy/")}>{t("foot.privacy")}</a></li>
+          <li><a href={ext.hubSource}>{t("foot.platformSource")}</a></li>
+          <li><a href={ext.toolsSource}>{t("foot.toolsSource")}</a></li>
         </ul>
       </div>
-      <div>
-        <h2 class="foot__h">Residency &amp; language</h2>
-        <ul class="foot__plain">
-          <li>Switzerland / EU</li>
-          <li>English · German · Spanish</li>
-        </ul>
-      </div>
+      {languages.length > 1 ? (
+        <div>
+          <h2 class="foot__h" id="foot-lang">{t("foot.language")}</h2>
+          <ul class="foot__langs" aria-labelledby="foot-lang">
+            {languages.map((l) => (
+              <li>
+                {l.href
+                  ? <a href={l.href} hreflang={l.lang} aria-current={l.current ? "true" : undefined}><span lang={l.lang}>{l.name}</span>{l.note && <span class="foot__note"> · {l.note}</span>}</a>
+                  : <span class="foot__nolink"><span lang={l.lang}>{l.name}</span><span class="foot__note"> · {l.note}</span></span>}
+              </li>
+            ))}
+          </ul>
+          <ul class="foot__plain"><li>{t("foot.region")}</li></ul>
+        </div>
+      ) : (
+        <div>
+          <h2 class="foot__h">{t("foot.residency")}</h2>
+          <ul class="foot__plain">
+            <li>{t("foot.region")}</li>
+            <li>{t("foot.languages")}</li>
+          </ul>
+        </div>
+      )}
     </nav>
   </div>
   <div class="wrap foot__base">
     <span>© {year} entrosana</span>
-    <span>Open source · AGPL-3.0</span>
+    <span>{t("foot.openSource")}</span>
   </div>
 </footer>
 
@@ -52,7 +93,7 @@ const year = new Date().getFullYear();
 .foot {
   --foot-ink: #E9EBE7;
   --foot-text: #c7cbd2;
-  --foot-dim: #9298A3;
+  --foot-dim: #B8BDC7;
   --foot-hover: #FFFFFF;
   position: relative;
   margin-top: auto;
@@ -64,7 +105,7 @@ const year = new Date().getFullYear();
 :global(:root[data-theme="light"]) .foot {
   --foot-ink: var(--ink);
   --foot-text: var(--ink-2);
-  --foot-dim: #5A5E66;
+  --foot-dim: #4F545D;
   --foot-hover: var(--ink);
 }
 /* tapering seam between content and footer */
@@ -171,6 +212,15 @@ const year = new Date().getFullYear();
   text-decoration: none;
 }
 .foot li a:hover { color: var(--foot-hover); }
+/* UX pass: footer links are 32px targets, 44px for a thumb */
+.foot li a { margin-bottom: .1rem; padding-block: .3rem; }
+@media (pointer: coarse) { .foot li a { padding-block: .6rem; margin-bottom: 0; } }
+/* the language list: the one you are reading carries the accent and is announced as current */
+.foot__langs a[aria-current="true"] { color: var(--seal); font-weight: 700; }
+.foot__nolink { display: block; padding-block: .3rem; font-size: var(--step--1); line-height: 1.6; color: var(--foot-dim); }
+.foot__note { color: var(--foot-dim); font-weight: 400; }
+/* on a phone the language list takes the full width, so a note fits on its line */
+@media (max-width: 599.98px) { .foot__cols > div:has(.foot__langs) { grid-column: 1 / -1; } }
 .foot__plain li {
   display: block;
   margin: .6rem 0 .45rem;

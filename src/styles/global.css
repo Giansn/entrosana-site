@@ -20,7 +20,7 @@
   --surface-2: #1F232B;   /* live --field-bg */
   --ink:       #e9ebe7;
   --ink-2:     #C6CAD1;
-  --muted:     #8F95A1;
+  --muted:     #B8BDC7;   /* was #8F95A1: 4.5:1 also where the ground glow lightens the page (UX pass 2026-12-01) */
   --line:      #454E60;
   --line-2:    #525C70;   /* new: live --line-2 */
   --control:   #5A6273;   /* live --line-ui */
@@ -29,7 +29,7 @@
   --seal-ink:  #071316;   /* live --btn-fg */
   --seal-soft: color-mix(in srgb, var(--seal) 10%, transparent); /* no WordPress counterpart */
   --verify:    #2FB89E;
-  --warn:      #D2685C;
+  --warn:      #EC9A90;   /* was #D2685C: 3.3:1 as small text */
   --shadow:    0 1px 2px rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.30);            /* live --shadow-1 */
   --shadow-1:  var(--shadow);
   --shadow-2:  0 4px 8px rgba(0,0,0,.42),0 14px 32px rgba(0,0,0,.45);           /* live --shadow-2 */
@@ -38,8 +38,9 @@
   --font-sans: Calibri, "Carlito", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "Inconsolata", "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --step--1: clamp(.78rem, .74rem + .2vw, .86rem);
-  --step-0:  clamp(.95rem, .9rem + .25vw, 1.05rem);
+  /* UX pass 2026-12-01: one step up. Carlito runs small; small text was 12.5–13.8px, body 15.2–16.8px. */
+  --step--1: clamp(.875rem, .84rem + .16vw, .95rem);     /* 14 – 15.2px */
+  --step-0:  clamp(1.0625rem, 1.03rem + .16vw, 1.125rem); /* 17 – 18px */
   --step-1:  clamp(1.15rem, 1.05rem + .5vw, 1.4rem);
   --step-2:  clamp(1.5rem, 1.3rem + 1vw, 2.1rem);
   --step-3:  clamp(2.1rem, 1.7rem + 2vw, 3.4rem);
@@ -60,7 +61,7 @@
     --bg:        #242830;
     --bg-2:      #2B303A;
     --ink-2:     #CDD1D8;
-    --muted:     #9AA0AC;
+    --muted:     #BCC1CA;
     --line:      #505A6E;
     --line-2:    #5E6980;
     --surface:   #2C323E;
@@ -75,12 +76,12 @@
   --surface-2: #FFFFFF;
   --ink:       #16181d;
   --ink-2:     #3A3F49;
-  --muted:     #6C7078;
+  --muted:     #4F545D;   /* was #6C7078: under 4.5:1 on the cyan ground */
   --line:      #86A0A6;
   --line-2:    #2C313B;
   --control:   #7F979E;
-  --seal:      #077183;
-  --seal-2:    #09606F;
+  --seal:      #06606F;   /* was #077183: 3.6:1 as small text on the cyan ground, now 4.6:1 */
+  --seal-2:    #055563;
   --seal-ink:  #FFFFFF;
   --verify:    #0E7C6B;
   --warn:      #B23A2E;
@@ -185,7 +186,7 @@ strong, b { font-weight: 700; }
 /* text inside a band */
 .band :is(h1, h2, h3) { color: #F2F3F0; }
 .band p:not([class]) { color: var(--ink-2); }
-body:not([data-page="home"]) .band .eyebrow { color: #9aa0ad; }
+body:not([data-page="home"]) .band .eyebrow { color: var(--muted); }
 body:not([data-page="home"]) .band p:not([class]),
 body:not([data-page="home"]) .band :is(.intro, .evidence li) { color: #c7cbd2; }
 :root[data-theme="light"] .band p:not([class]),
@@ -478,7 +479,7 @@ body:not([data-page="home"]) .band :is(.intro, .evidence li) { color: #c7cbd2; }
   border-radius: 999px;
   background: none;
   font-family: var(--font-mono);
-  font-size: .68rem;                           /* 10.88px */
+  font-size: .78rem;                           /* 12.5px (was 10.88px) */
   font-weight: 400;
   line-height: 1.6;                            /* pill height 22.64px */
   letter-spacing: .12em;
@@ -533,7 +534,7 @@ body:not([data-page="home"]) .band :is(.intro, .evidence li) { color: #c7cbd2; }
   width: 2.2rem; height: 2.2rem; display: grid; place-items: center;
   border: 1px solid var(--seal); border-radius: 50%;
   background: var(--bg);                       /* live var(--paper), also on a band */
-  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .04em; color: var(--seal);
+  font-family: var(--font-mono); font-size: .78rem; letter-spacing: .04em; color: var(--seal);
 }
 .band .steps > li::before { background: var(--bg); }
 .steps > li::after { content: none; }
@@ -789,7 +790,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   background: none;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: .68rem;                                            /* 10.88px */
+  font-size: .78rem;                                            /* 12.5px (was 10.88px) */
   font-weight: 400;
   line-height: 1.6;
   letter-spacing: .12em;
@@ -1077,3 +1078,138 @@ main > .band:last-child { border-bottom: 0; }
   background: var(--seal); color: var(--seal-ink); font-family: var(--font-mono); text-decoration: none;
 }
 .skip:focus { top: 1rem; }
+
+/* German and Spanish: long compound words in headings may hyphenate (the
+   browser knows the page language from <html lang>) instead of running out
+   of a narrow column; English is left exactly as it is. */
+html:not([lang="en"]) :is(h1, h2, h3) { hyphens: auto; overflow-wrap: break-word; }
+
+
+/* ══ UX PASS 2026-12-01 ════════════════════════════════════════════════════
+   First layer in plain language, a deeper layer on demand. Research and plan:
+   ~/entrosana-ux/RESEARCH.md, UX-PLAN.md. Rules here sit last on purpose:
+   they adjust the measured port above without rewriting it. */
+
+/* ── targets: text links are at least 32px high, 44px for a thumb ──────── */
+.link { padding-block: .3rem; border-bottom: 0; text-underline-offset: .3em; }
+.link:hover { border-bottom: 0; text-decoration: underline; }
+.actions .link { padding-block: .3rem; }
+.actions .link:hover { border-bottom: 0; text-decoration: underline; }
+@media (pointer: coarse) {
+  .link, .actions .link { padding-block: .7rem; }
+  .actions > .link { margin-block: 0; }
+}
+/* running-text links keep their underline visible, also where the text is quiet */
+.prose a, p a:not([class]), li a:not([class]) { text-decoration-thickness: 1px; }
+
+/* ── disclosure: the deeper layer ──────────────────────────────────────── */
+.more-list { margin-top: 1.6rem; border-top: 1px solid var(--line); }
+.band .more-list, .band .more--row { border-color: var(--line-2); }
+:root[data-theme="light"] .band .more-list,
+:root[data-theme="light"] .band .more--row { border-color: var(--line); }
+.more--row { border-bottom: 1px solid var(--line); }
+.more > summary { cursor: pointer; list-style: none; }
+.more > summary::-webkit-details-marker { display: none; }
+.more--row > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
+  min-height: 3.5rem;                                   /* 56px: the whole row is the target */
+  padding: .9rem 0;
+  font-family: var(--font-sans);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.band .more--row > summary { color: #F2F3F0; }
+:root[data-theme="light"] .band .more--row > summary { color: var(--ink); }
+/* plus that turns into a minus, drawn in the accent */
+.more > summary::after {
+  content: ""; flex: none;
+  width: 1rem; height: 1rem;
+  background:
+    linear-gradient(var(--seal), var(--seal)) center / 100% 2px no-repeat,
+    linear-gradient(var(--seal), var(--seal)) center / 2px 100% no-repeat;
+  transition: transform .18s ease;
+}
+.more[open] > summary::after {
+  background: linear-gradient(var(--seal), var(--seal)) center / 100% 2px no-repeat;
+  transform: rotate(180deg);
+}
+.more--row > summary:hover { color: var(--seal); }
+.band .more--row > summary:hover { color: var(--seal); }
+.more > summary:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; border-radius: 4px; }
+.more--row > .more__body { padding: .1rem 0 1.8rem; }
+.more__body > :last-child { margin-bottom: 0; }
+.more__body p { max-width: 68ch; color: var(--ink-2); }
+.band .more__body p:not([class]) { color: #c7cbd2; }
+:root[data-theme="light"] .band .more__body p:not([class]) { color: var(--ink-2); }
+.more__body .actions { margin-top: .6rem; }
+.more__body > .facts { margin-top: 1rem; }
+.more__body :is(.hs, .dl) { margin-top: 1.4rem; }
+/* small toggle inside a card: reads as a text link with the same plus */
+.more--inline { margin-top: auto; padding-top: .4rem; }
+.more--inline > summary {
+  display: inline-flex; align-items: center; gap: .6em;
+  min-height: 2.75rem;
+  font-family: var(--font-mono); font-size: var(--step--1); color: var(--seal);
+}
+.more--inline > summary::after { width: .7rem; height: .7rem; }
+.more--inline > summary:hover > span { text-decoration: underline; text-underline-offset: .3em; }
+.more--inline > .more__body { padding: .2rem 0 .4rem; }
+
+/* section with its heading left and the rows right (home "In short") */
+@media (min-width: 900px) {
+  .split--rows { grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); }
+}
+.split--rows > .more-list { margin-top: 0; }
+
+/* ── door cards: one offer each, the link sits on the card's floor ─────── */
+.door { gap: .6rem; }
+.door > p:not(.for) { margin: .3rem 0 .6rem; }
+.door > .link, .door > .door__actions { margin-top: auto; }
+.door__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.25rem; }
+[data-page="home"] .door .card__head { margin-bottom: 0; }
+.h2--wide { max-width: 24ch; }
+
+/* ── closing block: the next step, once per page ───────────────────────── */
+.closing p { color: var(--ink-2); }
+
+/* ── forms: labels in body size, fields 48px, hints visible ────────────── */
+.field { font-size: var(--step-0); gap: .4rem; color: var(--ink); }
+.field .opt { font-size: var(--step--1); }
+.field input, .field select, .field textarea {
+  min-height: 3rem;                                     /* 48px */
+  padding: .65em .8em;
+  border-radius: 8px;
+  font-size: max(1rem, var(--step-0));                  /* 16px and up: phones do not zoom into the field */
+}
+.field textarea { height: 8rem; min-height: 8rem; }
+.field .hint { order: 0; font-size: var(--step--1); line-height: 1.5; color: var(--muted); }
+.form .btn { min-height: 3rem; padding-inline: 1.8em; justify-content: center; }
+.form__foot { justify-items: start; gap: .2rem; }
+.form-status { font-family: var(--font-sans); font-size: var(--step-0); color: var(--ink-2); }
+.form-status[data-state="warn"] { color: var(--warn); }
+.form > p.small { font-family: var(--font-sans); margin: .6rem 0 0; }
+.market__form .field { font-family: var(--font-sans); }
+.market__form .field textarea { height: 8rem; min-height: 8rem; }
+.market__form .form-status { max-width: none; }
+.choice label { min-height: 3rem; font-size: var(--step-0); }
+
+/* ── language: the plain note on a page that still shows English, and the
+      line that says the Hub opens in the same language ─────────────────── */
+.langnote { width: min(100% - 2 * var(--gutter), var(--wrap)); max-width: none; margin: 1rem auto 0; }
+.langnote > span {
+  display: inline-block; padding: .45rem .9rem;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  font-size: var(--step--1); color: var(--ink-2);
+}
+.hubnote { margin: .6rem 0 0; font-size: var(--step--1); color: var(--muted); }
+
+/* ── legal: list of contents (privacy), built from the headings of the text ── */
+.toc { margin: 2rem 0 2.4rem; padding: 1rem 1.3rem; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.toc ol { margin: 0; padding-left: 1.6rem; columns: 2 14rem; column-gap: 2rem; }
+.toc li { break-inside: avoid; color: var(--ink-2); }
+.toc li a { display: inline-block; padding-block: .35rem; }
+@media (pointer: coarse) { .toc li a { padding-block: .6rem; } }
+.prose h2[id] { scroll-margin-top: 6.5rem; }

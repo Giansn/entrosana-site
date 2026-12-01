@@ -1,0 +1,124 @@
+---
+// One-time hint for a visitor who would rather read this page in another
+// published language: "This page is also available in German." Never a
+// redirect (except the bare home page under the switch homeRedirect, off).
+// Rendered only when config.languageHint is on (or a country switch,
+// i18n/country.ts) and the page exists in more than one published language.
+// Each language's hint is written in that language (ui bundle, hint.*), since
+// it speaks to its readers.
+//
+// What it offers (owner 2026-12-01): only a language into which THIS page is
+// fully translated (i18n/pages.ts fullyTranslated: every text of the page and
+// of the header and footer, worked out at build time and handed to the script
+// as data-offers). A page that would still show
+// English is never offered, so the hint cannot contradict the switcher's
+// «not translated yet, shown in English». No such language: no hint.
+//
+// Which language: src/i18n/lang-rule.js, the rule shared with entrosana.app
+// (browser languages > country > English). The rule's first step, an explicit
+// stored choice, is not used here: this site stores no language.
+//
+// What it stores (owner 2026-12-01): one flag, localStorage
+// "entrosana-lang-hint" = "1", meaning «the hint is done in this browser».
+// Closing the hint sets it; so does a click on any language link of this site
+// (switcher, footer list, the hint's own link), because whoever picks a
+// language by hand needs no hint. The flag holds no language, and nothing
+// reads storage to pick a language or to redirect. The country comes from the
+// cookie cc that nginx sets for requests from Cloudflare, and is read only
+// when countryHint is on (off).
+import { enabledLocales, localeNames, type Locale } from "../i18n/config";
+import { countryCookie, countryHint, homeRedirect } from "../i18n/country";
+import countryTable from "../i18n/country-lang.json";
+import ruleSource from "../i18n/lang-rule.js?raw";
+import { fullyTranslated } from "../i18n/pages";
+import { unprefixed } from "../i18n/paths";
+import { translator } from "../i18n/t";
+import { ui } from "../i18n/ui";
+import { href, pagePath } from "../lib/site";
+
+interface Props { lang: Locale; alternates: { lang: Locale; path: string }[] }
+const { lang, alternates } = Astro.props;
+const here = unprefixed(pagePath(Astro.url));
+const offers = alternates
+  .filter((a) => a.lang !== lang && fullyTranslated(here, a.lang))
+  .map((a) => {
+    const t = translator(ui, a.lang);
+    return { lang: a.lang, name: localeNames[a.lang], href: href(a.path), text: t("hint.text"), go: t("hint.go"), close: t("hint.dismiss") };
+  });
+const rule = {
+  published: enabledLocales,
+  table: countryHint ? Object.fromEntries(Object.entries(countryTable).filter(([k]) => !k.startsWith("_"))) : null,
+  cookie: countryCookie,
+  home: homeRedirect ? href("/") : null,
+};
+const ruleScript = ruleSource.replace(/^\/\*[\s\S]*?\*\/\s*/, "");   // the header comment stays in the repo
+---
+<script is:inline set:html={ruleScript}></script>
+<div class="langhint" hidden data-offers={JSON.stringify(offers)} data-rule={JSON.stringify(rule)}>
+  <p class="langhint__text"></p>
+  <a class="link langhint__go"></a>
+  <button class="langhint__close" type="button"><span aria-hidden="true">×</span><span class="vh"></span></button>
+</div>
+<script is:inline>
+  (function () {
+    var DONE = "entrosana-lang-hint", R = window.EntrosanaLangRule;   // the one stored value: a flag, never a language
+    var box = document.currentScript.previousElementSibling;
+    var done;
+    try { done = !!localStorage.getItem(DONE); } catch (e) { return; }   // nothing can be remembered: no hint
+    var finish = function () { try { localStorage.setItem(DONE, "1"); } catch (e) {} };
+    var offers = JSON.parse(box.getAttribute("data-offers") || "[]");
+    var cfg = JSON.parse(box.getAttribute("data-rule") || "{}");
+    var page = document.documentElement.lang;
+    // a click on a language link of this site (switcher, footer, the hint itself) ends the hint for good
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[hreflang]") : null;
+      if (a && a.host === location.host && (cfg.published || []).indexOf(a.hreflang) >= 0) finish();
+    });
+    if (!R || done || !offers.length) return;
+    var cc = "";
+    if (cfg.table) { var m = new RegExp("(?:^|;\\s*)" + cfg.cookie + "=([A-Za-z0-9]{2})(?:;|$)").exec(document.cookie); cc = m ? m[1] : ""; }
+    // explicit: null — no stored language exists; the rule goes by browser languages (and country, when on)
+    var o = { explicit: null, browser: navigator.languages || [navigator.language], country: cc, table: cfg.table,
+              published: cfg.published, offered: [page].concat(offers.map(function (x) { return x.lang; })), page: page,
+              path: cfg.home && location.pathname === cfg.home ? "/" : location.pathname, visited: false };
+    var find = function (l) { for (var i = 0; i < offers.length; i++) if (offers[i].lang === l) return offers[i]; return null; };
+    if (cfg.home) {   // HOME_REDIRECT (off): once, and only to a fully translated home page; the flag makes it once
+      var to = find(R.homeRedirect(o));
+      if (to) { finish(); location.replace(to.href); return; }
+    }
+    var hit = find(R.hint(o));
+    if (!hit) return;
+    box.setAttribute("lang", hit.lang);
+    box.querySelector(".langhint__text").textContent = hit.text;
+    var go = box.querySelector(".langhint__go");
+    go.textContent = hit.go; go.href = hit.href; go.hreflang = hit.lang;
+    var close = box.querySelector(".langhint__close");
+    close.querySelector(".vh").textContent = hit.close;
+    close.addEventListener("click", function () { finish(); box.hidden = true; });
+    box.hidden = false;
+  })();
+</script>
+
+<style>
+  /* UX pass 2026-12-01: in the page flow (never over content), text in reading size,
+     the close button a 44px target. */
+  .langhint {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.25rem;
+    width: min(var(--wrap, 1140px), calc(100% - 2 * var(--gutter)));
+    margin: 1rem auto 0; padding: .35rem .5rem .35rem 1.1rem;
+    border: 1px solid var(--line); border-radius: 14px;
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    font-size: var(--step-0); color: var(--ink);
+  }
+  .langhint[hidden] { display: none; }
+  .langhint__text { margin: 0; }
+  .langhint__go { font-size: var(--step--1); }
+  .langhint__close {
+    display: inline-grid; place-items: center;
+    width: 2.75rem; height: 2.75rem; margin-left: auto; padding: 0;
+    border: 0; border-radius: 50%; background: none;
+    color: var(--ink-2); font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer;
+  }
+  .langhint__close:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  .langhint__close:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px; }
+</style>

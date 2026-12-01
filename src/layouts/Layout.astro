@@ -1,4 +1,5 @@
 ---
+import { existsSync } from "node:fs";
 import "@fontsource/carlito/latin-400.css";
 import "@fontsource/carlito/latin-700.css";
 import "@fontsource/carlito/latin-ext-400.css";
@@ -9,29 +10,43 @@ import "../styles/global.css";
 import incLatin from "../fonts/inconsolata-latin.woff2?url";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import LanguageHint from "../components/LanguageHint.astro";
 import { href, pagePath } from "../lib/site";
+import { enabledLocales, languageHint, ogLocales, type Locale } from "../i18n/config";
+import { alternatesOf, localeOf, unprefixed } from "../i18n/paths";
+import { translatedShare } from "../i18n/pages";
+import { translator } from "../i18n/t";
+import { ui } from "../i18n/ui";
 
 interface Props {
   title?: string;
   description?: string;
-  lang?: string;
+  /** Defaults to the language of the URL (/de/… → de). */
+  lang?: Locale;
   /** Alternate-language version of this page (privacy EN ⇄ DE). */
   alternate?: { lang: string; path: string };
 }
-const {
-  title,
-  description = "Adaptive learning modules and open tooling for educational organisations, with a sealed, verifiable record of every step. Swiss/EU data residency by design.",
-  lang = "en",
-  alternate,
-} = Astro.props;
+const { title, alternate } = Astro.props;
+const lang = Astro.props.lang ?? localeOf(Astro.url);
+const t = translator(ui, lang);
+const description = Astro.props.description ?? t("meta.description");
 
-const fullTitle = title ? `${title} | entrosana` : "entrosana: adaptive learning and tooling for schools";
+const fullTitle = title ? t("meta.titleFormat", { title }) : t("meta.title");
+// hreflang for every published language of this page, once there is more than one
+const alternates = enabledLocales.length > 1 ? alternatesOf(Astro.url) : [];
+// og:locale (en_GB, de_CH; none for Spanish, see config.ts ogLocales) once more than one language is published
+const ogLocale = (l: Locale) => ogLocales[l];
 const canonical = new URL(Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/", Astro.site);
-const ogImage = new URL("/og.png", Astro.site);
+// link preview image: public/og.<lang>.png where one exists (tools/og-image.mjs), else the English one
+const ogImage = new URL(lang !== "en" && existsSync(`public/og.${lang}.png`) ? `/og.${lang}.png` : "/og.png", Astro.site);
 // Project-page previews (GitHub Pages under /entrosana-site/) stay out of
 // search results; the canonical origin is indexable.
 // live marks the front page on <body> (home-only button and focus details)
 const page = pagePath(Astro.url) === "/" ? "home" : "sub";
+// A page in German or Spanish whose texts are still English says so, and marks
+// the content as English for screen readers. (Legal pages carry their own note.)
+const share = lang === "en" ? 1 : translatedShare(unprefixed(pagePath(Astro.url)), lang) ?? 1;
+const fallback = share === 0 ? "all" : share < 1 ? "part" : null;
 const noindex = import.meta.env.BASE_URL !== "/" || process.env.ASTRO_NOINDEX === "1";
 ---
 <!doctype html>
@@ -44,6 +59,8 @@ const noindex = import.meta.env.BASE_URL !== "/" || process.env.ASTRO_NOINDEX ==
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     {alternate && <link rel="alternate" hreflang={alternate.lang} href={new URL(alternate.path, Astro.site)} />}
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={new URL(a.path, Astro.site)} />)}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(alternates[0].path, Astro.site)} />}
     <link rel="preload" href={incLatin} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="entrosana" />
@@ -53,6 +70,8 @@ const noindex = import.meta.env.BASE_URL !== "/" || process.env.ASTRO_NOINDEX ==
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    {alternates.length > 1 && ogLocale(lang) && <meta property="og:locale" content={ogLocale(lang)} />}
+    {alternates.length > 1 && ogLocale(lang) && alternates.filter((a) => a.lang !== lang && ogLocale(a.lang)).map((a) => <meta property="og:locale:alternate" content={ogLocale(a.lang)} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={href("/favicon.svg")} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={href("/apple-touch-icon.png")} />
@@ -70,11 +89,36 @@ const noindex = import.meta.env.BASE_URL !== "/" || process.env.ASTRO_NOINDEX ==
     </script>
   </head>
   <body data-page={page}>
-    <a class="skip" href="#main">Skip to content</a>
-    <Nav />
-    <main id="main" tabindex="-1">
+    <a class="skip" href="#main">{t("skip")}</a>
+    <Nav lang={lang} />
+    {languageHint && alternates.length > 1 && <LanguageHint lang={lang} alternates={alternates} />}
+    {fallback && <p class="langnote" role="note"><span>{t(`lang.fallback.${fallback}`)}</span></p>}
+    <main id="main" tabindex="-1" lang={fallback === "all" ? "en" : undefined}>
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
+    <!-- Deeper layer: a row called by its address (/service/#deploy, a link on the
+         same page) opens itself. Without JavaScript the row is scrolled to, closed. -->
+    <script is:inline>
+      (function () {
+        function reveal() {
+          var id = decodeURIComponent(location.hash.slice(1));
+          if (!id) return;
+          var el = document.getElementById(id);
+          if (!el) return;
+          var d = el.closest("details");
+          var opened = false;
+          while (d) { if (!d.open) { d.open = true; opened = true; } d = d.parentElement && d.parentElement.closest("details"); }
+          if (!opened) return;
+          el.scrollIntoView({ behavior: "instant" });
+          // a form above may still change its height while it starts up (/modules/#propose):
+          // settle once more, unless the visitor has scrolled in the meantime
+          var y = scrollY;
+          setTimeout(function () { if (Math.abs(scrollY - y) < 2) el.scrollIntoView({ behavior: "instant" }); }, 700);
+        }
+        addEventListener("hashchange", reveal);
+        reveal();
+      })();
+    </script>
   </body>
 </html>

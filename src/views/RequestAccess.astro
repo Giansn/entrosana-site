@@ -1,0 +1,113 @@
+---
+// Request access: the page in any language (src/pages/request-access.astro
+// for English, src/pages/[lang]/request-access.astro for the others).
+import Layout from "../layouts/Layout.astro";
+import HubLangNote from "../components/HubLangNote.astro";
+import PageHero from "../components/PageHero.astro";
+import ContactForm from "../components/islands/ContactForm";
+import { ext, href, interests, MAIL } from "../lib/site";
+import type { Locale } from "../i18n/config";
+import { appLink, localePath } from "../i18n/paths";
+import { resolved, translator } from "../i18n/t";
+import { bundle } from "../i18n/request-access";
+import { bundle as form } from "../i18n/form";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = translator(bundle, lang);
+const formText = resolved(form, lang);
+// the mail to info@ names the topic in English, whatever the page language
+const options = interests.map((id) => ({ id, value: form.en[`interest.${id}`], label: formText[`interest.${id}`] }));
+---
+<Layout lang={lang} title={t("meta.title")} description={t("meta.description")}>
+  <PageHero
+    eyebrow={t("hero.eyebrow")}
+    title={t("hero.title")}
+    lede={t("hero.lede")} />
+
+  <!-- The form first and wide; beside it the other ways to reach us -->
+  <section class="section access">
+    <div class="wrap access__grid">
+      <div class="card access__form">
+        <h2 class="vh">{t("form.heading")}</h2>
+        <ContactForm client:idle interests={options} mail={MAIL} text={formText} lang={lang === "en" ? undefined : lang} />
+      </div>
+      <aside class="access__other" aria-labelledby="other-h">
+        <h2 class="eyebrow" id="other-h">{t("other.title")}</h2>
+        <ul class="other">
+          <li>
+            <h3 class="other__k">{t("other.mail.k")}</h3>
+            <p set:html={t("other.mail.v_html", { mail: MAIL })} />
+          </li>
+          <li>
+            <h3 class="other__k">{t("other.hub.k")}</h3>
+            <p>{t("other.hub.v")}</p>
+            <a class="btn btn--hub" href={appLink(ext.contribute, lang)}>{t("other.hub.open")}</a>
+            <HubLangNote lang={lang} />
+          </li>
+        </ul>
+        <p class="small muted" set:html={t("other.privacy_html", { privacy: href(localePath(lang, "/privacy/")) })} />
+      </aside>
+    </div>
+  </section>
+
+  <!-- What to expect from a pilot: three points on a band -->
+  <section class="section band">
+    <div class="wrap">
+      <div class="access__aside">
+        <h2 class="eyebrow">{t("expect.eyebrow")}</h2>
+        <p class="intro">{t("expect.intro")}</p>
+        <ul class="facts">
+          {(["small", "measured", "honest"] as const).map((k) => (
+            <li class="fact"><span class="fact__k">{t(`expect.${k}.k`)}</span><p class="fact__v">{t(`expect.${k}.v`)}</p></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+/* The form stands on a card, left and wide; "Other ways" beside it (below it on a phone). */
+.access { padding-top: clamp(1rem, .5rem + 2vw, 2rem); }
+.access__grid { display: grid; gap: clamp(2rem, 1rem + 4vw, 4rem); align-items: start; }
+@media (min-width: 900px) { .access__grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+.card.access__form { display: block; padding: clamp(1.3rem, 1rem + 1.5vw, 2.2rem); }
+.access__form .form { max-width: none; gap: 1.15rem; }
+@media (min-width: 640px) {
+  .access__form .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; }
+}
+
+.access__other .eyebrow { margin-bottom: 1rem; }
+.other { list-style: none; display: grid; gap: 1.6rem; margin: 0 0 1.6rem; padding: 0; }
+.other__k { font-family: var(--font-sans); font-size: var(--step-1); font-weight: 600; line-height: 1.25; letter-spacing: 0; margin: 0 0 .35rem; color: var(--ink); }
+.other p { margin: 0 0 .7rem; color: var(--ink-2); }
+
+/* What to expect: three pillars */
+.access__aside .eyebrow { margin-bottom: 1rem; }
+.access__aside .intro { margin-bottom: 0; }
+.access__aside .facts {
+  display: grid;
+  gap: clamp(1rem, .5rem + 2vw, 2rem);
+  margin-top: 2rem;
+  border: 0;
+  list-style: none;
+}
+@media (min-width: 760px) { .access__aside .facts { grid-template-columns: repeat(3, 1fr); } }
+.access__aside .facts > .fact { display: block; padding: 0; border: 0; }
+.access__aside .facts > .fact > .fact__k {
+  display: block;
+  margin: 0 0 .5rem;
+  font-family: var(--font-mono);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #fff;
+}
+.access__aside .facts > .fact > .fact__k::before { content: "\203A  "; white-space: pre; color: var(--seal); }   /* "› " */
+:root[data-theme="light"] .access__aside .facts > .fact > .fact__k { color: var(--ink); }
+.access__aside .facts > .fact > .fact__v { margin: 0; max-width: 62ch; color: #c7cbd2; }
+:root[data-theme="light"] .access__aside .facts > .fact > .fact__v { color: var(--ink-2); }
+
+</style>

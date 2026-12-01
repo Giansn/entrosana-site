@@ -1,0 +1,160 @@
+---
+// Modules page in any language (src/pages/modules.astro for English,
+// src/pages/[lang]/modules.astro for the others). Texts: src/i18n/modules;
+// the form's texts: src/i18n/form and src/i18n/module-form.
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import ModuleForm from "../components/islands/ModuleForm";
+import Disclosure from "../components/Disclosure.astro";
+import { ext, MAIL } from "../lib/site";
+import type { Locale } from "../i18n/config";
+import { appLink } from "../i18n/paths";
+import { resolved, translator } from "../i18n/t";
+import { bundle } from "../i18n/modules";
+import { bundle as form } from "../i18n/form";
+import { bundle as moduleForm } from "../i18n/module-form";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = translator(bundle, lang);
+const app = (url: string) => appLink(url, lang);
+
+// the form's choices: label in the page's language, value in English (the mail to info@)
+const mt = translator(moduleForm, lang);
+const choice = (key: keyof typeof moduleForm.en) => ({ value: moduleForm.en[key], label: mt(key) });
+const moduleOptions = {
+  org: (["school", "family", "association", "practitioner", "other"] as const).map((k) => choice(`org.${k}`)),
+  area: (["social", "nature", "technical", "unsure"] as const).map((k) => choice(`area.${k}`)),
+};
+
+const areas = (["social", "nature", "technical"] as const)
+  .map((k) => ({ name: t(`areas.${k}`), keys: t(`areas.${k}.keys`), short: t(`areas.${k}.short`), body: t(`areas.${k}.body`) }));
+---
+<Layout lang={lang} title={t("meta.title")} description={t("meta.description")}>
+  <PageHero
+    eyebrow={t("hero.eyebrow")}
+    title={t("hero.title")}
+    lede={t("hero.lede")}>
+    <div class="actions">
+      <a class="btn" href="#request">{t("hero.request")}</a>
+      <a class="link" href="#available">{t("hero.try")}</a>
+    </div>
+  </PageHero>
+
+  <!-- Available now: the most useful thing on the page, so it comes first -->
+  <section class="section band" id="available">
+    <div class="wrap">
+      <article class="card avail">
+        <div class="avail__main">
+          <p class="eyebrow">{t("avail.eyebrow")}</p>
+          <h2 class="h2">{t("avail.title")}</h2>
+          <div class="card__head"><h3>{t("avail.module")}</h3><span class="chip chip--live">{t("avail.chip")}</span></div>
+          <p class="for">{t("avail.for")}</p>
+          <p>{t("avail.body")}</p>
+        </div>
+        <div class="avail__cta">
+          <a class="btn" href={app(ext.firstModule)}>{t("avail.open")}</a>
+          <p class="small muted">{t("avail.note")}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Areas: one sentence each on the first layer, the full description one click away -->
+  <section class="section" id="areas">
+    <div class="wrap">
+      <p class="eyebrow">{t("areas.eyebrow")}</p>
+      <h2 class="h2">{t("areas.title")}</h2>
+      <p class="intro">{t("areas.intro")}</p>
+      <div class="grid grid--3">
+        {areas.map((a) => (
+          <article class="card area">
+            <h3>{a.name}</h3>
+            <p class="area__short">{a.short}</p>
+            <p class="for">{a.keys}</p>
+            <Disclosure summary={t("areas.more")} variant="inline">
+              <p>{a.body}</p>
+            </Disclosure>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Request a module: three steps, then the form -->
+  <section class="section band" id="request">
+    <div class="wrap split">
+      <div class="market">
+        <p class="eyebrow">{t("request.eyebrow")}</p>
+        <h2 class="h2">{t("request.title")}</h2>
+        <ol class="steps steps--stack">
+          {([1, 2, 3] as const).map((n) => (
+            <li>
+              <h3>{t(`request.step${n}.title`)}</h3>
+              <p>{t(`request.step${n}.body`)}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="card market__form">
+        <ModuleForm client:visible mail={MAIL} submit={app(ext.submit)} text={resolved(form, lang)} mtext={resolved(moduleForm, lang)} options={moduleOptions} lang={lang === "en" ? undefined : lang} />
+      </div>
+    </div>
+  </section>
+
+  <!-- More details: the deeper layer (#propose is an old address of this page) -->
+  <section class="section" id="details">
+    <div class="wrap split split--rows">
+      <div>
+        <p class="eyebrow">{t("more.eyebrow")}</p>
+        <h2 class="h2">{t("more.title")}</h2>
+      </div>
+      <div class="more-list">
+        <Disclosure summary={t("more.propose.q")} id="propose">
+          <p>{t("more.propose.a")}</p>
+          <div class="actions"><a class="link" href={app(ext.submit)}>{t("more.propose.link")}</a></div>
+        </Disclosure>
+        <Disclosure summary={t("more.curriculum.q")}>
+          <p set:html={t("more.curriculum.a_html", { lp21: app(ext.lp21Tool) })} />
+        </Disclosure>
+        <Disclosure summary={t("more.contributors.q")}>
+          <p>{t("more.contributors.a")}</p>
+        </Disclosure>
+        <Disclosure summary={t("more.transparency.q")}>
+          <p>{t("more.transparency.a")}</p>
+          <div class="actions"><a class="btn btn--hub" href={app(ext.hub)}>{t("more.open")}</a></div>
+        </Disclosure>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+/* live modules.css: the first section after the hero starts at half spacing */
+.section.ph + .section { padding-top: clamp(1.75rem, 1rem + 2.5vw, 3.25rem); }   /* 52px */
+
+.avail { display: grid; gap: 1.5rem 2.5rem; }
+@media (min-width: 880px) { .avail { grid-template-columns: 1.5fr 1fr; align-items: end; } }
+.avail .h2 { margin-bottom: 1.25rem; }
+.avail .card__head { max-width: 62ch; margin-bottom: 1.1rem; }   /* chip ends with the text measure */
+.avail__main > .for { margin: 0 0 1.5rem; }                      /* live: 16px + the 8px card gap */
+/* live modules.css: eyebrows are block flex, no line-box strut above them */
+main .eyebrow { display: flex; width: fit-content; max-width: none; }
+.avail__cta { display: grid; gap: 0.9rem; justify-items: start; }
+/* area cards: the one-sentence line carries the card; the keywords follow quietly */
+.area .area__short { margin: 0; font-size: var(--step-1); line-height: 1.35; color: var(--ink); }
+.area > .for { margin-top: .2rem; }
+.market .steps--stack { margin-top: .4rem; }
+
+/* the form surface = live .market__modal (card-bg, 1px line, 14px, 2rem) */
+.card.market__form {
+  display: block;
+  padding: clamp(1.3rem, 1rem + 1.5vw, 2rem);                       /* 32px */
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);       /* live dialog: 0 18px 60px rgba(0,0,0,.55) over a backdrop; inline it takes the card shadow */
+}
+@media (min-width: 880px) { .card.market__form { position: sticky; top: 6rem; } }
+
+</style>

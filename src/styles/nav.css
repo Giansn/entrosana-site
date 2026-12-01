@@ -171,3 +171,98 @@
   .nav__menu .nav__links > .nav__cta-item { display: block; }
   .nav__menu .nav__link--cta { color: var(--seal); }
 }
+
+/* language switcher: only rendered once a second language is published
+   (src/i18n/config.ts enabledLocales). In the bar: a button with the current
+   language in its own name (its code on phones) that opens the list. In the
+   footer: the same list.
+   Every entry is a real link to this page in that language. */
+.nav__langs { position: relative; display: flex; }
+.lang > summary { list-style: none; cursor: pointer; }
+.lang > summary::-webkit-details-marker { display: none; }
+.lang__button {
+  display: inline-flex; align-items: center; gap: .5em;
+  height: 2.75rem;                               /* 44px, as the theme switch */
+  padding: 0 .9rem;
+  border: 1px solid var(--control);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: .95rem;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: border-color .15s;
+}
+.lang__button::after {                           /* small chevron */
+  content: ""; width: .42em; height: .42em; margin-top: -.2em;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.lang[open] > .lang__button::after { margin-top: .2em; transform: rotate(225deg); }
+.lang__button:hover { border-color: var(--muted); }
+.lang__button:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+.lang__code { display: none; font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: .04em; }
+
+.lang__list { list-style: none; margin: 0; padding: 0; }
+.lang__menu {
+  position: absolute; top: calc(100% + .7rem); right: 0; z-index: 70;
+  min-width: 19rem;
+  padding: .4rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 20px 44px -22px rgba(0,0,0,.7);
+}
+.lang__opt {
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: 2.75rem;                           /* 44px */
+  padding: .45rem .8rem .45rem 2rem;
+  position: relative;
+  border-radius: 9px;
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.3;
+  color: var(--ink);
+  text-decoration: none;
+}
+a.lang__opt:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px; }
+/* the language you are reading: a tick and the accent, not colour alone */
+.lang__opt[aria-current="true"] { color: var(--seal); font-weight: 600; }
+.lang__opt[aria-current="true"]::before {
+  content: ""; position: absolute; left: .8rem; top: 50%;
+  width: .32em; height: .62em; margin-top: -.42em;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.lang__opt--none { color: var(--muted); }
+.lang__note { font-size: var(--step--1); font-weight: 400; color: var(--muted); }
+
+/* phones: the button stays in the bar, visible without opening anything
+   (the burger menu carries no second language list) */
+@media (max-width: 759.98px) {
+  /* four things in the narrow bar: nothing shrinks, the gaps tighten */
+  .nav:has(.nav__langs) .nav__bar { gap: .55rem; padding-inline: 1rem; }
+  .nav__burger, .lang__button, .theme { flex: none; }
+  .lang__name { display: none; }
+  .lang__code { display: inline; }
+  .lang__button { height: 44px; padding: 0 .75rem; border-radius: 12px; }
+  .lang__menu { position: fixed; top: 5.2rem; left: var(--gutter); right: var(--gutter); min-width: 0; }
+}
+
+/* With the switcher in the bar (two or more published languages) the wide bar
+   has less room, and German or Spanish labels run longer: items never break
+   inside, and between the burger breakpoint and 1100px the gaps tighten. One
+   language (today) leaves the bar exactly as it was. */
+.nav:has(.nav__langs) .nav__link,
+.nav:has(.nav__langs) .nav__cta { white-space: nowrap; }
+@media (min-width: 760px) and (max-width: 1099.98px) {
+  .nav:has(.nav__langs) .nav__bar { gap: 1rem; padding-inline: 1.1rem; }
+  .nav:has(.nav__langs) .nav__links { gap: 1rem; }
+  .nav:has(.nav__langs) .lang__button { padding-inline: .7rem; }
+  .nav:has(.nav__langs) .nav__cta { padding-inline: 1rem; }
+}
+
+/* very narrow phones: with the language button in the bar the spiral alone is the brand */
+@media (max-width: 379.98px) {
+  .nav:has(.nav__langs) .brand__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

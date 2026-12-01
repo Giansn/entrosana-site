@@ -8,7 +8,7 @@ import { useEffect, useState } from "preact/hooks";
 const KEY = "entrosana-theme";
 const isLight = () => document.documentElement.getAttribute("data-theme") === "light";
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ toLight, toDark, label }: { toLight: string; toDark: string; label: string }) {
   const [light, setLight] = useState(false);
   useEffect(() => setLight(isLight()), []);
 
@@ -26,10 +26,10 @@ export default function ThemeToggle() {
       class="theme"
       type="button"
       aria-pressed={light}
-      title={light ? "Switch to dark theme" : "Switch to light theme"}
+      title={light ? toDark : toLight}
       onClick={toggle}
     >
-      <span class="vh">Light theme</span>
+      <span class="vh">{label}</span>
       <span class="theme__glyph" aria-hidden="true">◐</span>
     </button>
   );
