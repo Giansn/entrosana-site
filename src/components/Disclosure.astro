@@ -1,0 +1,18 @@
+---
+// One expandable row: the deeper layer of a page. The summary is the first
+// layer (a question or a plain title); the slot holds the detail. Native
+// <details>, so it works without JavaScript; Layout.astro opens the row whose
+// id is called in the address (/service/#deploy).
+interface Props {
+  summary: string;
+  id?: string;
+  /** "row" = full-width row in a list (default); "inline" = small text toggle inside a card. */
+  variant?: "row" | "inline";
+  open?: boolean;
+}
+const { summary, id, variant = "row", open = false } = Astro.props;
+---
+<details class:list={["more", `more--${variant}`]} id={id} open={open}>
+  <summary><span>{summary}</span></summary>
+  <div class="more__body"><slot /></div>
+</details>

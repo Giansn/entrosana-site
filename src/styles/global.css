@@ -1083,3 +1083,113 @@ main > .band:last-child { border-bottom: 0; }
    browser knows the page language from <html lang>) instead of running out
    of a narrow column; English is left exactly as it is. */
 html:not([lang="en"]) :is(h1, h2, h3) { hyphens: auto; overflow-wrap: break-word; }
+
+
+/* ══ UX PASS 2026-12-01 ════════════════════════════════════════════════════
+   First layer in plain language, a deeper layer on demand. Research and plan:
+   ~/entrosana-ux/RESEARCH.md, UX-PLAN.md. Rules here sit last on purpose:
+   they adjust the measured port above without rewriting it. */
+
+/* ── targets: text links are at least 32px high, 44px for a thumb ──────── */
+.link { padding-block: .3rem; border-bottom: 0; text-underline-offset: .3em; }
+.link:hover { border-bottom: 0; text-decoration: underline; }
+.actions .link:hover { border-bottom: 0; text-decoration: underline; }
+@media (pointer: coarse) {
+  .link { padding-block: .7rem; }
+  .actions > .link { margin-block: 0; }
+}
+/* running-text links keep their underline visible, also where the text is quiet */
+.prose a, p a:not([class]), li a:not([class]) { text-decoration-thickness: 1px; }
+
+/* ── disclosure: the deeper layer ──────────────────────────────────────── */
+.more-list { margin-top: 1.6rem; border-top: 1px solid var(--line); }
+.band .more-list, .band .more--row { border-color: var(--line-2); }
+:root[data-theme="light"] .band .more-list,
+:root[data-theme="light"] .band .more--row { border-color: var(--line); }
+.more--row { border-bottom: 1px solid var(--line); }
+.more > summary { cursor: pointer; list-style: none; }
+.more > summary::-webkit-details-marker { display: none; }
+.more--row > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
+  min-height: 3.5rem;                                   /* 56px: the whole row is the target */
+  padding: .9rem 0;
+  font-family: var(--font-sans);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.band .more--row > summary { color: #F2F3F0; }
+:root[data-theme="light"] .band .more--row > summary { color: var(--ink); }
+/* plus that turns into a minus, drawn in the accent */
+.more > summary::after {
+  content: ""; flex: none;
+  width: 1rem; height: 1rem;
+  background:
+    linear-gradient(var(--seal), var(--seal)) center / 100% 2px no-repeat,
+    linear-gradient(var(--seal), var(--seal)) center / 2px 100% no-repeat;
+  transition: transform .18s ease;
+}
+.more[open] > summary::after {
+  background: linear-gradient(var(--seal), var(--seal)) center / 100% 2px no-repeat;
+  transform: rotate(180deg);
+}
+.more--row > summary:hover { color: var(--seal); }
+.band .more--row > summary:hover { color: var(--seal); }
+.more > summary:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; border-radius: 4px; }
+.more--row > .more__body { padding: .1rem 0 1.8rem; }
+.more__body > :last-child { margin-bottom: 0; }
+.more__body p { max-width: 68ch; color: var(--ink-2); }
+.band .more__body p:not([class]) { color: #c7cbd2; }
+:root[data-theme="light"] .band .more__body p:not([class]) { color: var(--ink-2); }
+.more__body .actions { margin-top: .6rem; }
+.more__body > .facts { margin-top: 1rem; }
+.more__body :is(.hs, .dl) { margin-top: 1.4rem; }
+/* small toggle inside a card: reads as a text link with the same plus */
+.more--inline { margin-top: auto; padding-top: .4rem; }
+.more--inline > summary {
+  display: inline-flex; align-items: center; gap: .6em;
+  min-height: 2.75rem;
+  font-family: var(--font-mono); font-size: var(--step--1); color: var(--seal);
+}
+.more--inline > summary::after { width: .7rem; height: .7rem; }
+.more--inline > summary:hover > span { text-decoration: underline; text-underline-offset: .3em; }
+.more--inline > .more__body { padding: .2rem 0 .4rem; }
+
+/* section with its heading left and the rows right (home "In short") */
+@media (min-width: 900px) {
+  .split--rows { grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); }
+}
+.split--rows > .more-list { margin-top: 0; }
+
+/* ── door cards: one offer each, the link sits on the card's floor ─────── */
+.door { gap: .6rem; }
+.door > p:not(.for) { margin: .3rem 0 .6rem; }
+.door > .link, .door > .door__actions { margin-top: auto; }
+.door__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.25rem; }
+[data-page="home"] .door .card__head { margin-bottom: 0; }
+.h2--wide { max-width: 24ch; }
+
+/* ── closing block: the next step, once per page ───────────────────────── */
+.closing p { color: var(--ink-2); }
+
+/* ── forms: labels in body size, fields 48px, hints visible ────────────── */
+.field { font-size: var(--step-0); gap: .4rem; color: var(--ink); }
+.field .opt { font-size: var(--step--1); }
+.field input, .field select, .field textarea {
+  min-height: 3rem;                                     /* 48px */
+  padding: .65em .8em;
+  border-radius: 8px;
+  font-size: max(1rem, var(--step-0));                  /* 16px and up: phones do not zoom into the field */
+}
+.field textarea { height: 8rem; min-height: 8rem; }
+.field .hint { order: 0; font-size: var(--step--1); line-height: 1.5; color: var(--muted); }
+.form .btn { min-height: 3rem; padding-inline: 1.8em; justify-content: center; }
+.form__foot { justify-items: start; gap: .2rem; }
+.form-status { font-family: var(--font-sans); font-size: var(--step-0); color: var(--ink-2); }
+.form-status[data-state="warn"] { color: var(--warn); }
+.form > p.small { font-family: var(--font-sans); margin: .6rem 0 0; }
+.market__form .field { font-family: var(--font-sans); }
+.market__form .field textarea { height: 8rem; min-height: 8rem; }
+.market__form .form-status { max-width: none; }
+.choice label { min-height: 3rem; font-size: var(--step-0); }
