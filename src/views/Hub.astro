@@ -129,6 +129,7 @@ const people = (["learner", "parent", "teacher"] as const)
         <ul class="facts">
           <li class="fact"><span class="fact__k">{t("voice.share.k")}</span><p class="fact__v">{t("voice.share.v")}</p></li>
           <li class="fact"><span class="fact__k">{t("voice.account.k")}</span><p class="fact__v" set:html={t("voice.account.v_html", { mail: voiceMail })} /></li>
+          <li class="fact"><span class="fact__k">{t("voice.rules.k")}</span><p class="fact__v">{t("voice.rules.v")}</p></li>
         </ul>
         <p class="voice__note">{t("voice.data")}</p>
         <div class="actions">
