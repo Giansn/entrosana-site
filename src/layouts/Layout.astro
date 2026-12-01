@@ -110,11 +110,11 @@ const noindex = import.meta.env.BASE_URL !== "/" || process.env.ASTRO_NOINDEX ==
           var opened = false;
           while (d) { if (!d.open) { d.open = true; opened = true; } d = d.parentElement && d.parentElement.closest("details"); }
           if (!opened) return;
-          el.scrollIntoView();
+          el.scrollIntoView({ behavior: "instant" });
           // a form above may still change its height while it starts up (/modules/#propose):
           // settle once more, unless the visitor has scrolled in the meantime
           var y = scrollY;
-          setTimeout(function () { if (Math.abs(scrollY - y) < 2) el.scrollIntoView(); }, 600);
+          setTimeout(function () { if (Math.abs(scrollY - y) < 2) el.scrollIntoView({ behavior: "instant" }); }, 700);
         }
         addEventListener("hashchange", reveal);
         reveal();
