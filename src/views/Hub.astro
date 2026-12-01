@@ -2,6 +2,7 @@
 // Hub page in any language (src/pages/hub.astro for English,
 // src/pages/[lang]/hub.astro for the others). Texts: src/i18n/hub.
 import Layout from "../layouts/Layout.astro";
+import HubLangNote from "../components/HubLangNote.astro";
 import PageHero from "../components/PageHero.astro";
 import Disclosure from "../components/Disclosure.astro";
 import HubStack from "../components/HubStack.astro";
@@ -31,6 +32,7 @@ const people = (["learner", "parent", "teacher"] as const)
       <a class="btn btn--hub" href={app(ext.hub)}>{t("hero.open")}</a>
       <a class="link" href={to("/request-access/?interest=offer")}>{t("hero.offer")}</a>
     </div>
+    <HubLangNote lang={lang} />
   </PageHero>
 
   <!-- What you can do there: the same three things entrosana.app/start shows -->

@@ -2,6 +2,7 @@
 // Request access: the page in any language (src/pages/request-access.astro
 // for English, src/pages/[lang]/request-access.astro for the others).
 import Layout from "../layouts/Layout.astro";
+import HubLangNote from "../components/HubLangNote.astro";
 import PageHero from "../components/PageHero.astro";
 import ContactForm from "../components/islands/ContactForm";
 import { ext, href, interests, MAIL } from "../lib/site";
@@ -42,6 +43,7 @@ const options = interests.map((id) => ({ id, value: form.en[`interest.${id}`], l
             <h3 class="other__k">{t("other.hub.k")}</h3>
             <p>{t("other.hub.v")}</p>
             <a class="btn btn--hub" href={appLink(ext.contribute, lang)}>{t("other.hub.open")}</a>
+            <HubLangNote lang={lang} />
           </li>
         </ul>
         <p class="small muted" set:html={t("other.privacy_html", { privacy: href(localePath(lang, "/privacy/")) })} />

@@ -11,7 +11,8 @@ import "../../styles/nav.css";
 // off the narrow-screen menu simply stays expanded (see nav.css).
 
 export interface NavLink { href: string; label: string; current: boolean }
-export interface LanguageLink { lang: string; name: string; href: string; current: boolean }
+/** `href` null: this page does not exist in that language. `note`: said in the page's language. */
+export interface LanguageLink { lang: string; name: string; href: string | null; current: boolean; note: string }
 export interface NavText {
   homeAria: string; primaryAria: string; menu: string; languageAria: string;
   toLight: string; toDark: string; themeLabel: string;
@@ -23,15 +24,45 @@ interface Props {
   cta: { href: string; label: string; current: boolean };
   /** Empty while the site is published in one language only. */
   languages: LanguageLink[];
+  /** Language of the page: the notes beside the language names are written in it. */
+  pageLang: string;
   text: NavText;
 }
 
 const WIDE = "(min-width: 760px)";   // live breakpoint
 
-export default function SiteNav({ home, homeCurrent, links, cta, languages, text }: Props) {
+export default function SiteNav({ home, homeCurrent, links, cta, languages, pageLang, text }: Props) {
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
+  const langMenu = useRef<HTMLDetailsElement>(null);
+
+  // the language list in the wide bar closes on Escape and on a click elsewhere
+  useEffect(() => {
+    const d = langMenu.current;
+    if (!d) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && d.open) { d.open = false; d.querySelector("summary")?.focus(); }
+    };
+    const onClick = (e: MouseEvent) => { if (d.open && !d.contains(e.target as Node)) d.open = false; };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("click", onClick); };
+  }, []);
+
+  const currentLanguage = languages.find((l) => l.current);
+  // one language entry: its own name, a real link to this page in that language
+  const option = (l: LanguageLink) => {
+    const inner = (
+      <>
+        <span lang={l.lang}>{l.name}</span>
+        {l.note && <span class="lang__note" lang={pageLang}>{l.note}</span>}
+      </>
+    );
+    return l.href
+      ? <a href={l.href} hreflang={l.lang} class="lang__opt" aria-current={l.current ? "true" : undefined}>{inner}</a>
+      : <span class="lang__opt lang__opt--none">{inner}</span>;
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -78,6 +109,15 @@ export default function SiteNav({ home, homeCurrent, links, cta, languages, text
             <li class="nav__cta-item">
               <a href={cta.href} class="nav__link nav__link--cta" aria-current={cta.current ? "page" : undefined} onClick={close}>{cta.label}</a>
             </li>
+            {/* the languages as the closing row of the open phone menu */}
+            {languages.length > 1 && (
+              <li class="nav__lang-row">
+                <span class="nav__lang-label" id="menu-lang">{text.languageAria}</span>
+                <ul class="lang__list" aria-labelledby="menu-lang">
+                  {languages.map((l) => <li key={l.lang}>{option(l)}</li>)}
+                </ul>
+              </li>
+            )}
           </ul>
         </nav>
 
@@ -94,9 +134,17 @@ export default function SiteNav({ home, homeCurrent, links, cta, languages, text
         </button>
         {languages.length > 1 && (
           <nav class="nav__langs" aria-label={text.languageAria}>
-            {languages.map((l) => (
-              <a key={l.lang} href={l.href} hreflang={l.lang} lang={l.lang} class="nav__lang" aria-current={l.current ? "true" : undefined}>{l.lang.toUpperCase()}<span class="vh"> {l.name}</span></a>
-            ))}
+            <details class="lang" ref={langMenu}>
+              <summary class="lang__button">
+                <span class="vh">{`${text.languageAria}: `}</span>
+                <span class="lang__name" lang={currentLanguage?.lang}>{currentLanguage?.name}</span>
+                {/* narrow bar: the code stands for the name, which is read out instead */}
+                <span class="lang__code" aria-hidden="true">{currentLanguage?.lang.toUpperCase()}</span>
+              </summary>
+              <ul class="lang__list lang__menu">
+                {languages.map((l) => <li key={l.lang}>{option(l)}</li>)}
+              </ul>
+            </details>
           </nav>
         )}
         <ThemeToggle toLight={text.toLight} toDark={text.toDark} label={text.themeLabel} />

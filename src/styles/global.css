@@ -1193,3 +1193,14 @@ html:not([lang="en"]) :is(h1, h2, h3) { hyphens: auto; overflow-wrap: break-word
 .market__form .field textarea { height: 8rem; min-height: 8rem; }
 .market__form .form-status { max-width: none; }
 .choice label { min-height: 3rem; font-size: var(--step-0); }
+
+/* ── language: the plain note on a page that still shows English, and the
+      line that says the Hub opens in the same language ─────────────────── */
+.langnote { width: min(100% - 2 * var(--gutter), var(--wrap)); max-width: none; margin: 1rem auto 0; }
+.langnote > span {
+  display: inline-block; padding: .45rem .9rem;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  font-size: var(--step--1); color: var(--ink-2);
+}
+.hubnote { margin: .6rem 0 0; font-size: var(--step--1); color: var(--muted); }

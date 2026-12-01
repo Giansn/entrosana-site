@@ -2,6 +2,7 @@
 // Home: the page in any language (src/pages/index.astro for English,
 // src/pages/[lang]/index.astro for the others). Texts: src/i18n/home.
 import Layout from "../layouts/Layout.astro";
+import HubLangNote from "../components/HubLangNote.astro";
 import Disclosure from "../components/Disclosure.astro";
 import { ext, MAIL } from "../lib/site";
 import type { Locale } from "../i18n/config";
@@ -64,6 +65,7 @@ const doors = [
             <a class="btn btn--hub" href={hub}>{t("doors.hub.open")}</a>
             <a class="link" href={to("/hub/")}>{t("doors.hub.learn")}</a>
           </div>
+          <HubLangNote lang={lang} />
         </article>
       </div>
     </div>

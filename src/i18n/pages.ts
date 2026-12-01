@@ -1,0 +1,40 @@
+// Which texts a page is made of, so the site can say plainly when a page in
+// German or Spanish still shows English: in the language switcher before the
+// click ("not translated yet, shown in English") and on the page itself.
+// Legal pages are not listed: they are whole files with their own note
+// (views/Legal.astro).
+
+import { defaultLocale, type Locale } from "./config";
+import type { Bundle, Dict } from "./t";
+import { bundle as home } from "./home";
+import { bundle as modules } from "./modules";
+import { bundle as service } from "./service";
+import { bundle as hub } from "./hub";
+import { bundle as requestAccess } from "./request-access";
+import { bundle as notfound } from "./notfound";
+import { bundle as form } from "./form";
+import { bundle as moduleForm } from "./module-form";
+import { bundle as figures } from "./figures";
+
+const pageBundles: Record<string, Bundle<Dict>[]> = {
+  "/": [home],
+  "/modules/": [modules, moduleForm],
+  "/service/": [service, figures],
+  "/hub/": [hub],
+  "/request-access/": [requestAccess, form],
+  "/404/": [notfound],
+};
+
+/** Share of a page's texts that exist in `lang` (0 to 1). English: 1.
+ *  undefined for a page that is not made of bundles (legal pages). */
+export function translatedShare(path: string, lang: Locale): number | undefined {
+  const bundles = pageBundles[path.split("#")[0]];
+  if (!bundles) return undefined;
+  if (lang === defaultLocale) return 1;
+  let all = 0, done = 0;
+  for (const b of bundles) {
+    const local = (b[lang] ?? {}) as Dict;
+    for (const k of Object.keys(b.en)) { all++; if (local[k] !== undefined) done++; }
+  }
+  return all ? done / all : 1;
+}

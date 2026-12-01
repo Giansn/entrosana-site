@@ -13,7 +13,8 @@ import Footer from "../components/Footer.astro";
 import LanguageHint from "../components/LanguageHint.astro";
 import { href, pagePath } from "../lib/site";
 import { enabledLocales, languageHint, ogLocales, type Locale } from "../i18n/config";
-import { alternatesOf, localeOf } from "../i18n/paths";
+import { alternatesOf, localeOf, unprefixed } from "../i18n/paths";
+import { translatedShare } from "../i18n/pages";
 import { translator } from "../i18n/t";
 import { ui } from "../i18n/ui";
 
@@ -42,6 +43,10 @@ const ogImage = new URL(lang !== "en" && existsSync(`public/og.${lang}.png`) ? `
 // search results; the canonical origin is indexable.
 // live marks the front page on <body> (home-only button and focus details)
 const page = pagePath(Astro.url) === "/" ? "home" : "sub";
+// A page in German or Spanish whose texts are still English says so, and marks
+// the content as English for screen readers. (Legal pages carry their own note.)
+const share = lang === "en" ? 1 : translatedShare(unprefixed(pagePath(Astro.url)), lang) ?? 1;
+const fallback = share === 0 ? "all" : share < 1 ? "part" : null;
 const noindex = import.meta.env.BASE_URL !== "/" || process.env.ASTRO_NOINDEX === "1";
 ---
 <!doctype html>
@@ -87,7 +92,8 @@ const noindex = import.meta.env.BASE_URL !== "/" || process.env.ASTRO_NOINDEX ==
     <a class="skip" href="#main">{t("skip")}</a>
     <Nav lang={lang} />
     {languageHint && alternates.length > 1 && <LanguageHint lang={lang} alternates={alternates} />}
-    <main id="main" tabindex="-1">
+    {fallback && <p class="langnote" role="note"><span>{t(`lang.fallback.${fallback}`)}</span></p>}
+    <main id="main" tabindex="-1" lang={fallback === "all" ? "en" : undefined}>
       <slot />
     </main>
     <Footer lang={lang} />
