@@ -109,15 +109,6 @@ export default function SiteNav({ home, homeCurrent, links, cta, languages, page
             <li class="nav__cta-item">
               <a href={cta.href} class="nav__link nav__link--cta" aria-current={cta.current ? "page" : undefined} onClick={close}>{cta.label}</a>
             </li>
-            {/* the languages as the closing row of the open phone menu */}
-            {languages.length > 1 && (
-              <li class="nav__lang-row">
-                <span class="nav__lang-label" id="menu-lang">{text.languageAria}</span>
-                <ul class="lang__list" aria-labelledby="menu-lang">
-                  {languages.map((l) => <li key={l.lang}>{option(l)}</li>)}
-                </ul>
-              </li>
-            )}
           </ul>
         </nav>
 

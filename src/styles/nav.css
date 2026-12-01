@@ -175,7 +175,7 @@
 /* language switcher: only rendered once a second language is published
    (src/i18n/config.ts enabledLocales). In the bar: a button with the current
    language in its own name (its code on phones) that opens the list. In the
-   open phone menu and in the footer: the same list, laid out in a row.
+   footer: the same list.
    Every entry is a real link to this page in that language. */
 .nav__langs { position: relative; display: flex; }
 .lang > summary { list-style: none; cursor: pointer; }
@@ -237,8 +237,8 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
 .lang__opt--none { color: var(--muted); }
 .lang__note { font-size: var(--step--1); font-weight: 400; color: var(--muted); }
 
-/* the row in the open phone menu (in the wide bar the button above is the switcher) */
-.nav__menu .nav__links > .nav__lang-row { display: none; }
+/* phones: the button stays in the bar, visible without opening anything
+   (the burger menu carries no second language list) */
 @media (max-width: 759.98px) {
   /* four things in the narrow bar: nothing shrinks, the gaps tighten */
   .nav:has(.nav__langs) .nav__bar { gap: .55rem; padding-inline: 1rem; }
@@ -247,18 +247,6 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
   .lang__code { display: inline; }
   .lang__button { height: 44px; padding: 0 .75rem; border-radius: 12px; }
   .lang__menu { position: fixed; top: 5.2rem; left: var(--gutter); right: var(--gutter); min-width: 0; }
-  .nav__menu .nav__links > .nav__lang-row {
-    display: block;
-    margin-top: .5rem; padding: .7rem .3rem .2rem;
-    border-top: 1px solid var(--line);
-  }
-  .nav__lang-label {
-    display: block; margin-bottom: .2rem;
-    font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
-  }
-  .nav__lang-row .lang__list { display: grid; gap: .1rem; }
-  .nav__lang-row .lang__opt { padding-left: 1.6rem; }
-  .nav__lang-row .lang__opt[aria-current="true"]::before { left: .3rem; }
 }
 
 /* With the switcher in the bar (two or more published languages) the wide bar
