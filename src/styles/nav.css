@@ -26,6 +26,11 @@
   height: 60px;
   padding: .6rem 1.5rem;
 }
+/* short screens: the sticky pill takes less of the height (owner 2026-12-01: fit the screen); after the 60px rule so it wins */
+@media (max-height: 720px) and (min-width: 821px) {
+  .nav { top: .5rem; margin-top: .5rem; }
+  .nav .nav__bar { height: 52px; }
+}
 
 /* brand lockup: spiral + one-colour wordmark */
 .brand {

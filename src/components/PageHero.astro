@@ -20,7 +20,7 @@ const hasAside = Astro.slots.has("aside");
 <style is:global>
 /* PageHero — live page-hero.css + shapes.css §5 + site.css .ph/.ph__h. */
 
-.section.ph { padding-bottom: clamp(2rem, 1rem + 3vw, 3rem); }        /* top = .section: 112px; bottom 48px */
+.section.ph { padding-bottom: min(clamp(2rem, 1rem + 3vw, 3rem), max(1.5rem, 5vh)); }        /* top = .section: 112px; bottom 48px */
 .ph .ph__grid { display: block; }
 .ph .ph__main > * { margin: 0; min-width: 0; }                        /* live .ph__col > * { margin: 0 } */
 .ph .ph__main > .eyebrow { margin-bottom: 1.25rem; }                  /* 20px */
@@ -33,8 +33,8 @@ const hasAside = Astro.slots.has("aside");
   max-width: 18ch;
   margin-bottom: 1.2rem;                                              /* 19.2px */
   font-family: var(--font-sans);
-  font-size: clamp(1.9rem, 1.6rem + 1.6vw, 2.9rem);                   /* 46.4px; 31.84px at 390 */
-  font-weight: 700;
+  font-size: min(clamp(1.9rem, 1.6rem + 1.6vw, 2.9rem), max(1.9rem, 6.2vh));   /* 46.4px; 31.84px at 390; 37px on a 600px-tall screen */
+  font-weight: 350;                                                   /* not bold, as the home hero (owner 2026-12-01) */
   line-height: 1;
   letter-spacing: -.015em;
   color: var(--ink);
