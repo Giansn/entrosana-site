@@ -27,5 +27,8 @@
   "interest.offer": "Individual offer · organisation, group or family",
   "interest.contributing": "Contributing · connector or module",
   "interest.partnership": "Partnership · foundation or research",
-  "interest.track": "Proposing · a new domain"
+  "interest.track": "Proposing · a new domain",
+  "err.badEmail": "bad email",
+  "err.nameMissing": "name missing",
+  "err.interestMissing": "interest missing"
 }

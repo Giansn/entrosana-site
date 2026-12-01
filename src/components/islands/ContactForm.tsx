@@ -6,7 +6,8 @@ import StatusLine from "./StatusLine";
 // preselects the topic. Without JS the form still works: it posts to the
 // visitor's mail app (mailto action, plain text).
 // Texts come in the page's language (`text`, from src/i18n/form). The mail to
-// info@ stays English: each topic's `value` is its English label.
+// info@ stays English: each topic's `value` is its English label, and a page in
+// another language adds its language code (lib/contact.ts).
 
 import type en from "../../i18n/form/en.json";
 
@@ -14,9 +15,11 @@ interface Props {
   interests: readonly { id: string; value: string; label: string }[];
   mail: string;
   text: typeof en;
+  /** Language of the page; English when left out. */
+  lang?: string;
 }
 
-export default function ContactForm({ interests, mail, text }: Props) {
+export default function ContactForm({ interests, mail, text, lang }: Props) {
   const [status, setStatus] = useState<Status>(idle);
   const [busy, setBusy] = useState(false);
   const select = useRef<HTMLSelectElement>(null);
@@ -38,6 +41,7 @@ export default function ContactForm({ interests, mail, text }: Props) {
       subject: `Access request: ${f.interest}`,
       body: `Name: ${f.name}\nOrganisation: ${f.org || "—"}\nEmail: ${f.email}\nInterested in: ${f.interest}\n\n${f.msg || ""}`,
       honeypot: f.website ?? "",
+      lang,
     }, text);
     setStatus(r.status);
     setBusy(false);
