@@ -9,6 +9,8 @@
 // (es-419), not European. The address form is a matter of the text alone; no
 // code switch depends on it.
 
+import { countryHint, homeRedirect } from "./country";
+
 export const locales = ["en", "de", "es"] as const;
 export type Locale = (typeof locales)[number];
 
@@ -68,7 +70,7 @@ export const ogLocales: Record<Locale, string | null> = {
  *  other than the page's: "This page is also in German". Off: no hint, no
  *  script. No automatic redirect either way (plan, decision 3). */
 const HINT = false;
-export const languageHint = HINT || process.env.I18N_HINT === "1";   // I18N_HINT=1: test builds only
+export const languageHint = HINT || countryHint || homeRedirect || process.env.I18N_HINT === "1";   // I18N_HINT=1: test builds only; country switches: country.ts
 
 /** Links to entrosana.app from a German or Spanish page carry the language as
  *  this query parameter (https://entrosana.app/start?lang=de), so the Hub can
