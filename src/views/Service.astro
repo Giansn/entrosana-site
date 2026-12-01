@@ -5,6 +5,7 @@ import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import DataLayers from "../components/DataLayers.astro";
 import DeployTable from "../components/DeployTable.astro";
+import Disclosure from "../components/Disclosure.astro";
 import { ext } from "../lib/site";
 import type { Locale } from "../i18n/config";
 import { linker } from "../i18n/paths";
@@ -27,21 +28,21 @@ const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
     lede={t("hero.lede")}>
     <div class="actions">
       <a class="btn" href={to("/request-access/?interest=accounting")}>{t("hero.cta")}</a>
-      <a class="link" href="#deploy">{t("hero.where")}</a>
+      <a class="link" href="#consulting">{t("hero.consulting")}</a>
     </div>
   </PageHero>
 
-  <!-- What we offer -->
+  <!-- What we offer: two rows in plain words; the technical side of the tools is one click away -->
   <section class="section">
     <div class="wrap">
       <p class="eyebrow">{t("offer.eyebrow")}</p>
-      <h2 class="h2">{t("offer.title")}</h2>
+      <h2 class="h2 h2--wide">{t("offer.title")}</h2>
       <div class="grid grid--2" data-shape="offer">
         <article class="card">
-          <div class="card__head"><h3>{t("offer.tools.title")}</h3><span class="chip">{t("offer.tools.chip")}</span></div>
+          <div class="card__head"><h3>{t("offer.tools.title")}</h3><span class="chip chip--dev">{t("offer.tools.chip")}</span></div>
           <p class="for">{t("offer.tools.for")}</p>
           <p>{t("offer.tools.body")}</p>
-          <a class="link" href={ext.lp21}>{t("offer.tools.link")}</a>
+          <a class="link" href="#tools">{t("offer.tools.link")}</a>
         </article>
         <article class="card">
           <div class="card__head"><h3>{t("offer.consulting.title")}</h3><span class="chip">{t("offer.consulting.chip")}</span></div>
@@ -54,57 +55,8 @@ const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
     </div>
   </section>
 
-  <!-- Data boundary -->
-  <section class="section" id="data">
-    <div class="wrap">
-      <p class="eyebrow">{t("data.eyebrow")}</p>
-      <h2 class="h2">{t("data.title")}</h2>
-      <p class="intro">{t("data.intro")}</p>
-      <DataLayers lang={lang} />
-    </div>
-  </section>
-
-  <!-- Connectors -->
-  <section class="section band">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">{t("conn.eyebrow")}</p>
-        <h2 class="h2">{t("conn.title")}</h2>
-      </div>
-      <div>
-        <p>{t("conn.p1")}</p>
-        <p>{t("conn.p2")}</p>
-        <div class="actions">
-          <a class="btn btn--ghost" href={ext.toolsSource}>{t("conn.cta")}</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Where it runs -->
-  <section class="section" id="deploy">
-    <div class="wrap">
-      <p class="eyebrow">{t("deploy.eyebrow")}</p>
-      <h2 class="h2" set:html={t("deploy.title_html")} />
-      <p class="intro">{t("deploy.intro")}</p>
-      <DeployTable lang={lang} />
-      <div class="grid grid--3 tiers" data-shape="spectrum">
-        {tiers.map((tier) => (
-          <article class="card">
-            <p class="tag">{tier.tag}</p>
-            <h3>{tier.name}</h3>
-            <span class="chip chip--dev">{t("deploy.chip")}</span>
-            <p>{tier.body}</p>
-            <p class="for">→ {tier.gist}</p>
-          </article>
-        ))}
-      </div>
-      <p class="xref small" set:html={t("deploy.xref_html", { privacy: to("/privacy/") })} />
-    </div>
-  </section>
-
   <!-- Consulting: the procedure in five stages, simplified from the guide «Leitfaden Beratungsablauf» 2.0 -->
-  <section class="section" id="consulting">
+  <section class="section band" id="consulting">
     <div class="wrap split">
       <div>
         <p class="eyebrow">{t("consulting.eyebrow")}</p>
@@ -126,14 +78,15 @@ const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
     </div>
   </section>
 
-  <!-- Pilot -->
-  <section class="section band">
+  <!-- Pilot: the next step -->
+  <section class="section closing" id="pilot">
     <div class="wrap split split--stack">
       <div>
         <p class="eyebrow">{t("pilot.eyebrow")}</p>
         <h2 class="h2">{t("pilot.title")}</h2>
       </div>
       <div>
+        <p class="pilot__what">{t("pilot.what")}</p>
         <p>{t("pilot.body")}</p>
         <p class="small muted">{t("pilot.legal")}</p>
         <div class="actions">
@@ -143,14 +96,53 @@ const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
       </div>
     </div>
   </section>
+
+  <!-- For IT and data protection: the deeper layer. #data and #deploy are addresses other pages link to. -->
+  <section class="section band" id="technical">
+    <div class="wrap">
+      <p class="eyebrow">{t("tech.eyebrow")}</p>
+      <h2 class="h2">{t("tech.title")}</h2>
+      <p class="intro">{t("tech.intro")}</p>
+      <div class="more-list">
+        <Disclosure summary={t("tech.tools.q")} id="tools">
+          <p>{t("tech.tools.a")}</p>
+          <div class="actions"><a class="link" href={ext.lp21}>{t("tech.tools.link")}</a></div>
+        </Disclosure>
+        <Disclosure summary={t("tech.data.q")} id="data">
+          <p>{t("tech.data.a")}</p>
+          <DataLayers lang={lang} />
+        </Disclosure>
+        <Disclosure summary={t("tech.deploy.q")} id="deploy">
+          <p>{t("tech.deploy.a")}</p>
+          <DeployTable lang={lang} />
+          <div class="grid grid--3 tiers" data-shape="spectrum">
+            {tiers.map((tier) => (
+              <article class="card">
+                <p class="tag">{tier.tag}</p>
+                <h3>{tier.name}</h3>
+                <span class="chip chip--dev">{t("deploy.chip")}</span>
+                <p>{tier.body}</p>
+                <p class="for">→ {tier.gist}</p>
+              </article>
+            ))}
+          </div>
+          <p class="xref small" set:html={t("deploy.xref_html", { privacy: to("/privacy/") })} />
+        </Disclosure>
+        <Disclosure summary={t("tech.conn.q")} id="connectors">
+          <p>{t("tech.conn.p1")}</p>
+          <p>{t("tech.conn.p2")}</p>
+          <div class="actions"><a class="btn btn--ghost" href={ext.toolsSource}>{t("tech.conn.cta")}</a></div>
+        </Disclosure>
+      </div>
+    </div>
+  </section>
 </Layout>
 
 <style is:global>
-/* the longer title would run to five lines in live's 12ch measure: balance it over the full track */
-@media (min-width: 821px) {
-  body .ph:not(.ph--aside):not(:has(+ .legal-wrap)) .ph__main > .ph__h { max-width: none; text-wrap: balance; }
-}
 .section .tiers { margin-top: 2.4rem; }                              /* live: below the figure */
 .xref { margin-top: 1.25rem; color: var(--muted); }
+.pilot__what { font-size: var(--step-1); line-height: 1.4; color: var(--ink); }
+/* inside a row the figures take the row's width; the wide intro measure applies */
+#technical .more__body > p:first-child { max-width: 72ch; }
 
 </style>
