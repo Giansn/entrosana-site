@@ -82,11 +82,10 @@ const people = (["learner", "parent", "teacher"] as const)
 
   <!-- More details: the deeper layer -->
   <section class="section" id="details">
-    <div class="wrap split split--rows">
-      <div>
-        <p class="eyebrow">{t("more.eyebrow")}</p>
-        <h2 class="h2">{t("more.title")}</h2>
-      </div>
+    <div class="wrap">
+      <p class="eyebrow">{t("more.eyebrow")}</p>
+      <h2 class="h2">{t("more.title")}</h2>
+      <!-- rows at full width: the Hub figure needs the room to keep its labels readable -->
       <div class="more-list">
         <Disclosure summary={t("more.built.q")} id="structure">
           <p>{t("more.built.a")}</p>

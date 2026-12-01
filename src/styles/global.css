@@ -1093,9 +1093,10 @@ html:not([lang="en"]) :is(h1, h2, h3) { hyphens: auto; overflow-wrap: break-word
 /* ── targets: text links are at least 32px high, 44px for a thumb ──────── */
 .link { padding-block: .3rem; border-bottom: 0; text-underline-offset: .3em; }
 .link:hover { border-bottom: 0; text-decoration: underline; }
+.actions .link { padding-block: .3rem; }
 .actions .link:hover { border-bottom: 0; text-decoration: underline; }
 @media (pointer: coarse) {
-  .link { padding-block: .7rem; }
+  .link, .actions .link { padding-block: .7rem; }
   .actions > .link { margin-block: 0; }
 }
 /* running-text links keep their underline visible, also where the text is quiet */
@@ -1204,3 +1205,12 @@ html:not([lang="en"]) :is(h1, h2, h3) { hyphens: auto; overflow-wrap: break-word
   font-size: var(--step--1); color: var(--ink-2);
 }
 .hubnote { margin: .6rem 0 0; font-size: var(--step--1); color: var(--muted); }
+
+/* ── legal: list of contents (privacy), built from the headings of the text ── */
+.toc { margin: 2rem 0 2.4rem; padding: 1.1rem 1.3rem 1rem; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.toc__h { margin: 0 0 .5rem; font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.toc ol { margin: 0; padding-left: 1.6rem; columns: 2 14rem; column-gap: 2rem; }
+.toc li { break-inside: avoid; color: var(--ink-2); }
+.toc li a { display: inline-block; padding-block: .35rem; }
+@media (pointer: coarse) { .toc li a { padding-block: .6rem; } }
+.prose h2[id] { scroll-margin-top: 6.5rem; }

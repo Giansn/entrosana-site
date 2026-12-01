@@ -36,6 +36,20 @@ const alternate = page === "privacy" && !deLive && (lang === "en" || lang === "d
 const bindingText = bindingLegalLocale && files[`../legal/${page}.${bindingLegalLocale}.html`];
 const bindingReachable = bindingLegalLocale && (page === "privacy" || isPublished(bindingLegalLocale, `/${page}/`));
 const binding = own && bindingText && bindingReachable && lang !== bindingLegalLocale && lang !== defaultLocale ? bindingLegalLocale : null;
+// Privacy is long (twelve sections): a list of contents after the opening
+// paragraphs jumps to each section. The headings get their ids here, at build
+// time; the legal file itself stays byte for byte what was written.
+const sections: { id: string; title: string }[] = [];
+const marked = page === "privacy"
+  ? body.replace(/<h2>([^<]+)<\/h2>/g, (_m, title: string) => {
+      const id = `s${sections.length + 1}`;
+      sections.push({ id, title });
+      return `<h2 id="${id}">${title}</h2>`;
+    })
+  : body;
+const cut = sections.length > 3 ? marked.indexOf('<h2 id="s1">') : -1;
+const opening = cut > 0 ? marked.slice(0, cut) : "";
+const rest = cut > 0 ? marked.slice(cut) : marked;
 const bindingHref = binding ? href(page === "privacy" ? versionOf(binding) : localePath(binding, `/${page}/`)) : "";
 ---
 <Layout lang={lang} title={t(`${page}.meta.title`)} description={t(`${page}.meta.description`)} alternate={alternate}>
@@ -50,7 +64,18 @@ const bindingHref = binding ? href(page === "privacy" ? versionOf(binding) : loc
     <div class="wrap">
       {binding && <p class="small muted" set:html={t("bindingNote_html", { binding: bindingHref, lang: binding })} />}
       {!own && <p class="small muted">{t("fallbackNote")}</p>}
-      <div class="prose legal" lang={own ? undefined : defaultLocale} set:html={body} />
+      <div class="prose legal" lang={own ? undefined : defaultLocale}>
+        {opening && <Fragment set:html={opening} />}
+        {opening && (
+          <nav class="toc" aria-labelledby="toc-h">
+            <p class="toc__h" id="toc-h">{t("privacy.toc")}</p>
+            <ol>
+              {sections.map((x) => <li><a href={`#${x.id}`}>{x.title.replace(/^\d+\.\s*/, "")}</a></li>)}
+            </ol>
+          </nav>
+        )}
+        <Fragment set:html={rest} />
+      </div>
     </div>
   </section>
 </Layout>

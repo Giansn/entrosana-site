@@ -17,7 +17,7 @@ export const pages = {
   "module-form": "/modules/ form (#request)",
   figures: "/ and /service/ (figures)",
 };
-const figurePages = { stack: "/ (Hub figure)", layers: "/service/ (data figure, #data)", table: "/service/ (deploy table, #deploy)" };
+const figurePages = { stack: "/hub/ (Hub figure, in the row «How the Hub is built»)", layers: "/service/ (data figure, #data)", table: "/service/ (deploy table, #deploy)" };
 
 /** Worksheet order: the order a visitor meets the texts. */
 export const order = ["ui", "home", "hub", "service", "modules", "request-access", "form", "module-form", "figures", "notfound", "legal"];
@@ -25,13 +25,17 @@ export const order = ["ui", "home", "hub", "service", "modules", "request-access
 // [pattern on "bundle:key", where, max (number = characters, "x1.3" = 1.3 × English), note]
 // First match wins for where/max; every matching note is added.
 export const rules = [
-  [/^ui:nav\.(modules|service|hub)$/, "header menu item", "x1.25", "All four header items (Modules, Back office, Hub, Request access) together must stay under about 42 characters, or the header breaks between 760 and 860 px."],
+  [/^ui:nav\.(modules|service|hub)$/, "header menu item", "x1.25", "All four header items (Modules, Back office, Hub, Get in touch) together must stay under about 42 characters, or the header breaks between 760 and 860 px."],
   [/^ui:nav\.cta$/, "header button (pill) and footer link", "x1.15", "See nav.modules: the header items share one line."],
   [/^ui:nav\..*Aria$|Aria$|\.aria$/, "screen-reader label (not visible)", null, null],
   [/^ui:meta\.titleFormat$/, "browser tab and search result title pattern", null, "Keep {title}. Usually unchanged: «{title} | entrosana»."],
   [/^ui:skip$/, "skip link (keyboard users, visible on focus)", null, null],
   [/^ui:nav\.menu$/, "menu button on phones (screen-reader label)", null, null],
   [/^ui:theme\./, "theme switch: tooltip / screen-reader label", null, null],
+  [/^ui:lang\.(onlyEnglish|notYet)$/, "language list (header, phone menu, footer): small note beside a language name", 44, "Lower case, no full stop: it follows the name of a language."],
+  [/^ui:lang\.fallback\./, "note at the top of a page whose texts are still English", null, null],
+  [/^ui:lang\.hubSame$/, "small line under a button that opens the Hub (German and Spanish pages only)", null, null],
+  [/^ui:foot\.language$/, "footer: heading of the language list (two or more languages published)", 20, null],
   [/^ui:hint\./, "one-time language hint bar (off by default)", null, "Speaks to readers of YOUR language on a page in another language: name your own language (German: «Diese Seite gibt es auch auf Deutsch.»)."],
   [/^ui:og\./, "text in the link preview image (og:image, 1200×630)", "x1.2", "After translating, run node tools/og-image.mjs <lang> to draw public/og.<lang>.png."],
   [/^ui:foot\.languages$/, "footer, plain list", null, "The three languages, named in your language."],
@@ -45,12 +49,17 @@ export const rules = [
   [/\.lede$|:lede$/, "lead paragraph under the main heading", null, null],
   [/\.chip$/, "status pill next to a card heading", 22, null],
   [/:hero\.fact\d$/, "fact under the home hero (mono, small)", "x1.3", null],
-  [/\.(cta|open|offer|request|try|source|repo|account|contribute|showcase|learn|where|link)$/, "button or text link", "x1.35", null],
+  [/\.(cta|open|offer|request|try|tryModule|source|repo|account|contribute|consulting|showcase|learn|privacy|where|link)$/, "button or text link", "x1.35", null],
   [/^figures:table\./, "deploy table cell (mono); on phones also the inline label", 14, null],
   [/^figures:(stack|layers)\./, "figure label (mono, small, inside a drawn box)", "x1.35", null],
   [/\.k$/, "fact label (mono, one line)", 28, null],
   [/\.v(_html)?$/, "fact text", null, null],
   [/\.for$/, "small line under a card heading", null, null],
+  [/\.q$/, "title of an expandable row (the deeper layer): a question or a plain title, best on one line", 60, null],
+  [/\.a(_html)?$|:tech\.conn\.p\d$|:more\.partners\.p\d(_html)?$/, "text inside an expandable row", null, null],
+  [/\.short$/, "one sentence on a card (first layer)", "x1.3", null],
+  [/:areas\.more$/, "small toggle on each area card", "x1.3", null],
+  [/^form:messageHint$|^module-form:detailsHint$/, "hint under a field label, always visible", null, null],
   [/^form:interest\./, "option in the «Interested in» list", 52, "The English label is what the inbox receives; yours is what the visitor sees."],
   [/^form:err\./, "error from the server, shown under the form", null, "The English is the server's own message, shown as it comes; a full sentence is fine here."],
   [/^form:/, "contact form", null, null],
@@ -65,14 +74,17 @@ export const rules = [
 
 // Notes on single keys, independent of layout.
 export const notes = {
-  "hub:part.body": "Owner rule: «track» never appears visibly. The English still says «new track»; translate as a new subject area and flag the English for the owner.",
   "modules:avail.module": "Module name, glossary: «Value System» (singular).",
-  "home:status.founder": "Personal name stays as written.",
-  "home:hub.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
+  "home:short.behind.a": "Personal name stays as written.",
+  "home:doors.hub.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
+  "home:short.contribute.open": "Fixed label everywhere: «Open the Hub» (glossary).",
   "hub:hero.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
-  "hub:does.console.link": "Fixed label everywhere: «Open the Hub» (glossary).",
-  "modules:market.open": "Fixed label everywhere: «Open the Hub» (glossary).",
+  "hub:do.find.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
+  "modules:more.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
+  "request-access:other.hub.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
   "hub:part.account": "Account, never «profile» (glossary).",
+  "hub:part.body": "Owner rule: «track» never appears visibly; the English says «new area».",
+  "ui:nav.cta": "One label for the contact page everywhere (header, home, footer, closing blocks).",
 };
 
 /** Context for one "bundle:key" (or "legal-file:<page>#<n>") and its English text. */
