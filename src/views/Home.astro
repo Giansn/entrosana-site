@@ -21,7 +21,7 @@ const doors = [
 ] as const;
 ---
 <Layout lang={lang}>
-  <!-- First layer: who it is for, what you get (two lines), what entrosana is (two sentences), one primary action -->
+  <!-- First layer: speaks to all three: schools, learners, contributors; one way in for each -->
   <section class="section hero">
     <div class="wrap hero__copy">
       <p class="eyebrow">{t("hero.eyebrow")}</p>
@@ -33,6 +33,7 @@ const doors = [
       <div class="actions">
         <a class="btn" href={to("/request-access/")}>{t("hero.cta")}</a>
         <a class="link" href={to("/modules/#available")}>{t("hero.tryModule")}</a>
+        <a class="link" href={appLink(ext.contribute, lang)}>{t("hero.contribute")}</a>
       </div>
       <ul class="hero__facts" aria-label={t("hero.factsAria")}>
         <li>{t("hero.fact1")}</li>
