@@ -50,7 +50,8 @@
   --gutter: clamp(1.25rem, .8rem + 2.5vw, 3.0rem);
   --radius: 14px;     /* live card/panel radius (shapes.css 2f); live's own --radius token is 4px */
   --radius-sm: 8px;
-  --section: min(clamp(3.5rem, 2rem + 7vw, 7rem), max(3rem, 11vh));   /* also follows screen height: 112px from ~1020px tall, 66px at 600 (owner 2026-12-01: fit the screen) */
+  --section: min(clamp(3.5rem, 2rem + 7vw, 7rem), max(3rem, 11vh));
+  --nav-block: calc(.8rem + 62px);   /* height the nav pill takes above <main>: top margin + 60px bar + border */   /* also follows screen height: 112px from ~1020px tall, 66px at 600 (owner 2026-12-01: fit the screen) */
   font-size: 100%;
 }
 /* Live "Heller Arbeitsplatz" (owner 2026-09-11): still the DARK theme, never a
@@ -153,6 +154,18 @@ strong, b { font-weight: 700; }
 
 /* ── section ground: band + seams ───────────────────────────────────────── */
 .section { padding-block: var(--section); }
+/* the first screen ends at a section edge: page heroes fill the screen below the nav,
+   so no half-cut line of the next section shows at the bottom (owner 2026-12-01).
+   Not on the legal pages and the roadmap, whose hero runs straight into the text. */
+@media (max-height: 720px) and (min-width: 821px) { :root { --nav-block: calc(.5rem + 54px); } }
+.section.hero,
+.section.ph:not(:has(.glance)):not(:has(+ .legal-wrap)) {
+  min-height: calc(100vh - var(--nav-block));
+  min-height: calc(100svh - var(--nav-block));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 /* tinted band = live .section--ink. Dark subpages: live leaves it untinted,
    only the hairlines (the fade lives in design-polish.css, front page only). */
 .band {
