@@ -90,9 +90,9 @@ const doors = [
   </section>
 
   <!-- In short: the deeper layer of the home page. The question is the first layer, the answer opens on demand.
-       (#status and #hub are old addresses of this page; they land here.) -->
+       (#status is an old address of this page and of the former roadmap: it opens «Is it finished?». #hub lands here too.) -->
   <section class="section" id="short">
-    <span id="status"></span><span id="hub"></span>
+    <span id="hub"></span>
     <div class="wrap split split--rows">
       <div>
         <p class="eyebrow">{t("short.eyebrow")}</p>
@@ -105,7 +105,7 @@ const doors = [
         <Disclosure summary={t("short.cost.q")}>
           <p>{t("short.cost.a")}</p>
         </Disclosure>
-        <Disclosure summary={t("short.status.q")}>
+        <Disclosure summary={t("short.status.q")} id="status">
           <p set:html={t("short.status.a_html", { hub })} />
           <ul class="status-list" aria-label={t("short.status.listAria")}>
             {([["modules", "live"], ["office", "dev"], ["signin", "built"], ["audit", "built"]] as const).map(([k, chip]) => (
