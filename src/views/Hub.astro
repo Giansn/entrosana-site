@@ -3,6 +3,8 @@
 // src/pages/[lang]/hub.astro for the others). Texts: src/i18n/hub.
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
+import Disclosure from "../components/Disclosure.astro";
+import HubStack from "../components/HubStack.astro";
 import { ext } from "../lib/site";
 import type { Locale } from "../i18n/config";
 import { appLink, linker } from "../i18n/paths";
@@ -29,17 +31,38 @@ const people = (["learner", "parent", "teacher"] as const)
       <a class="btn btn--hub" href={app(ext.hub)}>{t("hero.open")}</a>
       <a class="link" href={to("/request-access/?interest=offer")}>{t("hero.offer")}</a>
     </div>
-    <div slot="aside" class="card plan">
-      <p class="tag">{t("plan.tag")}</p>
-      <p class="small muted">{t("plan.lede")}</p>
-      <ul class="plan__list">
-        {structure.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}
-      </ul>
-    </div>
   </PageHero>
 
+  <!-- What you can do there: the same three things entrosana.app/start shows -->
+  <section class="section" id="do">
+    <div class="wrap">
+      <p class="eyebrow">{t("do.eyebrow")}</p>
+      <h2 class="h2">{t("do.title")}</h2>
+      <div class="grid grid--3">
+        <article class="card door">
+          <h3>{t("do.find.title")}</h3>
+          <p class="for">{t("do.find.for")}</p>
+          <p>{t("do.find.body")}</p>
+          <div class="door__actions"><a class="btn btn--hub" href={app(ext.hub)}>{t("do.find.open")}</a></div>
+        </article>
+        <article class="card door">
+          <h3>{t("do.ask.title")}</h3>
+          <p class="for">{t("do.ask.for")}</p>
+          <p>{t("do.ask.body")}</p>
+          <a class="link" href={to("/modules/#request")}>{t("do.ask.link")}</a>
+        </article>
+        <article class="card door">
+          <h3>{t("do.share.title")}</h3>
+          <p class="for">{t("do.share.for")}</p>
+          <p>{t("do.share.body")}</p>
+          <a class="link" href={app(ext.submit)}>{t("do.share.link")}</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- Who it's for -->
-  <section class="section">
+  <section class="section band" id="who">
     <div class="wrap">
       <p class="eyebrow">{t("who.eyebrow")}</p>
       <h2 class="h2">{t("who.title")}</h2>
@@ -55,68 +78,49 @@ const people = (["learner", "parent", "teacher"] as const)
     </div>
   </section>
 
-  <!-- What the Hub does -->
-  <section class="section">
-    <div class="wrap">
-      <p class="eyebrow">{t("does.eyebrow")}</p>
-      <h2 class="h2">{t("does.title")}</h2>
-      <p class="intro">{t("does.intro")}</p>
-      <div class="grid grid--2" data-shape="ladder">
-        <article class="card">
-          <div class="card__head"><h3>{t("does.market.title")}</h3><span class="chip">{t("does.market.chip")}</span></div>
-          <p class="for">{t("does.market.for")}</p>
-          <p>{t("does.market.body")}</p>
-          <a class="link" href={to("/modules/#request")}>{t("does.market.link")}</a>
-        </article>
-        <article class="card">
-          <div class="card__head"><h3>{t("does.console.title")}</h3><span class="chip chip--dev">{t("does.console.chip")}</span></div>
-          <p class="for">{t("does.console.for")}</p>
-          <p>{t("does.console.body")}</p>
-          <a class="link" href={app(ext.hub)}>{t("does.console.link")}</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Open by default -->
-  <section class="section band">
-    <div class="wrap split">
+  <!-- More details: the deeper layer -->
+  <section class="section" id="details">
+    <div class="wrap split split--rows">
       <div>
-        <p class="eyebrow">{t("open.eyebrow")}</p>
-        <h2 class="h2">{t("open.title")}</h2>
-        <p>{t("open.body")}</p>
-        <div class="actions"><a class="btn btn--ghost" href={ext.hubSource}>{t("open.repo")}</a></div>
+        <p class="eyebrow">{t("more.eyebrow")}</p>
+        <h2 class="h2">{t("more.title")}</h2>
       </div>
-      <ul class="facts">
-        <li class="fact"><span class="fact__k">{t("open.access.k")}</span><p class="fact__v">{t("open.access.v")}</p></li>
-        <li class="fact"><span class="fact__k">{t("open.data.k")}</span><p class="fact__v" set:html={t("open.data.v_html", { privacy: to("/privacy/") })} /></li>
-        <li class="fact"><span class="fact__k">{t("open.cloud.k")}</span><p class="fact__v">{t("open.cloud.v")}</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Partnerships -->
-  <section class="section">
-    <div class="wrap split split--stack">
-      <div>
-        <p class="eyebrow">{t("partners.eyebrow")}</p>
-        <h2 class="h2">{t("partners.title")}</h2>
-      </div>
-      <div>
-        <p>{t("partners.p1")}</p>
-        <p set:html={t("partners.p2_html", { lp21: app(ext.lp21Tool) })} />
-        <p>{t("partners.p3")}</p>
-        <div class="actions"><a class="btn btn--ghost" href={to("/request-access/?interest=partnership")}>{t("partners.cta")}</a></div>
+      <div class="more-list">
+        <Disclosure summary={t("more.built.q")} id="structure">
+          <p>{t("more.built.a")}</p>
+          <ul class="plan__list">
+            {structure.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}
+          </ul>
+          <HubStack lang={lang} />
+        </Disclosure>
+        <Disclosure summary={t("more.record.q")} id="record">
+          <p>{t("more.record.a")}</p>
+        </Disclosure>
+        <Disclosure summary={t("more.open.q")} id="open">
+          <p>{t("more.open.a")}</p>
+          <ul class="facts">
+            <li class="fact"><span class="fact__k">{t("open.access.k")}</span><p class="fact__v">{t("open.access.v")}</p></li>
+            <li class="fact"><span class="fact__k">{t("open.data.k")}</span><p class="fact__v" set:html={t("open.data.v_html", { privacy: to("/privacy/") })} /></li>
+            <li class="fact"><span class="fact__k">{t("open.cloud.k")}</span><p class="fact__v">{t("open.cloud.v")}</p></li>
+          </ul>
+          <div class="actions"><a class="btn btn--ghost" href={ext.hubSource}>{t("more.open.repo")}</a></div>
+        </Disclosure>
+        <Disclosure summary={t("more.partners.q")} id="partners">
+          <p>{t("more.partners.p1")}</p>
+          <p set:html={t("more.partners.p2_html", { lp21: app(ext.lp21Tool) })} />
+          <p>{t("more.partners.p3")}</p>
+          <div class="actions"><a class="btn btn--ghost" href={to("/request-access/?interest=partnership")}>{t("more.partners.cta")}</a></div>
+        </Disclosure>
       </div>
     </div>
   </section>
 
   <!-- Take part -->
-  <section class="section band">
+  <section class="section band closing">
     <div class="wrap split split--stack">
       <div>
         <p class="eyebrow">{t("part.eyebrow")}</p>
-        <h2 class="h2">{t("part.title")}</h2>
+        <h2 class="h2 h2--wide">{t("part.title")}</h2>
       </div>
       <div>
         <p>{t("part.body")}</p>
@@ -131,26 +135,11 @@ const people = (["learner", "parent", "teacher"] as const)
 </Layout>
 
 <style is:global>
-.ph .plan {
-  display: flex; flex-direction: column; gap: 1rem;                 /* live .ph__col--b */
-  padding: 0;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-.ph .plan > .tag { order: 3; margin-top: .8rem; letter-spacing: normal; color: var(--seal); }   /* live .tool__who: mono 13.76px seal */
-.ph .plan > p.small { font-size: var(--step-0); color: var(--ink); }    /* live col-B paragraph: 16.8px ink */
-.plan__list {
-  list-style: disc;
-  margin: 0;
-  padding-left: 40px;
-  border: 0;
-}
-.plan__list li { display: list-item; padding: 0; border: 0; color: var(--ink); }
-.plan__list b { font-family: var(--font-sans); font-size: inherit; font-weight: 700; color: var(--ink); }
+.plan__list { list-style: disc; margin: 0 0 .4rem; padding-left: 1.4rem; display: grid; gap: .35rem; }
+.plan__list li { color: var(--ink-2); max-width: 68ch; }
+.plan__list b { font-weight: 700; color: var(--ink); }
 .plan__list b::after { content: " "; }
-.plan__list span { font-size: inherit; color: var(--ink); }
+.more__body .fact { grid-template-columns: 1fr; gap: .2rem; padding-block: 1rem; }
 
 /* live /hub/ also loads modules.css: half spacing after the page hero */
 .section.ph + .section { padding-top: clamp(1.75rem, 1rem + 2.5vw, 3.25rem); }
