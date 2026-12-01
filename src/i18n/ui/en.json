@@ -26,5 +26,8 @@
   "foot.residency": "Residency & language",
   "foot.region": "Switzerland / EU",
   "foot.languages": "English · German · Spanish",
-  "foot.openSource": "Open source · AGPL-3.0"
+  "foot.openSource": "Open source · AGPL-3.0",
+  "hint.text": "This page is also available in English.",
+  "hint.go": "Read it in English",
+  "hint.dismiss": "Dismiss"
 }

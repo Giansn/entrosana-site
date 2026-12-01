@@ -1,0 +1,66 @@
+---
+// One-time hint for a visitor whose browser prefers another published
+// language of this page: "This page is also available in German." Shown at
+// most once per browser (dismissing or following it is remembered), never a
+// redirect. Rendered only when config.languageHint is on and the page exists
+// in more than one published language. Each language's hint is written in
+// that language (ui bundle, hint.*), since it speaks to its readers.
+import { localeNames, type Locale } from "../i18n/config";
+import { translator } from "../i18n/t";
+import { ui } from "../i18n/ui";
+import { href } from "../lib/site";
+
+interface Props { lang: Locale; alternates: { lang: Locale; path: string }[] }
+const { lang, alternates } = Astro.props;
+const offers = alternates
+  .filter((a) => a.lang !== lang)
+  .map((a) => {
+    const t = translator(ui, a.lang);
+    return { lang: a.lang, name: localeNames[a.lang], href: href(a.path), text: t("hint.text"), go: t("hint.go"), close: t("hint.dismiss") };
+  });
+---
+<div class="langhint" hidden data-offers={JSON.stringify(offers)}>
+  <p class="langhint__text"></p>
+  <a class="link langhint__go"></a>
+  <button class="langhint__close" type="button"><span aria-hidden="true">×</span><span class="vh"></span></button>
+</div>
+<script is:inline>
+  (function () {
+    var KEY = "entrosana-lang-hint";
+    var box = document.currentScript.previousElementSibling;
+    try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
+    var offers = JSON.parse(box.getAttribute("data-offers") || "[]");
+    var wanted = (navigator.languages || [navigator.language || ""]).map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
+    var page = document.documentElement.lang;
+    var hit = null;
+    for (var i = 0; i < wanted.length && !hit; i++) {
+      if (wanted[i] === page) return;               // the page is already in a preferred language
+      for (var j = 0; j < offers.length; j++) if (offers[j].lang === wanted[i]) { hit = offers[j]; break; }
+    }
+    if (!hit) return;
+    var remember = function () { try { localStorage.setItem(KEY, hit.lang); } catch (e) {} };
+    box.setAttribute("lang", hit.lang);
+    box.querySelector(".langhint__text").textContent = hit.text;
+    var go = box.querySelector(".langhint__go");
+    go.textContent = hit.go; go.href = hit.href; go.hreflang = hit.lang;
+    go.addEventListener("click", remember);
+    var close = box.querySelector(".langhint__close");
+    close.querySelector(".vh").textContent = hit.close;
+    close.addEventListener("click", function () { remember(); box.hidden = true; });
+    box.hidden = false;
+  })();
+</script>
+
+<style>
+  .langhint {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem;
+    width: min(var(--wrap, 1140px), calc(100% - 2rem));
+    margin: .75rem auto 0; padding: .6rem 1rem;
+    border: 1px solid var(--line); border-radius: 12px;
+    font-size: var(--step--1); color: var(--ink-2);
+  }
+  .langhint[hidden] { display: none; }
+  .langhint__text { margin: 0; }
+  .langhint__close { margin-left: auto; padding: 0 .3rem; border: 0; background: none; color: var(--muted); font: inherit; font-size: 1.2em; line-height: 1; cursor: pointer; }
+  .langhint__close:hover { color: var(--ink); }
+</style>

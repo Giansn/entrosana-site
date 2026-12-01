@@ -14,11 +14,11 @@ const t = translator(bundle, Astro.props.lang);
   <div class="dl__grid">
     <p class="dl__zone dl__zl mono">{t("layers.zoneLocal")}</p>
     <div class="dl__box dl__box--seal dl__a"><b>{t("layers.records")}</b><span>{t("layers.records.v")}</span></div>
-    <span class="dl__arrow dl__arrow--seal dl__a2" aria-hidden="true"></span>
+    <span class="dl__arrow dl__arrow--seal dl__a2" aria-hidden="true" data-label={t("layers.stays")}></span>
     <div class="dl__box dl__box--seal dl__b"><b>{t("layers.local")}</b><span>{t("layers.local.v")}</span></div>
     <p class="dl__stop mono"><span class="dl__x" aria-hidden="true">✕</span> {t("layers.stop")}</p>
     <div class="dl__box dl__d"><b>{t("layers.open")}</b><span>{t("layers.open.v")}</span></div>
-    <span class="dl__arrow dl__d2" aria-hidden="true"></span>
+    <span class="dl__arrow dl__d2" aria-hidden="true" data-label={t("layers.mayGo")}></span>
     <p class="dl__zone dl__zo mono">{t("layers.zoneOnline")}</p>
     <div class="dl__box dl__e"><b>{t("layers.online")}</b><span>{t("layers.online.v")}</span></div>
     <span class="dl__line" aria-hidden="true"></span>
@@ -144,6 +144,13 @@ const t = translator(bundle, Astro.props.lang);
     white-space: nowrap;
   }
   .dl .dl__stop { color: var(--warn); }
+  /* other languages run longer: labels may wrap inside their part of the
+     drawing instead of running into the next one (English keeps one line) */
+  html:not([lang="en"]) .dl__zl { width: calc(222 * var(--u)); white-space: normal; line-height: 1.2; }
+  html:not([lang="en"]) .dl__zo { width: calc(300 * var(--u)); white-space: normal; line-height: 1.2; }
+  html:not([lang="en"]) .dl__stop { width: calc(360 * var(--u)); white-space: normal; line-height: 1.2; }
+  html:not([lang="en"]) .dl__box b,
+  html:not([lang="en"]) .dl__box span { padding-right: calc(14 * var(--u)); white-space: normal; line-height: 1.15; }
   .dl__stop::before {
     content: ""; position: absolute; left: 0; top: calc(3.35 * var(--u));
     width: calc(28 * var(--u)); height: calc(2 * var(--u)); background: var(--warn);
@@ -175,8 +182,8 @@ const t = translator(bundle, Astro.props.lang);
   .dl__arrow, .dl__arrow--seal { display: block; width: auto; height: auto; background: none; }
   .dl .dl__arrow { color: var(--muted); }
   .dl__arrow::after { content: "\2193"; }
-  .dl__a2::after { content: "\2193  stays on controlled hardware"; white-space: pre; }
-  .dl__d2::after { content: "\2193  may go outside"; white-space: pre; }
+  .dl__a2::after, .dl__d2::after { content: "\2193  " attr(data-label); white-space: pre; }
+  html:not([lang="en"]) .dl__a2::after, html:not([lang="en"]) .dl__d2::after { white-space: pre-wrap; }
 }
 
 </style>

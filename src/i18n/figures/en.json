@@ -14,6 +14,8 @@
   "layers.local": "Local model",
   "layers.local.v": "your hardware or ours",
   "layers.stop": "never sent on to an online provider",
+  "layers.stays": "stays on controlled hardware",
+  "layers.mayGo": "may go outside",
   "layers.open": "Data that is not sensitive",
   "layers.open.v": "general questions · drafting · lookup",
   "layers.zoneOnline": "Online provider",

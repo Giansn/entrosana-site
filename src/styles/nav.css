@@ -180,3 +180,16 @@
 .nav__lang:hover { color: var(--ink); }
 .nav__lang[aria-current] { color: var(--seal); }
 @media (max-width: 759.98px) { .nav__langs { gap: .45rem; } }
+
+/* With the switcher in the bar (two or more published languages) the wide bar
+   has less room, and German or Spanish labels run longer: items never break
+   inside, and between the burger breakpoint and 1100px the gaps tighten. One
+   language (today) leaves the bar exactly as it was. */
+.nav:has(.nav__langs) .nav__link,
+.nav:has(.nav__langs) .nav__cta { white-space: nowrap; }
+@media (min-width: 760px) and (max-width: 1099.98px) {
+  .nav:has(.nav__langs) .nav__bar { gap: 1rem; padding-inline: 1.1rem; }
+  .nav:has(.nav__langs) .nav__links { gap: 1rem; }
+  .nav:has(.nav__langs) .nav__langs { gap: .45rem; }
+  .nav:has(.nav__langs) .nav__cta { padding-inline: 1rem; }
+}

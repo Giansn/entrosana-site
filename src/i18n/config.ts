@@ -41,7 +41,8 @@ export const intlLocales: Record<Locale, string> = {
 /** One-time hint for visitors whose browser prefers a published language
  *  other than the page's: "This page is also in German". Off: no hint, no
  *  script. No automatic redirect either way (plan, decision 3). */
-export const languageHint = false;
+const HINT = false;
+export const languageHint = HINT || process.env.I18N_HINT === "1";   // I18N_HINT=1: test builds only
 
 /** Links to entrosana.app from a German or Spanish page carry the language as
  *  this query parameter (https://entrosana.app/start?lang=de), so the Hub can

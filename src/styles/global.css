@@ -1077,3 +1077,8 @@ main > .band:last-child { border-bottom: 0; }
   background: var(--seal); color: var(--seal-ink); font-family: var(--font-mono); text-decoration: none;
 }
 .skip:focus { top: 1rem; }
+
+/* German and Spanish: long compound words in headings may hyphenate (the
+   browser knows the page language from <html lang>) instead of running out
+   of a narrow column; English is left exactly as it is. */
+html:not([lang="en"]) :is(h1, h2, h3) { hyphens: auto; overflow-wrap: break-word; }
