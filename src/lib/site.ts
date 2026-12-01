@@ -44,6 +44,7 @@ export const nav = [
 /** Values of the "Interested in" field; `?interest=<id>` preselects one. The
  *  labels are in src/i18n/form (`interest.<id>`). */
 export const interests = [
-  "accounting", "hr", "consulting", "hub", "modules", "offer", "contributing", "partnership",
+  "modules", "accounting", "hr", "consulting", "offer", "hub", "contributing", "partnership",
   "track",   // id kept for old ?interest= links
+  "other",
 ] as const;

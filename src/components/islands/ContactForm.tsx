@@ -75,7 +75,8 @@ export default function ContactForm({ interests, mail, text, lang }: Props) {
       </div>
       <label class="field">
         <span>{`${text.message} `}<span class="opt">{text.optional}</span></span>
-        <textarea name="msg" rows={5} placeholder={text.messagePlaceholder} />
+        <span class="hint">{text.messageHint}</span>
+        <textarea name="msg" rows={5} />
       </label>
       {/* honeypot: hidden from people and assistive tech */}
       <div class="vh" aria-hidden="true">
