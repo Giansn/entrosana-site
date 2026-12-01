@@ -31,6 +31,9 @@ export const ext = {
   hubSource: "https://github.com/Giansn/entrosana-app",
   lp21: "https://github.com/entrosana/hub/tree/main/lp21-mcp",
   arboro: "https://arboro.entrosana.com/demo",
+  voiceRoom: "https://voice.entrosana.com/#public",
+  voiceSecurity: "https://voice.entrosana.com/security",
+  voiceSource: "https://github.com/entrosana/voice-room",
 } as const;
 
 /** Primary navigation. One name per area, used everywhere on the site; the
