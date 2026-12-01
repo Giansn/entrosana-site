@@ -195,7 +195,7 @@ const doors = [
   @media (min-width: 1000px) { .hero__facts { margin-top: clamp(.9rem, 2vh, 1.35rem); } }
   @media (max-width: 559.98px) { .hero__facts { grid-template-columns: 1fr; } }
   .hero__facts > li { font-family: var(--font-mono); font-size: var(--step--1); font-weight: 400; line-height: 1.9; color: var(--ink-2); }
-  .hero__facts > li::before { content: "\203A  "; white-space: pre; color: var(--seal); }   /* "› " */
+  .hero__facts > li::before { content: "\203A  " / ""; white-space: pre; color: var(--seal); }   /* "› " */
 
   /* live entrance: a 10px rise, no fade, staggered */
   @media (prefers-reduced-motion: no-preference) {
