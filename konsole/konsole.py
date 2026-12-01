@@ -7,11 +7,19 @@ Diese Konsole löst den WordPress-Editor ab: sie bearbeitet nur Text, an
 seiner Byteposition in den Quelldateien unter src/. Markup, Klassen,
 Ausdrücke und Layout bleiben unberührt.
 
+Seit 2026-12-01 (Sprachen) stehen die Texte der Seiten nicht mehr in den
+.astro-Dateien, sondern je Bereich in src/i18n/<bereich>/en.json; die Konsole
+bearbeitet diese Dateien. Deutsch und Spanisch stehen daneben in de.json und
+es.json: unter «Übersetzungen» mit dem englischen Text neben jedem Feld. Ein
+geänderter englischer Text macht seine Übersetzungen «veraltet» (tools/
+i18n-check.mjs); die Konsole sagt es nach dem Speichern.
+
 Ablauf: Feld ändern → «Speichern» schreibt die Datei und baut dist/ neu
 (Vorschau auf :8394) → «Veröffentlichen» lädt dist/ nach Metanet und
 committet die Änderung auf den Site-Branch (Push auf dessen Upstream).
 
-Drei Arten von Textstellen:
+Vier Arten von Textstellen:
+  J  ein Schlüssel in einer Sprachdatei src/i18n/<bereich>/<sprache>.json
   T  Text zwischen Tags in einer Vorlage (.astro, .html), auch in JSX
      innerhalb von {…}-Ausdrücken
   A  Attributwerte mit Prosa (title, description, lede, eyebrow, alt, …)
@@ -21,20 +29,20 @@ Drei Arten von Textstellen:
 Nur Standardbibliothek. Start: python3 konsole/konsole.py  (KONSOLE_PORT=…)
 Prüfen ohne zu schreiben: python3 konsole/konsole.py --pruefen
 """
-import hashlib, html, ipaddress, os, re, shutil, subprocess, sys, threading, time
+import hashlib, html, ipaddress, json, os, re, shutil, subprocess, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs, quote, unquote
 
 HOME = Path.home()
-ROOT = HOME / "entrosana-com"
+ROOT = Path(os.environ.get("KONSOLE_ROOT") or HOME / "entrosana-com")   # zum Prüfen: eine Arbeitskopie
 SRC = ROOT / "src"
 DIST = ROOT / "dist"
 ASTRO = ROOT / "node_modules" / ".bin" / "astro"
 DEPLOY = HOME / "entrosana-metanet" / "deploy-com.sh"
 UPLOAD_LOG = HOME / "entrosana-metanet" / "upload.log"
-BACKUPS = HOME / "entrosana-com-backups"
-LOG = HOME / ".sygnif" / "logs" / "entrosana-com-konsole.log"
+BACKUPS = Path(os.environ.get("KONSOLE_BACKUPS") or HOME / "entrosana-com-backups")
+LOG = Path(os.environ.get("KONSOLE_LOG") or HOME / ".sygnif" / "logs" / "entrosana-com-konsole.log")
 PORT = int(os.environ.get("KONSOLE_PORT") or 8393)
 BIND = os.environ.get("KONSOLE_BIND") or "0.0.0.0"
 PREVIEW = os.environ.get("KONSOLE_PREVIEW") or "http://100.115.236.97:8394"
@@ -46,33 +54,36 @@ PATH_ENV = f"{HOME}/.npm-global/bin:/usr/local/bin:/usr/bin:/bin:" + os.environ.
 # und live, Beschreibung). Die Reihenfolge ist die der Übersicht.
 DATEIEN = [
     ("Seiten", [
-        ("pages/index.astro", "Startseite", "/", "Kopf, zwei Dienste, Arbeitsweise, Hub, Stand"),
-        ("pages/modules.astro", "Modules", "/modules/", "erstes Modul, drei Bereiche, Anfrage"),
-        ("pages/service.astro", "Back office", "/service/", "Werkzeuge, Datenbild, Anbieter, Betriebsarten, Beratung, Pilot"),
-        ("pages/hub.astro", "Hub", "/hub/", "Aufbau, Rollen, was der Hub tut"),
-        ("pages/request-access.astro", "Request access", "/request-access/", "Kontaktseite um das Formular"),
-        ("pages/404.astro", "404-Seite", "/404.html", "Text bei unbekannter Adresse"),
+        ("i18n/home/en.json", "Startseite", "/", "Kopf, zwei Dienste, Arbeitsweise, Hub, Stand"),
+        ("i18n/modules/en.json", "Modules", "/modules/", "erstes Modul, drei Bereiche, Anfrage"),
+        ("i18n/service/en.json", "Back office", "/service/", "Werkzeuge, Datenbild, Anbieter, Betriebsarten, Beratung, Pilot"),
+        ("i18n/hub/en.json", "Hub", "/hub/", "Aufbau, Rollen, was der Hub tut"),
+        ("i18n/request-access/en.json", "Request access", "/request-access/", "Kontaktseite um das Formular"),
+        ("i18n/notfound/en.json", "404-Seite", "/404.html", "Text bei unbekannter Adresse"),
     ]),
     ("Bausteine", [
-        ("components/Footer.astro", "Fusszeile", "/", "Leitsatz, Spalten, Residenz und Sprache"),
-        ("components/HubStack.astro", "Hub-Bild", "/#hub", "Beschriftung der Figur auf der Startseite"),
-        ("components/DataLayers.astro", "Datenbild", "/service/#data", "zwei Modellschichten, Back office"),
-        ("components/DeployTable.astro", "Betriebsarten", "/service/#deploy", "Hosted, Hybrid, On-premises"),
-        ("layouts/Layout.astro", "Grundgerüst", "/", "Standardtitel und -beschreibung aller Seiten"),
-        ("lib/site.ts", "Navigation und Auswahl", "/", "Menüpunkte, Adresse, Interessen im Formular"),
+        ("i18n/ui/en.json", "Kopf und Fusszeile", "/", "Menüpunkte, Standardtitel und -beschreibung, Fusszeile, Sprachhinweis"),
+        ("i18n/figures/en.json", "Bilder", "/service/#data", "Hub-Bild (Startseite), Datenbild und Betriebsarten (Back office)"),
+        ("i18n/form/en.json", "Formular", "/request-access/", "Felder, Themen, Status- und Fehlermeldungen"),
+        ("i18n/module-form/en.json", "Modulformular", "/modules/#request", "Modul anfragen oder vorschlagen"),
     ]),
     ("Rechtstexte", [
-        ("legal/imprint.html", "Impressum", "/imprint/", "Anbieter, Kontakt, Quelle"),
+        ("legal/imprint.en.html", "Impressum", "/imprint/", "Anbieter, Kontakt, Quelle"),
         ("legal/privacy.en.html", "Privacy (EN)", "/privacy/", "Datenschutz, englisch"),
         ("legal/privacy.de.html", "Datenschutz (DE)", "/privacy/de/", "Datenschutz, deutsch"),
-        ("pages/imprint.astro", "Impressum · Seitentitel", "/imprint/", "Titel und Beschreibung der Seite"),
-        ("pages/privacy.astro", "Privacy · Seitentitel", "/privacy/", "Titel und Beschreibung der Seite"),
-        ("pages/privacy/de.astro", "Datenschutz · Seitentitel", "/privacy/de/", "Titel und Beschreibung der Seite"),
+        ("i18n/legal/en.json", "Rechtstexte · Seitentitel", "/privacy/", "Titel, Beschreibung und Einleitung von Impressum und Datenschutz"),
     ]),
 ]
 EINTRAG = {k: (name, pfad, desc) for _g, liste in DATEIEN for k, name, pfad, desc in liste}
-IM_CODE = ("Formulare (ContactForm, ModuleForm), Kopfzeile (SiteNav), Statuszeile und Themenschalter "
-           "stehen als Inseln in src/components/islands/*.tsx. Diese Texte ändern sich im Code, nicht hier.")
+SPRACHEN = {"de": "Deutsch", "es": "Español"}
+# Übersetzungen: zu jeder englischen Sprachdatei de.json und es.json, mit Pfad und Namen der englischen
+for _k, (_n, _p, _d) in list(EINTRAG.items()):
+    if _k.startswith("i18n/") and _k.endswith("/en.json"):
+        for _l, _ln in SPRACHEN.items():
+            EINTRAG[_k[:-len("en.json")] + f"{_l}.json"] = (f"{_n} · {_ln}", _p, f"Übersetzung: {_d}")
+IM_CODE = ("Alle sichtbaren Texte stehen in den Sprachdateien oben, auch die der Formulare, der Kopfzeile und der "
+           "Bilder. Im Code bleiben nur der Name entrosana, die Kennungen der Formularthemen (src/lib/site.ts) und "
+           "die Gestaltung. Neue Sprachen schaltet src/i18n/config.ts frei (enabledLocales), nicht diese Konsole.")
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 RAW = {"style", "script"}
@@ -402,6 +413,8 @@ def zerlege(key: str, s: str):
 
 def lies(key: str):
     """(Quelltext, Stellen, Gruppen, Elemente) einer Datei. Stellen tragen text = Anzeigeform."""
+    if ist_json(key):
+        return json_lies(key)
     p = SRC / key
     s = p.read_text(encoding="utf-8")
     nodes, elements, t_start = zerlege(key, s)
@@ -415,6 +428,134 @@ def lies(key: str):
         else:
             n["text"] = js_unescape(raw)
     return s, nodes, gruppen(s, nodes, t_start), elements
+
+
+# ── Sprachdateien (src/i18n/<bereich>/<sprache>.json) ─────────────────────
+
+PLATZ_RE = re.compile(r"\{(\w+)\}")
+MARKUP_RE = re.compile(r"</?([a-z]+)")
+QUELLEN = "i18n/sources.json"     # Hash des englischen Texts je übersetztem Schlüssel (tools/i18n-check.mjs)
+
+
+def ist_json(key: str) -> bool:
+    return key.startswith("i18n/") and key.endswith(".json")
+
+
+def json_teile(key: str):
+    """(bereich, sprache) aus «i18n/<bereich>/<sprache>.json»."""
+    _i, bereich, datei = key.split("/", 2)
+    return bereich, datei[:-5]
+
+
+def json_dump(d: dict) -> str:
+    # dieselbe Form wie JSON.stringify(d, null, 2) in den Werkzeugen unter tools/
+    return json.dumps(d, ensure_ascii=False, indent=2) + "\n"
+
+
+def kurz_hash(t: str) -> str:
+    return hashlib.sha256(t.encode("utf-8")).hexdigest()[:12]   # wie tools/i18n-check.mjs
+
+
+def json_lies(key: str):
+    """Wie lies(), für eine Sprachdatei. Englisch: jeder Schlüssel ein Feld. Deutsch
+    und Spanisch: jeder englische Schlüssel ein Feld, leer, solange unübersetzt."""
+    bereich, sprache = json_teile(key)
+    p = SRC / key
+    s = p.read_text(encoding="utf-8") if p.exists() else "{}\n"
+    daten = json.loads(s)
+    en = daten if sprache == "en" else json.loads((p.parent / "en.json").read_text(encoding="utf-8"))
+    quellen = {}
+    if sprache != "en" and (SRC / QUELLEN).exists():
+        quellen = json.loads((SRC / QUELLEN).read_text(encoding="utf-8")).get(sprache, {}).get(bereich, {})
+    nodes, gruppen_, titel = [], [], {}
+    for i, k in enumerate(en):
+        n = {"kind": "J", "i": i, "a": i, "b": i, "key": k, "label": k, "text": daten.get(k, ""), "en": en[k]}
+        if sprache != "en" and k in daten:
+            n["veraltet"] = quellen.get(k) != kurz_hash(en[k])
+        nodes.append(n)
+        vorn = k.split(".", 1)[0] if "." in k else "Allgemein"
+        if vorn not in titel:
+            titel[vorn] = {"titel": vorn, "zu": False, "stellen": []}
+            gruppen_.append(titel[vorn])
+        titel[vorn]["stellen"].append(n)
+    return s, nodes, gruppen_, []
+
+
+def pruefe_json(k: str, en: str, t: str):
+    """Platzhalter wie {mail} und, in Schlüsseln auf _html, die Auszeichnung müssen
+    bleiben, wie sie im Englischen stehen; sonst sind spitze Klammern nicht erlaubt."""
+    if sorted(PLATZ_RE.findall(en)) != sorted(PLATZ_RE.findall(t)):
+        raise ValueError(f"{k}: die Platzhalter müssen bleiben: " + (", ".join("{" + x + "}" for x in PLATZ_RE.findall(en)) or "keine"))
+    if k.endswith("_html"):
+        if sorted(m.group(0) for m in MARKUP_RE.finditer(en)) != sorted(m.group(0) for m in MARKUP_RE.finditer(t)):
+            raise ValueError(f"{k}: die Auszeichnung (<a …>, <br /> usw.) muss bleiben wie im Englischen")
+    elif "<" in t or ">" in t:
+        raise ValueError(f"{k}: spitze Klammern sind hier nicht erlaubt")
+
+
+def json_schreibe(key: str, neu: dict, h: str):
+    """Wie schreibe(), für eine Sprachdatei. Englisch darf nicht leer werden (die Seite
+    braucht jeden Text). In einer Übersetzung entfernt ein leeres Feld den Schlüssel:
+    die Seite zeigt dort wieder Englisch. Jede gespeicherte Übersetzung gilt als
+    übersetzt aus dem heutigen Englisch (sources.json, wie i18n-check --mark)."""
+    bereich, sprache = json_teile(key)
+    p = SRC / key
+    s, nodes, _g, _e = json_lies(key)
+    if h and sha(s.encode("utf-8")) != h:
+        raise ValueError("Die Datei hat sich seit dem Laden geändert. Neu laden und nochmals ändern.")
+    daten = json.loads(s)
+    geaendert, markiert, entfernt = [], {}, []
+    for n in nodes:
+        if str(n["i"]) not in neu:
+            continue
+        t = glatt(neu[str(n["i"])].replace("\r\n", "\n").replace("\r", "\n"))
+        if t == n["text"]:
+            continue
+        k = n["key"]
+        if t == "":
+            if sprache == "en":
+                raise ValueError(f"{k}: ein englischer Text kann nicht leer sein. Einen Absatz ganz zu entfernen braucht eine Änderung im Code (src/views).")
+            daten.pop(k, None); entfernt.append(k)
+        else:
+            pruefe_json(k, n["en"], t)
+            daten[k] = t
+            if sprache != "en":
+                markiert[k] = kurz_hash(n["en"])
+        geaendert.append((k, n["text"], t))
+    if not geaendert:
+        return []
+    if sprache != "en":
+        reihe = list(json.loads((p.parent / "en.json").read_text(encoding="utf-8")))
+        daten = {k: daten[k] for k in reihe if k in daten}
+    if p.exists():
+        sicherung(p)
+    p.write_text(json_dump(daten), encoding="utf-8")
+    if markiert or entfernt:
+        q = SRC / QUELLEN
+        quellen = json.loads(q.read_text(encoding="utf-8")) if q.exists() else {}
+        b = quellen.setdefault(sprache, {}).setdefault(bereich, {})
+        b.update(markiert)
+        for k in entfernt:
+            b.pop(k, None)
+        quellen[sprache][bereich] = dict(sorted(b.items()))
+        q.write_text(json.dumps(quellen, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    log(f"{key}: {len(geaendert)} Stellen geändert: " + "; ".join(f"{l}: {a[:40]!r} -> {b[:40]!r}" for l, a, b in geaendert[:6]))
+    return geaendert
+
+
+def veraltet_durch(key: str, geaendert: list) -> str:
+    """Nach einer Änderung am Englischen: welche Übersetzungen jetzt veraltet sind."""
+    if not ist_json(key) or not key.endswith("/en.json"):
+        return ""
+    keys = {k for k, _a, _b in geaendert}
+    teile = []
+    for l, ln in SPRACHEN.items():
+        p = SRC / key.replace("/en.json", f"/{l}.json")
+        if p.exists():
+            n = len(keys & set(json.loads(p.read_text(encoding="utf-8"))))
+            if n:
+                teile.append(f"{ln} {n}")
+    return ("; veraltet sind jetzt die Übersetzungen: " + ", ".join(teile) + " (unter «Übersetzungen» prüfen)") if teile else ""
 
 
 def abschnitte(s: str, start: int):
@@ -518,6 +659,8 @@ def schreibe(key: str, neu: dict, h: str):
     """neu = {index: text}. Gibt die Liste der geänderten Stellen zurück.
     Ein leeres Feld entfernt seine Stelle: Text samt Element und Zeile, wenn das
     Element sonst leer wäre; ein Attribut ganz; eine Datenzeichenkette bleibt leer."""
+    if ist_json(key):
+        return json_schreibe(key, neu, h)
     p = SRC / key
     s, nodes, _g, _e = lies(key)
     if h and sha(s.encode("utf-8")) != h:
@@ -575,6 +718,12 @@ def git(*args, timeout=60):
     return lauf(["git", *args], timeout=timeout)
 
 
+def kurzname(f: str) -> str:
+    """«src/i18n/home/en.json» → «i18n/home/en.json», «src/legal/imprint.en.html» → «imprint.en.html»."""
+    f = f[4:] if f.startswith("src/") else f
+    return f if f.startswith("i18n/") else Path(f).name
+
+
 def git_stand():
     rc, branch = git("rev-parse", "--abbrev-ref", "HEAD")
     rc2, up = git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
@@ -610,6 +759,10 @@ def vorschau_bauen():
 
 
 def veroeffentlichen(hinweis=""):
+    if ROOT != HOME / "entrosana-com":
+        nein = f"Veröffentlichen nur aus {HOME / 'entrosana-com'}; diese Konsole läuft auf {ROOT} (KONSOLE_ROOT)."
+        merke("Veröffentlichen", False, nein)
+        return False, nein
     if not BUILD_LOCK.acquire(blocking=False):
         return False, "Ein Bau läuft gerade. Gleich nochmals versuchen."
     try:
@@ -631,7 +784,7 @@ def veroeffentlichen(hinweis=""):
         st = git_stand()
         if st["offen"]:
             git("add", "-A", "--", "src")
-            msg = "texte: " + ", ".join(Path(f).name for f in st["offen"][:6]) + (" …" if len(st["offen"]) > 6 else "") + " (Konsole)"
+            msg = "texte: " + ", ".join(kurzname(f) for f in st["offen"][:6]) + (" …" if len(st["offen"]) > 6 else "") + " (Konsole)"
             if hinweis:
                 msg += "\n\n" + hinweis
             rc, out = git("commit", "-q", "-m", msg)
@@ -732,7 +885,7 @@ def uebersicht(msg="", err=""):
         f"<div class='mono'>Vorschau: <a href='{PREVIEW}/' target='_blank'>{PREVIEW.replace('http://', '')}</a> · gebaut {wann(DIST / 'index.html')}</div>"
         f"<div class='mono'>Git: {html.escape(st['branch'])}"
         + (f" → {html.escape(st['upstream'])}, {html.escape(str(st['ahead']))} Commits voraus" if st["upstream"] else "")
-        + (f" · <span class='err'>{len(offen)} Datei(en) geändert, noch nicht veröffentlicht: {html.escape(', '.join(Path(f).name for f in offen))}</span>"
+        + (f" · <span class='err'>{len(offen)} Datei(en) geändert, noch nicht veröffentlicht: {html.escape(', '.join(kurzname(f) for f in offen))}</span>"
            if offen else " · <span class='ok'>alles veröffentlicht</span>") + "</div>"
     )
     tabellen = ""
@@ -750,6 +903,29 @@ def uebersicht(msg="", err=""):
                      f"<td class='act'><a href='/texte/{quote(key)}'>Texte bearbeiten</a></td>"
                      f"<td class='act'><a href='{LIVE}{pfad}' target='_blank'>live</a> · <a href='{PREVIEW}{pfad}' target='_blank'>Vorschau</a></td></tr>")
         tabellen += f"<h2>{gname}</h2><table>{rows}</table>"
+    rows = ""
+    for gname, liste in DATEIEN:
+        for key, name, pfad, desc in liste:
+            if not ist_json(key):
+                continue
+            zellen = ""
+            for l, ln in SPRACHEN.items():
+                k = key.replace("/en.json", f"/{l}.json")
+                try:
+                    _s, nodes, _g, _e = lies(k)
+                except (OSError, ValueError):
+                    nodes = []
+                fertig = sum(1 for n in nodes if n["text"])
+                alt = sum(1 for n in nodes if n.get("veraltet"))
+                mark = " <span class='err'>●</span>" if any(o.endswith(k) for o in offen) else ""
+                zellen += (f"<td class='act'><a href='/texte/{quote(k)}'>{ln}</a>{mark}<br><span class='mono'>{fertig}/{len(nodes)}"
+                           + (f" · <span class='err'>{alt} veraltet</span>" if alt else "") + "</span></td>")
+            rows += f"<tr><td><b>{html.escape(name)}</b><br><span class='mono'>{html.escape(key.rsplit('/', 1)[0])}</span></td>{zellen}</tr>"
+    tabellen += ("<h2>Übersetzungen</h2><p class='note'>Deutsch und Spanisch, Feld für Feld neben dem Englischen. Ein leeres Feld "
+                 "zeigt auf der Seite Englisch. Sichtbar werden die Sprachen erst, wenn sie in src/i18n/config.ts freigeschaltet "
+                 "sind; bis dahin zeigt die Vorschau Englisch. Rechtstexte übersetzt man als eigene Datei "
+                 "(src/legal/&lt;seite&gt;.&lt;sprache&gt;.html), nicht hier.</p>"
+                 f"<table>{rows}</table>")
     body = (
         "<h1>entro<span>sana</span>.com · Konsole</h1>"
         "<p class='note'>Die Texte der Seite, an ihrer Stelle in den Quelldateien. Speichern baut die Vorschau; "
@@ -778,13 +954,25 @@ def editor(key: str, msg="", err=""):
     st = git_stand()
     offen = any(o.endswith(key) for o in st["offen"])
 
+    uebersetzung = ist_json(key) and not key.endswith("/en.json")
+
     def feld(n):
         text = n["text"]
-        kurz = len(text) <= 60 and "\n" not in text
-        rows = max(2, min(10, len(text) // 70 + 1))
+        mass = n.get("en", text) if uebersetzung else text
+        kurz = len(mass) <= 60 and "\n" not in mass
+        rows = max(2, min(10, len(mass) // 70 + 1))
         eingabe = (f"<input type=text name='t{n['i']}' value=\"{html.escape(text, quote=True)}\">" if kurz else
                    f"<textarea name='t{n['i']}' rows='{rows}'>{html.escape(text)}</textarea>")
-        return f"<div class='f'><div class='k'>{html.escape(n['label'])}</div><div>{eingabe}</div></div>"
+        zusatz = ""
+        if uebersetzung:
+            zusatz = f"<div class='mono'>EN: {html.escape(n['en'])}</div>"
+            if n.get("veraltet"):
+                zusatz += "<div class='err mono'>veraltet: das Englische hat sich seit der Übersetzung geändert</div>"
+        if n["kind"] == "J" and n["key"].endswith("_html"):
+            zusatz += "<div class='mono'>mit Auszeichnung: &lt;a …&gt; und &lt;br /&gt; bleiben, nur der Text dazwischen ändert sich</div>"
+        if n["kind"] == "J" and PLATZ_RE.search(n.get("en", "")):
+            zusatz += "<div class='mono'>Platzhalter wie {mail} bleiben stehen; die Seite setzt dort Adressen ein</div>"
+        return f"<div class='f'><div class='k'>{html.escape(n['label'])}</div><div>{eingabe}{zusatz}</div></div>"
 
     bloecke = ""
     for g in grp:
@@ -797,7 +985,9 @@ def editor(key: str, msg="", err=""):
     vorschau = f"{PREVIEW}{basis}?v={int(time.time())}" + (f"#{frag}" if frag else "")
     body = (
         f"<p><a href='/'>&larr; Übersicht</a></p><h1>{html.escape(name)}</h1>"
-        f"<p class='mono'>{html.escape(key)} · {len(nodes)} Textstellen · {html.escape(desc)} · ein geleertes Feld nimmt seine Zeile mit"
+        f"<p class='mono'>{html.escape(key)} · {len(nodes)} Textstellen · {html.escape(desc)} · "
+        + ("ein leeres Feld zeigt auf der Seite wieder Englisch" if uebersetzung else
+           "jedes Feld braucht einen Text" if ist_json(key) else "ein geleertes Feld nimmt seine Zeile mit")
         + (" · <span class='err'>geändert, noch nicht veröffentlicht</span>" if offen else "") + "</p>"
         + (f"<p class='ok'>{html.escape(msg)}</p>" if msg else "")
         + (f"<p class='err'>{html.escape(err)}</p>" if err else "")
@@ -931,13 +1121,13 @@ class H(BaseHTTPRequestHandler):
         if aktion == "veroeffentlichen":
             ok, out = veroeffentlichen(f"{len(geaendert)} Stellen in {key}" if geaendert else "")
             if ok:
-                return self._weiter(zurueck + "m=" + quote(f"{len(geaendert)} Stellen gespeichert und veröffentlicht"))
+                return self._weiter(zurueck + "m=" + quote(f"{len(geaendert)} Stellen gespeichert und veröffentlicht" + veraltet_durch(key, geaendert)))
             return self._weiter(zurueck + "e=" + quote("Gespeichert, aber Veröffentlichen fehlgeschlagen, siehe unten"))
         if not geaendert:
             return self._weiter(zurueck + "m=" + quote("Nichts geändert"))
         ok, out = vorschau_bauen()
         if ok:
-            return self._weiter(zurueck + "m=" + quote(f"{len(geaendert)} Stellen gespeichert, Vorschau neu gebaut"))
+            return self._weiter(zurueck + "m=" + quote(f"{len(geaendert)} Stellen gespeichert, Vorschau neu gebaut" + veraltet_durch(key, geaendert)))
         return self._weiter(zurueck + "e=" + quote("Gespeichert, aber der Bau scheiterte; Fehler unten. Zurücksetzen stellt den letzten Git-Stand wieder her."))
 
     def log_message(self, fmt, *args):
@@ -947,8 +1137,17 @@ class H(BaseHTTPRequestHandler):
 def pruefen():
     """Liest jede Datei, zeigt Stellen und prüft, dass unveränderte Texte die Datei nicht anfassen."""
     fehler = 0
+    for key in [k for k in EINTRAG if ist_json(k)]:
+        s, nodes, grp, _e = lies(key)
+        if (SRC / key).exists() and json_dump(json.loads(s)) != s:
+            print(f"  !! {key}: die Datei ist nicht in der Form, in der die Konsole schreibt (json_dump); ein Speichern formatiert sie um")
+            fehler += 1
+        en = [n["en"] for n in nodes]
+        print(f"{key}: {len(nodes)} Schlüssel, {sum(1 for n in nodes if n['text'])} mit Text, {len(grp)} Gruppen")
     for gname, liste in DATEIEN:
         for key, name, pfad, desc in liste:
+            if ist_json(key):
+                continue
             s, nodes, grp, _e = lies(key)
             arten = {k: sum(1 for n in nodes if n["kind"] == k) for k in "TAF"}
             # Stellen dürfen sich nicht überlappen und keinen Tag-Anfang enthalten
