@@ -119,8 +119,9 @@ checklist is in the gap analysis outside this repo.
 Which language the hint offers is decided by `lang-rule.js`, the same file byte for byte as
 entrosana.app's `lang-rule.js` (tests: `node --test tools/lang-rule.test.mjs`). First match wins:
 
-1. **explicit**: `localStorage["entrosana-lang"]`. A click on a language link of this site (switcher,
-   hint) stores that language; dismissing the hint stores the page's own language.
+1. **explicit**: not used on this site. The rule knows a stored choice (entrosana.app has one, the
+   account's language), but entrosana.com stores no language (owner 2026-12-01): the hint always
+   passes `explicit: null`.
 2. **browser**: `navigator.languages` in order, matched by primary subtag against the *published*
    languages. If the browser names languages and none is published, the answer is English, not the
    country: a Swiss French reader (`fr-CH, fr`) gets no German hint; with `de` in the list, they do.
@@ -128,9 +129,20 @@ entrosana.app's `lang-rule.js` (tests: `node --test tools/lang-rule.test.mjs`). 
    ES and 19 Latin American countries → es). `XX`, `T1` and junk count as no country.
 4. English.
 
-The hint appears when that language differs from the page's and the page exists in it. Nothing is
-redirected, except with `HOME_REDIRECT`: the bare `/`, a first visit, no stored choice, a browser or
-country match, once (`localStorage["entrosana-lang-auto"]`).
+The hint appears when that language differs from the page's **and this page is fully translated
+into it** (`pages.ts`, `pageShare === 1`, decided at build time). A page that would still show
+English is never offered.
+
+**What is stored (owner 2026-12-01).** One flag, `localStorage["entrosana-lang-hint"] = "1"`: the
+hint is done in this browser. Closing the hint sets it; a click on any language link of this site
+(switcher, footer, the hint's link) sets it too and counts as a dismissal. No language value is
+stored, and nothing reads storage to pick a language or to redirect. The earlier keys
+`entrosana-lang` (a language) and `entrosana-lang-auto` are gone.
+
+Nothing is redirected, except with `HOME_REDIRECT` (off): the bare `/`, a browser or country match,
+a home page fully translated into that language, and the flag not yet set; the jump sets the flag,
+so it happens once. The country code is kept as prepared and switched off (`COUNTRY_HINT`,
+`HOME_REDIRECT`, both `false`); whether to remove it is the owner's decision.
 
 **Where the country comes from.** nginx sets `Set-Cookie: cc=CH; Path=/; Max-Age=3600; SameSite=Lax;
 Secure` on HTML responses, only for requests whose TCP peer is a Cloudflare address
