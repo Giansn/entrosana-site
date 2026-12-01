@@ -6,7 +6,7 @@ import PageHero from "../components/PageHero.astro";
 import ContactForm from "../components/islands/ContactForm";
 import { ext, href, interests, MAIL } from "../lib/site";
 import type { Locale } from "../i18n/config";
-import { localePath } from "../i18n/paths";
+import { appLink, localePath } from "../i18n/paths";
 import { resolved, translator } from "../i18n/t";
 import { bundle } from "../i18n/request-access";
 import { bundle as form } from "../i18n/form";
@@ -29,7 +29,7 @@ const options = interests.map((id) => ({ id, value: form.en[`interest.${id}`], l
       <div class="access__form">
         <h2 class="vh">{t("form.heading")}</h2>
         <ContactForm client:idle interests={options} mail={MAIL} text={formText} lang={lang === "en" ? undefined : lang} />
-        <p class="small muted" set:html={t("form.hubHint_html", { contribute: ext.contribute })} />
+        <p class="small muted" set:html={t("form.hubHint_html", { contribute: appLink(ext.contribute, lang) })} />
       </div>
     </div>
   </section>
