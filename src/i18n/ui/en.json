@@ -1,5 +1,5 @@
 {
-  "meta.title": "entrosana: practical lessons and less administration for schools",
+  "meta.title": "entrosana: Made for the way you learn",
   "meta.titleFormat": "{title} | entrosana",
   "meta.description": "entrosana brings practical learning modules to schools and families, and helps with accounting, contracts and recurring office work. Open source, data kept in Switzerland and the EU.",
   "skip": "Skip to content",
@@ -36,6 +36,6 @@
   "hint.text": "This page is also available in English.",
   "hint.go": "Read it in English",
   "hint.dismiss": "Dismiss",
-  "og.tagline": "Adaptive solutions for educational organisations.",
+  "og.tagline": "Made for the way you learn.",
   "og.residency": "Swiss/EU data residency by design"
 }
