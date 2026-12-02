@@ -186,7 +186,7 @@ const doors = [
     .hero__h { font-size: min(clamp(2rem, .9rem + 2.6vw, 3.6rem), max(2rem, 6.4vh)); line-height: 1.08; margin: 0 0 min(2rem, max(1.25rem, 4vh)); }
   }
 
-  .hero__top > .lede { margin: 0 0 1rem; }
+  .hero__top > .lede { margin: 0 0 1rem; white-space: pre-line; }   /* owner 2026-12-02: one sentence per line */
   @media (min-width: 1000px) {
     .hero__top > .lede { margin: 0; font-size: clamp(1.1rem, 1.02rem + .4vw, 1.3rem); line-height: 1.55; }   /* UX pass: the sentence that says what entrosana is reads at 20px */
   }
