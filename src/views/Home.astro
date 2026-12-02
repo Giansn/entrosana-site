@@ -24,13 +24,15 @@ const doors = [
   <!-- First layer: speaks to all three: schools, learners, contributors; one way in for each -->
   <section class="section hero">
     <div class="wrap hero__copy">
-      <p class="eyebrow">{t("hero.eyebrow")}</p>
-      <h1 class="hero__h">
-        <span>{t("hero.title1")}</span>
-        <span>{t("hero.title2")}</span>
-        <span>{t("hero.title3")}</span>
-      </h1>
-      <p class="lede">{t("hero.lede")}</p>
+      <div class="hero__top">
+        <p class="eyebrow">{t("hero.eyebrow")}</p>
+        <h1 class="hero__h">
+          <span>{t("hero.title1")}</span>
+          <span>{t("hero.title2")}</span>
+          <span>{t("hero.title3")}</span>
+        </h1>
+        <p class="lede">{t("hero.lede")}</p>
+      </div>
       <div class="actions">
         <a class="btn" href={to("/request-access/")}>{t("hero.cta")}</a>
         <a class="link" href={to("/modules/#available")}>{t("hero.tryModule")}</a>
@@ -164,7 +166,8 @@ const doors = [
   .hero { padding-block: min(clamp(3rem, 6vw, 5.5rem), max(2rem, 8vh)) min(clamp(2rem, 4vw, 3.25rem), max(1.5rem, 5vh)); }
   /* the three doors start on the first screen of a laptop */
   .hero + :global(.section) { padding-top: min(clamp(2.25rem, 4vw, 3.5rem), max(1.75rem, 5vh)); }
-  .hero__copy > :not(.hero__h) { max-width: 46rem; }
+  .hero__top { display: contents; }   /* only a box on phones (S10) */
+  .hero__copy > .hero__facts, .hero__top > :not(.hero__h) { max-width: 46rem; }
   .hero__copy > .actions { max-width: none; }   /* the four links stay on one line where the width allows */
 
   /* hero headline: the owner's three-line tagline, one sentence per line, regular weight (owner 2026-12-01) */
@@ -183,11 +186,26 @@ const doors = [
     .hero__h { font-size: min(clamp(2rem, .9rem + 2.6vw, 3.6rem), max(2rem, 6.4vh)); line-height: 1.08; margin: 0 0 min(2rem, max(1.25rem, 4vh)); }
   }
 
-  .hero__copy > .lede { margin: 0 0 1rem; }
+  .hero__top > .lede { margin: 0 0 1rem; }
   @media (min-width: 1000px) {
-    .hero__copy > .lede { margin: 0; font-size: clamp(1.1rem, 1.02rem + .4vw, 1.3rem); line-height: 1.55; }   /* UX pass: the sentence that says what entrosana is reads at 20px */
+    .hero__top > .lede { margin: 0; font-size: clamp(1.1rem, 1.02rem + .4vw, 1.3rem); line-height: 1.55; }   /* UX pass: the sentence that says what entrosana is reads at 20px */
   }
   .hero .actions { margin-top: min(1.9rem, max(1.1rem, 3vh)); }
+
+  /* phone (owner 2026-12-02, S10): the tagline and the lede fill the first screen with more air;
+     links and facts follow on scroll */
+  @media (max-width: 559.98px) {
+    .section.hero { min-height: 0; display: block; padding-top: 0; }
+    .hero__top {
+      display: flex; flex-direction: column; justify-content: center;
+      min-height: calc(100svh - var(--nav-block));
+      padding-block: 1.5rem 2.5rem;
+    }
+    .hero__h { line-height: 1.14; margin: .9rem 0 1.9rem; }
+    .hero__h span + span { margin-top: .55em; }
+    .hero__top > .lede { margin: 0; }
+    .hero .actions { margin-top: 0; }
+  }
 
   /* facts under the hero, packaged: one compact 2x2 block with the site's seal "›" marker (as on request-access),
      not four chips spread across the full line; one per line on phones */
@@ -202,11 +220,11 @@ const doors = [
 
   /* live entrance: a 10px rise, no fade, staggered */
   @media (prefers-reduced-motion: no-preference) {
-    .hero__copy > * { transform: translateY(10px); animation: pol-up .6s cubic-bezier(.2, .7, .2, 1) forwards; }
-    .hero__copy > :nth-child(2) { animation-delay: .06s; }
-    .hero__copy > :nth-child(3) { animation-delay: .1s; }
-    .hero__copy > :nth-child(4) { animation-delay: .14s; }
-    .hero__copy > :nth-child(5) { animation-delay: .18s; }
+    .hero__top > *, .hero__copy > :not(.hero__top) { transform: translateY(10px); animation: pol-up .6s cubic-bezier(.2, .7, .2, 1) forwards; }
+    .hero__top > :nth-child(2) { animation-delay: .06s; }
+    .hero__top > :nth-child(3) { animation-delay: .1s; }
+    .hero__copy > .actions { animation-delay: .14s; }
+    .hero__copy > .hero__facts { animation-delay: .18s; }
     @keyframes pol-up { to { transform: none; } }
   }
 

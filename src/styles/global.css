@@ -156,10 +156,11 @@ strong, b { font-weight: 700; }
 .section { padding-block: var(--section); }
 /* the first screen ends at a section edge: page heroes fill the screen below the nav,
    so no half-cut line of the next section shows at the bottom (owner 2026-12-01).
-   Not on the legal pages and the roadmap, whose hero runs straight into the text. */
+   Not on the legal pages and the roadmap, whose hero runs straight into the text,
+   and not on the contact page, whose form shows on the first screen (owner 2026-12-02, S11). */
 @media (max-height: 720px) and (min-width: 821px) { :root { --nav-block: calc(.5rem + 54px); } }
 .section.hero,
-.section.ph:not(:has(.glance)):not(:has(+ .legal-wrap)) {
+.section.ph:not(:has(.glance)):not(:has(+ .legal-wrap)):not(:has(+ .access)) {
   min-height: calc(100vh - var(--nav-block));
   min-height: calc(100svh - var(--nav-block));
   display: flex;
