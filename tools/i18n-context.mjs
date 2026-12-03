@@ -8,6 +8,7 @@ export const pages = {
   home: "/ (home)",
   hub: "/app/",
   "voice-room": "/voice-room/",
+  "about": "/about/",
   service: "/service/ (back office)",
   modules: "/modules/",
   "request-access": "/request-access/",
@@ -21,7 +22,7 @@ export const pages = {
 const figurePages = { stack: "/app/ (app figure, in the row «How the app is built»)", layers: "/service/ (data figure, #data)", table: "/service/ (deploy table, #deploy)" };
 
 /** Worksheet order: the order a visitor meets the texts. */
-export const order = ["ui", "home", "hub", "voice-room", "service", "modules", "request-access", "form", "module-form", "figures", "notfound", "legal"];
+export const order = ["ui", "home", "hub", "voice-room", "about", "service", "modules", "request-access", "form", "module-form", "figures", "notfound", "legal"];
 
 // [pattern on "bundle:key", where, max (number = characters, "x1.3" = 1.3 × English), note]
 // First match wins for where/max; every matching note is added.

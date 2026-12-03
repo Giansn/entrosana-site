@@ -271,3 +271,11 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
 @media (max-width: 379.98px) {
   .nav:has(.nav__langs) .brand__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+
+/* five header items (About added 2026-12-03): keep one line between 760 and 900px */
+@media (min-width: 760px) and (max-width: 899.98px) {
+  .nav__bar { gap: .9rem; padding-inline: 1rem; }
+  .nav__links { gap: .85rem; }
+  .nav__links a, .nav__cta { white-space: nowrap; }
+  .nav__cta { padding-inline: .95rem; }
+}
