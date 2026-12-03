@@ -10,7 +10,7 @@ import "../../styles/nav.css";
 // Server-rendered first, so every link works before and without JS; with JS
 // off the narrow-screen menu simply stays expanded (see nav.css).
 
-/** `sub`: a dropdown of sections on that page (About: Team, Philosophy). */
+/** `sub`: a dropdown of pages below the entry (About: Philosophy, Team). */
 export interface NavLink { href: string; label: string; current: boolean; sub?: { href: string; label: string }[] }
 /** `href` null: this page does not exist in that language. `note`: said in the page's language. */
 export interface LanguageLink { lang: string; name: string; href: string | null; current: boolean; note: string }

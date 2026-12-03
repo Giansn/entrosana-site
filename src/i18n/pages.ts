@@ -26,7 +26,8 @@ const pageBundles: Record<string, Bundle<Dict>[]> = {
   "/service/": [service, figures],
   "/app/": [hub],
   "/voice-room/": [voiceRoom],
-  "/about/": [about],
+  "/about/philosophy/": [about],
+  "/about/team/": [about],
   "/request-access/": [requestAccess, form],
   "/404/": [notfound],
 };

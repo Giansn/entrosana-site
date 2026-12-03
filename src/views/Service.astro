@@ -17,6 +17,13 @@ const { lang } = Astro.props;
 const t = translator(bundle, lang);
 const to = linker(lang);
 
+// The same three tools the «Tools» card names, in the same order.
+const examples = [
+  { k: "arboro", href: ext.arboro },
+  { k: "voice", href: ext.voiceSource },
+  { k: "lp21", href: ext.lp21 },
+] as const;
+
 const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
   name: t(`deploy.${k}`), tag: t(`deploy.${k}.tag`), body: t(`deploy.${k}.body`), gist: t(`deploy.${k}.gist`),
 }));
@@ -41,7 +48,7 @@ const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
         <article class="card">
           <div class="card__head"><h3>{t("offer.tools.title")}</h3><span class="chip chip--dev">{t("offer.tools.chip")}</span></div>
           <p class="for">{t("offer.tools.for")}</p>
-          <p>{t("offer.tools.body")} <span set:html={t("offer.tools.example_html", { voice: to("/voice-room/"), src: ext.voiceSource })} /></p>
+          <p>{t("offer.tools.body")} <span set:html={t("offer.tools.example_html", { arboro: ext.arboro, voice: to("/voice-room/"), lp21: ext.lp21Tool })} /></p>
           <a class="link" href="#tools">{t("offer.tools.link")}</a>
         </article>
         <article class="card">
@@ -106,7 +113,15 @@ const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
       <div class="more-list">
         <Disclosure summary={t("tech.tools.q")} id="tools">
           <p>{t("tech.tools.a")}</p>
-          <div class="actions"><a class="link" href={ext.lp21}>{t("tech.tools.link")}</a></div>
+          <dl class="facts examples">
+            {examples.map((x) => (
+              <div class="fact">
+                <dt class="fact__k">{t(`tech.tools.${x.k}.k`)}</dt>
+                <dd class="fact__v">{t(`tech.tools.${x.k}.v`)} <a class="link" href={x.href}>{t(`tech.tools.${x.k}.link`)}</a></dd>
+              </div>
+            ))}
+          </dl>
+          <p>{t("tech.tools.office")}</p>
         </Disclosure>
         <Disclosure summary={t("tech.data.q")} id="data">
           <p>{t("tech.data.a")}</p>
@@ -144,5 +159,7 @@ const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
 .pilot__what { font-size: var(--step-1); line-height: 1.4; color: var(--ink); }
 /* inside a row the figures take the row's width; the wide intro measure applies */
 #technical .more__body > p:first-child { max-width: 72ch; }
+#tools .examples { margin: 1.25rem 0; max-width: 72ch; }
+#tools .examples dd { margin: 0; }
 
 </style>

@@ -1,0 +1,61 @@
+---
+// Philosophy page in any language (src/pages/about/philosophy.astro for English,
+// src/pages/[lang]/about/philosophy.astro for the others). Texts: src/i18n/about.
+// Prototype 2026-12-03, not live: philosophy and team are two pages under About.
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import { href, ext } from "../lib/site";
+import { appLink, localePath } from "../i18n/paths";
+import type { Locale } from "../i18n/config";
+import { translator } from "../i18n/t";
+import { bundle } from "../i18n/about";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = translator(bundle, lang);
+const to = (path: string) => href(localePath(lang, path));
+const principles = [1, 2, 3, 4, 5];
+---
+<Layout lang={lang} title={t("ph.meta.title")} description={t("ph.meta.description")}>
+  <PageHero eyebrow={t("ph.hero.eyebrow")} title={t("ph.hero.title")} lede={t("ph.hero.lede")} />
+
+  <section class="section" id="principles">
+    <div class="wrap split split--stack">
+      <div>
+        <p class="eyebrow">{t("ph.eyebrow")}</p>
+        <h2 class="h2 h2--wide">{t("ph.title")}</h2>
+      </div>
+      <div>
+        <ol class="facts principles">
+          {principles.map((n) => (
+            <li class="fact">
+              <span class="fact__k"><span class="principles__n">{String(n).padStart(2, "0")}</span>{t(`ph.${n}.k` as any)}</span>
+              <p class="fact__v">{t(`ph.${n}.v` as any)}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="about__xref">{t("ph.toTeam")} <a class="link" href={to("/about/team/")}>{t("ph.toTeam.link")}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section closing" id="next">
+    <div class="wrap split split--stack">
+      <div>
+        <p class="eyebrow">{t("next.eyebrow")}</p>
+        <h2 class="h2">{t("next.title")}</h2>
+      </div>
+      <div class="actions">
+        <a class="btn" href={to("/request-access/")}>{t("next.cta")}</a>
+        <a class="link" href={ext.hubSource}>{t("next.source")}</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+#principles .fact { grid-template-columns: 1fr; gap: .25rem; padding-block: 1rem; }
+.principles { list-style: none; padding: 0; margin: 0; }
+.principles__n { display: inline-block; min-width: 2.2em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.about__xref { margin-top: 1.75rem; color: var(--ink-2); }
+</style>

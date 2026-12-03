@@ -34,6 +34,8 @@ export default defineConfig({
     '/on-premises': `${B}/service/#deploy`,
     // The platform was called «the Hub» until December 2026.
     '/hub': `${B}/app/`,
+    // About is two pages, philosophy and team; /about/ opens the first.
+    '/about': `${B}/about/philosophy/`,
   },
   // The preview server sits behind a Tailscale Funnel; allow its public host
   // (Vite blocks unknown Host headers by default as anti-DNS-rebinding).
