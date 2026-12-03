@@ -81,7 +81,7 @@ export const notes = {
   "home:doors.hub.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
   "home:short.contribute.open": "Fixed label everywhere: «Open the Hub» (glossary).",
   "hub:hero.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
-  "hub:do.find.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
+  "hub:do.find.link": "Link to the first module; «Value System» is the module's name.",
   "modules:more.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
   "request-access:other.hub.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
   "hub:part.account": "Account, never «profile» (glossary).",

@@ -47,7 +47,7 @@ const people = (["learner", "parent", "teacher"] as const)
           <h3>{t("do.find.title")}</h3>
           <p class="for">{t("do.find.for")}</p>
           <p>{t("do.find.body")}</p>
-          <div class="door__actions"><a class="btn btn--hub" href={app(ext.hub)}>{t("do.find.open")}</a></div>
+          <a class="link" href={app(ext.firstModule)}>{t("do.find.link")}</a>
         </article>
         <article class="card door">
           <h3>{t("do.ask.title")}</h3>
