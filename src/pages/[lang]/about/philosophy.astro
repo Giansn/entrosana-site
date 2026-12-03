@@ -1,9 +1,0 @@
----
-import Philosophy from "../../../views/Philosophy.astro";
-import { translatedPaths } from "../../../i18n/paths";
-import type { Locale } from "../../../i18n/config";
-
-export const getStaticPaths = translatedPaths;
-const lang = Astro.params.lang as Locale;
----
-<Philosophy lang={lang} />

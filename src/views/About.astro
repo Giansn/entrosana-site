@@ -1,7 +1,7 @@
 ---
-// Team page in any language (src/pages/about/team.astro for English,
-// src/pages/[lang]/about/team.astro for the others). Texts: src/i18n/about.
-// Prototype 2026-12-03, not live: philosophy and team are two pages under About.
+// About page in any language (src/pages/about.astro for English,
+// src/pages/[lang]/about.astro for the others). Texts: src/i18n/about.
+// Prototype 2026-12-03: philosophy first, then the team.
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import { href, ext } from "../lib/site";
@@ -14,12 +14,33 @@ interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = translator(bundle, lang);
 const to = (path: string) => href(localePath(lang, path));
+const principles = [1, 2, 3, 4, 5];
 ---
-<Layout lang={lang} title={t("team.meta.title")} description={t("team.meta.description")}>
-  <PageHero eyebrow={t("team.hero.eyebrow")} title={t("team.hero.title")} lede={t("team.hero.lede")} />
+<Layout lang={lang} title={t("meta.title")} description={t("meta.description")}>
+  <PageHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} lede={t("hero.lede")} />
 
-  <section class="section" id="people">
+  <section class="section" id="philosophy">
+    <div class="wrap split split--stack">
+      <div>
+        <p class="eyebrow">{t("ph.eyebrow")}</p>
+        <h2 class="h2 h2--wide">{t("ph.title")}</h2>
+      </div>
+      <ol class="facts principles">
+        {principles.map((n) => (
+          <li class="fact">
+            <span class="fact__k"><span class="principles__n">{String(n).padStart(2, "0")}</span>{t(`ph.${n}.k` as any)}</span>
+            <p class="fact__v">{t(`ph.${n}.v` as any)}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section band" id="team">
     <div class="wrap">
+      <p class="eyebrow">{t("team.eyebrow")}</p>
+      <h2 class="h2">{t("team.title")}</h2>
+      <p class="team__lede">{t("team.lede")}</p>
       <div class="grid grid--3">
         <article class="card door person">
           <div class="person__pic" aria-hidden="true">GK</div>
@@ -36,8 +57,7 @@ const to = (path: string) => href(localePath(lang, path));
           </article>
         ))}
       </div>
-      <p class="about__xref">{t("team.contrib")} <a class="link" href={appLink(ext.contribute, lang)}>{t("team.contrib.link")}</a></p>
-      <p class="about__xref">{t("team.toPhilosophy")} <a class="link" href={to("/about/philosophy/")}>{t("team.toPhilosophy.link")}</a></p>
+      <p class="team__contrib">{t("team.contrib")} <a class="link" href={appLink(ext.contribute, lang)}>{t("team.contrib.link")}</a></p>
     </div>
   </section>
 
@@ -56,10 +76,14 @@ const to = (path: string) => href(localePath(lang, path));
 </Layout>
 
 <style is:global>
+#philosophy .fact { grid-template-columns: 1fr; gap: .25rem; padding-block: 1rem; }
+.principles { list-style: none; padding: 0; margin: 0; }
+.principles__n { display: inline-block; min-width: 2.2em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.team__lede { color: var(--ink-2); max-width: 60ch; margin-bottom: 1.5rem; }
 .person__pic { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center;
   border: 1px solid var(--line); font-weight: 600; letter-spacing: .04em; margin-bottom: .9rem; color: var(--ink-2); }
 .person--placeholder { opacity: .55; }
 .person--placeholder .person__pic { border-style: dashed; }
-.about__xref { margin-top: 1.25rem; color: var(--ink-2); }
-.about__xref + .about__xref { margin-top: .5rem; }
+.team__contrib { margin-top: 1.75rem; color: var(--ink-2); }
+.section.ph + .section { padding-top: clamp(1.75rem, 1rem + 2.5vw, 3.25rem); }
 </style>
