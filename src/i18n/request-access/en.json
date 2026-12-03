@@ -1,6 +1,6 @@
 {
   "meta.title": "Get in touch",
-  "meta.description": "Tell us who you are and what you are looking for: learning modules, help in the back office, or the Hub. Schools, groups and families can ask for an individual offer.",
+  "meta.description": "Tell us who you are and what you are looking for: learning modules, help in the back office, or the entrosana app. Schools, groups and families can ask for an individual offer.",
   "hero.eyebrow": "Get in touch",
   "hero.title": "Tell us what you need.",
   "hero.lede": "Say who you are and what you are looking for. A few lines are enough. Organisations, groups and families can also ask for an individual offer here.",
@@ -9,8 +9,8 @@
   "other.mail.k": "By email",
   "other.mail.v_html": "Write to <a href=\"mailto:{mail}\">{mail}</a>.",
   "other.hub.k": "Propose a module or join a project",
-  "other.hub.v": "Go straight to the Hub. You do not need an account.",
-  "other.hub.open": "Open the Hub →",
+  "other.hub.v": "Go straight to the entrosana app. You do not need an account.",
+  "other.hub.open": "Open the app →",
   "other.privacy_html": "How we handle what you send is on the <a href=\"{privacy}\">privacy page</a>.",
   "expect.eyebrow": "What to expect from a pilot",
   "expect.intro": "Pilot access is opening to a small group of organisations, in Switzerland and abroad.",

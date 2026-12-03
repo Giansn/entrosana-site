@@ -41,7 +41,7 @@ export const ext = {
 export const nav = [
   { href: "/modules/", key: "nav.modules" },
   { href: "/service/", key: "nav.service" },
-  { href: "/hub/", key: "nav.hub" },
+  { href: "/app/", key: "nav.hub" },
 ] as const;
 
 /** Values of the "Interested in" field; `?interest=<id>` preselects one. The

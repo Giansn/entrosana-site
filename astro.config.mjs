@@ -32,6 +32,8 @@ export default defineConfig({
     '/hosted': `${B}/service/#deploy`,
     '/hybrid': `${B}/service/#deploy`,
     '/on-premises': `${B}/service/#deploy`,
+    // The platform was called «the Hub» until December 2026.
+    '/hub': `${B}/app/`,
   },
   // The preview server sits behind a Tailscale Funnel; allow its public host
   // (Vite blocks unknown Host headers by default as anti-DNS-rebinding).

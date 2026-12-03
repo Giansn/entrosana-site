@@ -41,7 +41,7 @@ const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
         <article class="card">
           <div class="card__head"><h3>{t("offer.tools.title")}</h3><span class="chip chip--dev">{t("offer.tools.chip")}</span></div>
           <p class="for">{t("offer.tools.for")}</p>
-          <p>{t("offer.tools.body")} <span set:html={t("offer.tools.example_html", { voice: to("/hub/#voice"), src: ext.voiceSource })} /></p>
+          <p>{t("offer.tools.body")} <span set:html={t("offer.tools.example_html", { voice: to("/app/#voice"), src: ext.voiceSource })} /></p>
           <a class="link" href="#tools">{t("offer.tools.link")}</a>
         </article>
         <article class="card">

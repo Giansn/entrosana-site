@@ -6,7 +6,7 @@
 /** Bundle → the page(s) it appears on. */
 export const pages = {
   home: "/ (home)",
-  hub: "/hub/",
+  hub: "/app/",
   service: "/service/ (back office)",
   modules: "/modules/",
   "request-access": "/request-access/",
@@ -17,7 +17,7 @@ export const pages = {
   "module-form": "/modules/ form (#request)",
   figures: "/ and /service/ (figures)",
 };
-const figurePages = { stack: "/hub/ (Hub figure, in the row «How the Hub is built»)", layers: "/service/ (data figure, #data)", table: "/service/ (deploy table, #deploy)" };
+const figurePages = { stack: "/app/ (app figure, in the row «How the app is built»)", layers: "/service/ (data figure, #data)", table: "/service/ (deploy table, #deploy)" };
 
 /** Worksheet order: the order a visitor meets the texts. */
 export const order = ["ui", "home", "hub", "service", "modules", "request-access", "form", "module-form", "figures", "notfound", "legal"];

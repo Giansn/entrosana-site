@@ -110,7 +110,7 @@ test("home redirect (switch off by default): bare / only, first visit only", () 
   const r = (o) => R.homeRedirect({ table, published: ALL, page: "en", ...o });
   assert.equal(r({ path: "/", browser: ["de-CH"] }), "de");
   assert.equal(r({ path: "/", browser: [], country: "MX" }), "es");
-  assert.equal(r({ path: "/hub/", browser: ["de-CH"] }), null);
+  assert.equal(r({ path: "/app/", browser: ["de-CH"] }), null);
   assert.equal(r({ path: "/", browser: ["de-CH"], explicit: "en" }), null);
   assert.equal(r({ path: "/", browser: ["de-CH"], visited: true }), null);
   assert.equal(r({ path: "/", browser: ["en-US"], country: "DE" }), null);

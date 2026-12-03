@@ -11,7 +11,7 @@
   "avail.module": "Value System",
   "avail.chip": "run it yourself",
   "avail.for": "social · 9 slides + 2-page worksheet · English and German",
-  "avail.body": "A session about the values we hold and how they relate to the roles we take through the day. Run it with your class or at your kitchen table. Adapt it, develop it, and give feedback if you like. Slides, worksheet and the full description are in the Hub.",
+  "avail.body": "A session about the values we hold and how they relate to the roles we take through the day. Run it with your class or at your kitchen table. Adapt it, develop it, and give feedback if you like. Slides, worksheet and the full description are in the entrosana app.",
   "avail.open": "Open the module",
   "avail.note": "This module is still in development. You can try it now and adapt it, your feedback shapes it.",
   "areas.eyebrow": "Module areas",
@@ -41,13 +41,13 @@
   "more.eyebrow": "More details",
   "more.title": "Good to know about modules.",
   "more.propose.q": "Propose your own module",
-  "more.propose.a": "Educators, practitioners and parents can propose a module: an idea that wants to be shared. The Hub reviews it and grows its library of openly available modules. We pair the proposal with concrete needs where there are any, and help with the development.",
-  "more.propose.link": "Propose it in the Hub",
+  "more.propose.a": "Educators, practitioners and parents can propose a module: an idea that wants to be shared. The entrosana app reviews it and grows its library of openly available modules. We pair the proposal with concrete needs where there are any, and help with the development.",
+  "more.propose.link": "Propose it in the app",
   "more.curriculum.q": "Curriculum: Lehrplan 21",
-  "more.curriculum.a_html": "References are checked, not trusted. The Swiss education plan (Lehrplan 21) is the common ground, and the Hub's <a href=\"{lp21}\">Lehrplan 21 tool</a> resolves a competence code to its exact wording.",
+  "more.curriculum.a_html": "References are checked, not trusted. The Swiss education plan (Lehrplan 21) is the common ground, and the entrosana app's <a href=\"{lp21}\">Lehrplan 21 tool</a> resolves a competence code to its exact wording.",
   "more.contributors.q": "Who builds the modules",
   "more.contributors.a": "Social workers, nature pedagogues and engineers who teach or feel the drive to share. Every module is composed in open-source collaboration.",
   "more.transparency.q": "What parents and teachers can see",
-  "more.transparency.a": "The plan, the materials and the process stay visible to parents and teachers. The Hub stays in the background and keeps plans, materials and the record transparent for learners, parents and teachers.",
-  "more.open": "Open the Hub →"
+  "more.transparency.a": "The plan, the materials and the process stay visible to parents and teachers. The app stays in the background and keeps plans, materials and the record transparent for learners, parents and teachers.",
+  "more.open": "Open the entrosana app →"
 }

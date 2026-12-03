@@ -1,10 +1,10 @@
 {
-  "stack.aria": "The Hub carries Modules and Tools; the sealed record runs underneath both",
+  "stack.aria": "The entrosana app carries Modules and Tools; the sealed record runs underneath both",
   "stack.modules": "Modules",
   "stack.modules.v": "classroom",
   "stack.tools": "Tools",
   "stack.tools.v": "back office",
-  "stack.hub": "The Hub",
+  "stack.hub": "The app",
   "stack.hub.v": "shared identity · one licence · open under AGPL‑3.0",
   "stack.record": "Sealed record",
   "stack.record.v": "the audit trail beneath everything",
