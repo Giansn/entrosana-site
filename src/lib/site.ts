@@ -37,13 +37,17 @@ export const ext = {
 } as const;
 
 /** Primary navigation. One name per area, used everywhere on the site; the
- *  names are in src/i18n/ui (`key`). */
-export const nav = [
+ *  names are in src/i18n/ui (`key`). `sub`: a dropdown under the entry, each
+ *  item a section of that page (`hash` = the section id). */
+export const nav: readonly { href: string; key: string; sub?: readonly { hash: string; key: string }[] }[] = [
   { href: "/modules/", key: "nav.modules" },
   { href: "/service/", key: "nav.service" },
   { href: "/app/", key: "nav.hub" },
-  { href: "/about/", key: "nav.about" },
-] as const;
+  { href: "/about/", key: "nav.about", sub: [
+    { hash: "team", key: "nav.about.team" },
+    { hash: "philosophy", key: "nav.about.philosophy" },
+  ] },
+];
 
 /** Values of the "Interested in" field; `?interest=<id>` preselects one. The
  *  labels are in src/i18n/form (`interest.<id>`). */

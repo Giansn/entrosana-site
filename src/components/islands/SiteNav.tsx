@@ -10,11 +10,12 @@ import "../../styles/nav.css";
 // Server-rendered first, so every link works before and without JS; with JS
 // off the narrow-screen menu simply stays expanded (see nav.css).
 
-export interface NavLink { href: string; label: string; current: boolean }
+/** `sub`: a dropdown of sections on that page (About: Team, Philosophy). */
+export interface NavLink { href: string; label: string; current: boolean; sub?: { href: string; label: string }[] }
 /** `href` null: this page does not exist in that language. `note`: said in the page's language. */
 export interface LanguageLink { lang: string; name: string; href: string | null; current: boolean; note: string }
 export interface NavText {
-  homeAria: string; primaryAria: string; menu: string; languageAria: string;
+  homeAria: string; primaryAria: string; menu: string; subToggle: string; languageAria: string;
   toLight: string; toDark: string; themeLabel: string;
 }
 interface Props {
@@ -33,6 +34,8 @@ const WIDE = "(min-width: 760px)";   // live breakpoint
 
 export default function SiteNav({ home, homeCurrent, links, cta, languages, pageLang, text }: Props) {
   const [open, setOpen] = useState(false);
+  // wide bar: which dropdown is open by click or keyboard (hover opens it in CSS)
+  const [subOpen, setSubOpen] = useState<string | null>(null);
   const header = useRef<HTMLElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
   const langMenu = useRef<HTMLDetailsElement>(null);
@@ -88,7 +91,27 @@ export default function SiteNav({ home, homeCurrent, links, cta, languages, page
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const close = () => setOpen(false);
+  useEffect(() => {
+    if (!subOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSubOpen(null);
+        header.current?.querySelector<HTMLButtonElement>(`[data-sub="${subOpen}"]`)?.focus();
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      const item = header.current?.querySelector(`[data-sub-item="${subOpen}"]`);
+      if (item && !item.contains(e.target as Node)) setSubOpen(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onClick);
+    };
+  }, [subOpen]);
+
+  const close = () => { setOpen(false); setSubOpen(null); };
 
   return (
     <header class="nav" data-open={String(open)} ref={header}>
@@ -100,7 +123,25 @@ export default function SiteNav({ home, homeCurrent, links, cta, languages, page
 
         <nav class="nav__menu" id="site-menu" aria-label={text.primaryAria}>
           <ul class="nav__links">
-            {links.map((l) => (
+            {links.map((l) => l.sub?.length ? (
+              <li key={l.href} class="nav__item--sub" data-sub-item={l.href} data-sub-open={String(subOpen === l.href)}>
+                <a href={l.href} class="nav__link" aria-current={l.current ? "page" : undefined} onClick={close}>{l.label}</a>
+                <button
+                  type="button"
+                  class="nav__sub-toggle"
+                  data-sub={l.href}
+                  aria-expanded={subOpen === l.href}
+                  aria-controls={`sub-${l.href.replace(/\W+/g, "")}`}
+                  aria-label={`${l.label}, ${text.subToggle}`}
+                  onClick={() => setSubOpen(subOpen === l.href ? null : l.href)}
+                />
+                <ul class="nav__sub" id={`sub-${l.href.replace(/\W+/g, "")}`}>
+                  {l.sub.map((s) => (
+                    <li key={s.href}><a href={s.href} class="nav__sub-link" onClick={close}>{s.label}</a></li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
               <li key={l.href}>
                 <a href={l.href} class="nav__link" aria-current={l.current ? "page" : undefined} onClick={close}>{l.label}</a>
               </li>

@@ -279,3 +279,70 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
   .nav__links a, .nav__cta { white-space: nowrap; }
   .nav__cta { padding-inline: .95rem; }
 }
+
+/* dropdown under a primary link (About → Team, Philosophy; owner 2026-12-03).
+   Wide bar: opens on hover, on keyboard focus inside, or by the chevron button
+   (touch). The link itself still goes to the page. Phone panel: the sections
+   are always listed, indented under their page. */
+.nav__item--sub { position: relative; align-items: center; gap: .3rem; }
+.nav__sub-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.4rem; height: 1.4rem; padding: 0;
+  border: 0; border-radius: 6px; background: none;
+  color: var(--ink-2); cursor: pointer;
+}
+.nav__sub-toggle::after {
+  content: ""; width: .38em; height: .38em; margin-top: -.2em;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); transition: transform .15s, margin .15s;
+}
+.nav__sub-toggle:hover { color: var(--ink); }
+.nav__sub-toggle:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+.nav__sub {
+  display: none;
+  position: absolute; top: 100%; left: -.8rem; z-index: 70;
+  min-width: 11rem;
+  margin: 0; padding: .4rem;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 20px 44px -22px rgba(0,0,0,.7);
+}
+/* invisible bridge over the gap, so the pointer can travel from link to list */
+.nav__sub::before { content: ""; position: absolute; left: 0; right: 0; top: -1.1rem; height: 1.1rem; }
+.nav__sub { margin-top: 1rem; }
+.nav__sub-link {
+  display: flex; align-items: center;
+  min-height: 2.75rem;
+  padding: .45rem .8rem;
+  border-radius: 9px;
+  font-family: var(--font-mono);
+  font-size: .92rem;
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav__sub-link:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.nav__sub-link:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px; }
+
+@media (min-width: 760px) {
+  .nav__item--sub:hover > .nav__sub,
+  .nav__item--sub:focus-within > .nav__sub,
+  .nav__item--sub[data-sub-open="true"] > .nav__sub { display: block; }
+  .nav__item--sub:hover > .nav__sub-toggle::after,
+  .nav__item--sub[data-sub-open="true"] > .nav__sub-toggle::after { margin-top: .2em; transform: rotate(225deg); }
+}
+
+@media (max-width: 759.98px) {
+  .nav__menu .nav__links > .nav__item--sub { display: block; }
+  .nav__sub-toggle { display: none; }
+  .nav__menu .nav__sub {
+    display: block; position: static;
+    min-width: 0; margin: 0 0 .3rem; padding: 0 0 0 1.1rem;
+    border: 0; border-left: 1px solid var(--line); border-radius: 0;
+    background: none; box-shadow: none;
+  }
+  .nav__menu .nav__sub::before { display: none; }
+  .nav__menu .nav__sub-link { min-height: 2.75rem; padding: .55rem .3rem; font-size: var(--step--1, .9rem); }
+}
