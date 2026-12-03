@@ -12,7 +12,7 @@
   "offer.tools.chip": "in development",
   "offer.tools.for": "for the systems a school already runs",
   "offer.tools.body": "Small tools that connect to the software you already use instead of replacing it. They prepare routine steps in accounting, contracts and data collection. What a tool is allowed to do can be read before it does anything.",
-  "offer.tools.example_html": "An example you can try today: <a href=\"{voice}\">Voice Room</a>, a voice room in the browser that we built and run ourselves. Its <a href=\"{src}\">source</a> is public.",
+  "offer.tools.example_html": "An example you can try today: <a href=\"{voice}\">Voice Room</a>, a voice chat in the browser that we built and run ourselves. Its <a href=\"{src}\">source</a> is public.",
   "offer.tools.link": "How the tools work",
   "offer.consulting.title": "Consulting",
   "offer.consulting.chip": "on request",

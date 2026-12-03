@@ -1,0 +1,53 @@
+---
+// Voice Room page in any language (src/pages/voice-room.astro for English,
+// src/pages/[lang]/voice-room.astro for the others). Texts: src/i18n/voice-room.
+// Until 2026-12-03 this was a section (#voice) on the Hub page.
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import { ext, MAIL } from "../lib/site";
+import type { Locale } from "../i18n/config";
+import { translator } from "../i18n/t";
+import { bundle } from "../i18n/voice-room";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = translator(bundle, lang);
+const voiceMail = `mailto:${MAIL}?subject=${encodeURIComponent("Voice Room account")}`;
+---
+<Layout lang={lang} title={t("meta.title")} description={t("meta.description")}>
+  <PageHero
+    eyebrow={t("hero.eyebrow")}
+    title={t("hero.title")}
+    lede={t("hero.lede")}>
+    <div class="actions">
+      <a class="btn" href={ext.voiceRoom}>{t("hero.open")}</a>
+      <a class="link" href={voiceMail}>{t("hero.ask")}</a>
+    </div>
+  </PageHero>
+
+  <section class="section" id="use">
+    <div class="wrap split split--stack">
+      <div>
+        <p class="eyebrow">{t("use.eyebrow")}</p>
+        <h2 class="h2 h2--wide">{t("use.title")}</h2>
+      </div>
+      <div>
+        <ul class="facts">
+          <li class="fact"><span class="fact__k">{t("share.k")}</span><p class="fact__v">{t("share.v")}</p></li>
+          <li class="fact"><span class="fact__k">{t("account.k")}</span><p class="fact__v" set:html={t("account.v_html", { mail: voiceMail })} /></li>
+          <li class="fact"><span class="fact__k">{t("rules.k")}</span><p class="fact__v">{t("rules.v")}</p></li>
+        </ul>
+        <p class="voice__note">{t("data")}</p>
+        <div class="actions">
+          <a class="link" href={ext.voiceSecurity}>{t("privacy")}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+#use .fact { grid-template-columns: 1fr; gap: .2rem; padding-block: 1rem; }
+.voice__note { color: var(--ink-2); font-size: .95em; }
+.section.ph + .section { padding-top: clamp(1.75rem, 1rem + 2.5vw, 3.25rem); }
+</style>

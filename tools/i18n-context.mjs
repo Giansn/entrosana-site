@@ -7,6 +7,7 @@
 export const pages = {
   home: "/ (home)",
   hub: "/app/",
+  "voice-room": "/voice-room/",
   service: "/service/ (back office)",
   modules: "/modules/",
   "request-access": "/request-access/",
@@ -20,12 +21,12 @@ export const pages = {
 const figurePages = { stack: "/app/ (app figure, in the row «How the app is built»)", layers: "/service/ (data figure, #data)", table: "/service/ (deploy table, #deploy)" };
 
 /** Worksheet order: the order a visitor meets the texts. */
-export const order = ["ui", "home", "hub", "service", "modules", "request-access", "form", "module-form", "figures", "notfound", "legal"];
+export const order = ["ui", "home", "hub", "voice-room", "service", "modules", "request-access", "form", "module-form", "figures", "notfound", "legal"];
 
 // [pattern on "bundle:key", where, max (number = characters, "x1.3" = 1.3 × English), note]
 // First match wins for where/max; every matching note is added.
 export const rules = [
-  [/^ui:nav\.(modules|service|hub)$/, "header menu item", "x1.25", "All four header items (Modules, Back office, Hub, Get in touch) together must stay under about 42 characters, or the header breaks between 760 and 860 px."],
+  [/^ui:nav\.(modules|service|hub)$/, "header menu item", "x1.25", "All four header items (Modules, Back office, App, Get in touch) together must stay under about 42 characters, or the header breaks between 760 and 860 px."],
   [/^ui:nav\.cta$/, "header button (pill) and footer link", "x1.15", "See nav.modules: the header items share one line."],
   [/^ui:nav\..*Aria$|Aria$|\.aria$/, "screen-reader label (not visible)", null, null],
   [/^ui:meta\.titleFormat$/, "browser tab and search result title pattern", null, "Keep {title}. Usually unchanged: «{title} | entrosana»."],
@@ -34,12 +35,13 @@ export const rules = [
   [/^ui:theme\./, "theme switch: tooltip / screen-reader label", null, null],
   [/^ui:lang\.(onlyEnglish|notYet)$/, "language list (header, phone menu, footer): small note beside a language name", 44, "Lower case, no full stop: it follows the name of a language."],
   [/^ui:lang\.fallback\./, "note at the top of a page whose texts are still English", null, null],
-  [/^ui:lang\.hubSame$/, "small line under a button that opens the Hub (German and Spanish pages only)", null, null],
+  [/^ui:lang\.hubSame$/, "small line under a button that opens the entrosana app (German and Spanish pages only)", null, null],
   [/^ui:foot\.language$/, "footer: heading of the language list (two or more languages published)", 20, null],
   [/^ui:hint\./, "one-time language hint bar (off by default)", null, "Speaks to readers of YOUR language on a page in another language: name your own language (German: «Diese Seite gibt es auch auf Deutsch.»)."],
   [/^ui:og\./, "text in the link preview image (og:image, 1200×630)", "x1.2", "After translating, run node tools/og-image.mjs <lang> to draw public/og.<lang>.png."],
   [/^ui:foot\.languages$/, "footer, plain list", null, "The three languages, named in your language."],
   [/^ui:foot\./, "footer", null, null],
+  [/^voice-room:|^ui:nav\.voice$|^home:hero\.voice$|^service:offer\.tools\.example_html$/, "Voice Room page or a link to it", null, "«Voice Room» is a product name: keep it exactly «Voice Room» in every language (not «Sprachraum», not «sala de voz»)."],
   [/:meta\.title$|\.meta\.title$/, "browser tab and search result title (the site adds « | entrosana»)", 55, null],
   [/:meta\.description$|\.meta\.description$/, "search result snippet and link previews", 160, null],
   [/\.eyebrow$|:eyebrow$/, "small capitals label above a heading", "x1.4", null],

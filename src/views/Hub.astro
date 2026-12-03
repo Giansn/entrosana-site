@@ -6,7 +6,7 @@ import HubLangNote from "../components/HubLangNote.astro";
 import PageHero from "../components/PageHero.astro";
 import Disclosure from "../components/Disclosure.astro";
 import HubStack from "../components/HubStack.astro";
-import { ext, MAIL } from "../lib/site";
+import { ext } from "../lib/site";
 import type { Locale } from "../i18n/config";
 import { appLink, linker } from "../i18n/paths";
 import { translator } from "../i18n/t";
@@ -17,7 +17,6 @@ const { lang } = Astro.props;
 const t = translator(bundle, lang);
 const to = linker(lang);
 const app = (url: string) => appLink(url, lang);
-const voiceMail = `mailto:${MAIL}?subject=${encodeURIComponent("Voice room account")}`;
 
 const structure = (["overview", "tools", "modules", "projects", "record", "contribute"] as const)
   .map((k) => [t(`plan.${k}`), t(`plan.${k}.v`)]);
@@ -25,6 +24,8 @@ const people = (["learner", "parent", "teacher"] as const)
   .map((k) => ({ who: t(`who.${k}`), tag: t(`who.${k}.tag`), body: t(`who.${k}.body`) }));
 ---
 <Layout lang={lang} title={t("meta.title")} description={t("meta.description")}>
+  <!-- Old links to the Voice Room section (/hub/#voice, /app/#voice) land on its own page -->
+  <script is:inline define:vars={{ voicePage: to("/voice-room/") }}>if (location.hash === "#voice") location.replace(voicePage);</script>
   <PageHero
     eyebrow={t("hero.eyebrow")}
     title={t("hero.title")}
@@ -117,30 +118,6 @@ const people = (["learner", "parent", "teacher"] as const)
     </div>
   </section>
 
-  <!-- Voice room (owner 2026-12-01): public room for everyone, own account by mail -->
-  <section class="section" id="voice">
-    <div class="wrap split split--stack">
-      <div>
-        <p class="eyebrow">{t("voice.eyebrow")}</p>
-        <h2 class="h2 h2--wide">{t("voice.title")}</h2>
-      </div>
-      <div>
-        <p>{t("voice.body")}</p>
-        <ul class="facts">
-          <li class="fact"><span class="fact__k">{t("voice.share.k")}</span><p class="fact__v">{t("voice.share.v")}</p></li>
-          <li class="fact"><span class="fact__k">{t("voice.account.k")}</span><p class="fact__v" set:html={t("voice.account.v_html", { mail: voiceMail })} /></li>
-          <li class="fact"><span class="fact__k">{t("voice.rules.k")}</span><p class="fact__v">{t("voice.rules.v")}</p></li>
-        </ul>
-        <p class="voice__note">{t("voice.data")}</p>
-        <div class="actions">
-          <a class="btn" href={ext.voiceRoom}>{t("voice.open")}</a>
-          <a class="link" href={voiceMail}>{t("voice.ask")}</a>
-          <a class="link" href={ext.voiceSecurity}>{t("voice.privacy")}</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Take part -->
   <section class="section band closing">
     <div class="wrap split split--stack">
@@ -165,8 +142,6 @@ const people = (["learner", "parent", "teacher"] as const)
 .plan__list li { color: var(--ink-2); max-width: 68ch; }
 .plan__list b { font-weight: 700; color: var(--ink); }
 .plan__list b::after { content: " "; }
-#voice .fact { grid-template-columns: 1fr; gap: .2rem; padding-block: 1rem; }
-.voice__note { color: var(--ink-2); font-size: .95em; }
 .more__body .fact { grid-template-columns: 1fr; gap: .2rem; padding-block: 1rem; }
 
 /* live /app/ also loads modules.css: half spacing after the page hero */

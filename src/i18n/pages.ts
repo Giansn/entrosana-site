@@ -11,6 +11,7 @@ import { bundle as home } from "./home";
 import { bundle as modules } from "./modules";
 import { bundle as service } from "./service";
 import { bundle as hub } from "./hub";
+import { bundle as voiceRoom } from "./voice-room";
 import { bundle as requestAccess } from "./request-access";
 import { bundle as notfound } from "./notfound";
 import { bundle as form } from "./form";
@@ -23,6 +24,7 @@ const pageBundles: Record<string, Bundle<Dict>[]> = {
   "/modules/": [modules, moduleForm],
   "/service/": [service, figures],
   "/app/": [hub],
+  "/voice-room/": [voiceRoom],
   "/request-access/": [requestAccess, form],
   "/404/": [notfound],
 };
