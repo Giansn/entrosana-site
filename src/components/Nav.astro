@@ -18,7 +18,7 @@ const current = unprefixed(pagePath(Astro.url));
 const to = (path: string) => href(localePath(lang, path));
 const links = nav.map((l) => ({
   href: to(l.href), label: text[l.key as keyof typeof text], current: current === l.href,
-  sub: l.sub?.map((s) => ({ href: `${to(l.href)}#${s.hash}`, label: text[s.key as keyof typeof text] })),
+  sub: l.sub?.map((s) => ({ href: s.url ?? `${to(l.href)}#${s.hash}`, label: text[s.key as keyof typeof text] })),
 }));
 // The language switcher appears once a second language is published. It lists
 // every published language in its own name, as a real link to this page in that

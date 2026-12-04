@@ -17,11 +17,13 @@ const { lang } = Astro.props;
 const t = translator(bundle, lang);
 const to = linker(lang);
 
-// The same three tools the «Tools» card names, in the same order.
+// The same four kinds of tools the «Tools» card names, in the same order; `id`
+// is the anchor the «Back office» dropdown links to.
 const examples = [
-  { k: "arboro", href: ext.arboro },
-  { k: "voice", href: ext.voiceSource },
-  { k: "lp21", href: ext.lp21 },
+  { k: "overview", id: "tool-overview", href: ext.overviewDemo },
+  { k: "apps", id: "tool-apps", href: to("/voice-room/") },
+  { k: "rust", id: "tool-rust", href: ext.voiceRust },
+  { k: "lp21", id: "tool-mcp", href: ext.lp21 },
 ] as const;
 
 const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
@@ -48,7 +50,7 @@ const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
         <article class="card">
           <div class="card__head"><h3>{t("offer.tools.title")}</h3><span class="chip chip--dev">{t("offer.tools.chip")}</span></div>
           <p class="for">{t("offer.tools.for")}</p>
-          <p>{t("offer.tools.body")} <span set:html={t("offer.tools.example_html", { arboro: ext.arboro, voice: to("/voice-room/"), lp21: ext.lp21Tool })} /></p>
+          <p>{t("offer.tools.body")} <span set:html={t("offer.tools.example_html", { overview: ext.overviewDemo, voice: to("/voice-room/"), rust: ext.voiceRust, lp21: ext.lp21Tool })} /></p>
           <a class="link" href="#tools">{t("offer.tools.link")}</a>
         </article>
         <article class="card">
@@ -115,7 +117,7 @@ const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
           <p>{t("tech.tools.a")}</p>
           <dl class="facts examples">
             {examples.map((x) => (
-              <div class="fact">
+              <div class="fact" id={x.id}>
                 <dt class="fact__k">{t(`tech.tools.${x.k}.k`)}</dt>
                 <dd class="fact__v">{t(`tech.tools.${x.k}.v`)} <a class="link" href={x.href}>{t(`tech.tools.${x.k}.link`)}</a></dd>
               </div>
@@ -161,5 +163,6 @@ const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
 #technical .more__body > p:first-child { max-width: 72ch; }
 #tools .examples { margin: 1.25rem 0; max-width: 72ch; }
 #tools .examples dd { margin: 0; }
+#tools .examples .fact { scroll-margin-top: 6rem; }
 
 </style>

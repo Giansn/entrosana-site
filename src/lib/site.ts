@@ -31,6 +31,8 @@ export const ext = {
   hubSource: "https://github.com/Giansn/entrosana-app",
   lp21: "https://github.com/entrosana/hub/tree/main/lp21-mcp",
   arboro: "https://arboro.entrosana.com/demo",
+  overviewDemo: "https://demo.entrosana.com/demo/",
+  voiceRust: "https://github.com/entrosana/voice-room/tree/native-rust",
   voiceRoom: "https://voice.entrosana.com/#public",
   voiceSecurity: "https://voice.entrosana.com/security",
   voiceSource: "https://github.com/entrosana/voice-room",
@@ -38,10 +40,17 @@ export const ext = {
 
 /** Primary navigation. One name per area, used everywhere on the site; the
  *  names are in src/i18n/ui (`key`). `sub`: a dropdown under the entry, each
- *  item a section of that page (`hash` = the section id). */
-export const nav: readonly { href: string; key: string; sub?: readonly { hash: string; key: string }[] }[] = [
+ *  item a section of that page (`hash` = the section id) or, with `url`, a page
+ *  of its own elsewhere (the overview tool demo). */
+export const nav: readonly { href: string; key: string; sub?: readonly { hash?: string; url?: string; key: string }[] }[] = [
   { href: "/modules/", key: "nav.modules" },
-  { href: "/service/", key: "nav.service" },
+  { href: "/service/", key: "nav.service", sub: [
+    { url: ext.overviewDemo, key: "nav.service.overview" },
+    { hash: "tool-apps", key: "nav.service.apps" },
+    { hash: "tool-rust", key: "nav.service.rust" },
+    { hash: "tool-mcp", key: "nav.service.mcp" },
+    { hash: "consulting", key: "nav.service.consulting" },
+  ] },
   { href: "/app/", key: "nav.hub" },
   { href: "/about/", key: "nav.about", sub: [
     { hash: "team", key: "nav.about.team" },
