@@ -17,13 +17,18 @@ const { lang } = Astro.props;
 const t = translator(bundle, lang);
 const to = linker(lang);
 
-// The same four kinds of tools the «Tools» card names, in the same order; `id`
-// is the anchor the «Back office» dropdown links to.
+// The same three kinds of tools the «Tools» card names, in the same order; `id`
+// is the anchor the «Back office» dropdown links to. Custom apps come in three
+// forms (`forms`), each with its own anchor.
 const examples = [
   { k: "overview", id: "tool-overview", href: ext.overviewDemo },
   { k: "apps", id: "tool-apps", href: to("/voice-room/") },
-  { k: "rust", id: "tool-rust", href: ext.voiceRust },
   { k: "lp21", id: "tool-mcp", href: ext.lp21 },
+] as const;
+const appForms = [
+  { k: "web", id: "tool-web", href: ext.voiceRoom },
+  { k: "android", id: "tool-android", href: null },
+  { k: "rust", id: "tool-rust", href: ext.voiceRust },
 ] as const;
 
 const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
@@ -119,7 +124,15 @@ const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
             {examples.map((x) => (
               <div class="fact" id={x.id}>
                 <dt class="fact__k">{t(`tech.tools.${x.k}.k`)}</dt>
-                <dd class="fact__v">{t(`tech.tools.${x.k}.v`)} <a class="link" href={x.href}>{t(`tech.tools.${x.k}.link`)}</a></dd>
+                <dd class="fact__v">{t(`tech.tools.${x.k}.v`)} <a class="link" href={x.href}>{t(`tech.tools.${x.k}.link`)}</a>
+                  {x.k === "apps" && (
+                    <ul class="app-forms">
+                      {appForms.map((f) => (
+                        <li id={f.id}><strong>{t(`tech.tools.apps.${f.k}.k`)}</strong>: {t(`tech.tools.apps.${f.k}.v`)}{f.href && <> <a class="link" href={f.href}>{t(`tech.tools.apps.${f.k}.link`)}</a></>}</li>
+                      ))}
+                    </ul>
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
@@ -158,6 +171,7 @@ const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
 <style is:global>
 .section .tiers { margin-top: 2.4rem; }                              /* live: below the figure */
 .xref { margin-top: 1.25rem; color: var(--muted); }
+.app-forms { margin: .6rem 0 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
 .pilot__what { font-size: var(--step-1); line-height: 1.4; color: var(--ink); }
 /* inside a row the figures take the row's width; the wide intro measure applies */
 #technical .more__body > p:first-child { max-width: 72ch; }

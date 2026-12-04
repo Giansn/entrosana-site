@@ -15,7 +15,7 @@
   "nav.service.consulting": "Consulting",
   "nav.service.consulting.desc": "We sort your concerns with you and plan one pilot. Example: a school working group picks the first process to change.",
   "nav.service.overview.desc": "One tool with views for parents, teaching staff and school management. Example: parents report a child's absence from their phone.",
-  "nav.service.apps.desc": "An app built for one need, run by us. Example: Voice Room, a voice chat for browser, Android and Windows.",
+  "nav.service.apps.desc": "Web, Android and Rust apps built for one need, run by us. Example: Voice Room, a voice chat in the browser, on Android and on Windows.",
   "nav.service.mcp.desc": "Lets an assistant use a system through fixed, readable operations. Example: Lehrplan 21, to look up and cite the curriculum.",
   "nav.hub": "App",
   "nav.voice": "Voice Room",
