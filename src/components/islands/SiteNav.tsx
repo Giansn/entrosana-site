@@ -11,7 +11,7 @@ import "../../styles/nav.css";
 // off the narrow-screen menu simply stays expanded (see nav.css).
 
 /** `sub`: a dropdown of sections on that page (About: Team, Philosophy). */
-export interface NavLink { href: string; label: string; current: boolean; sub?: { href: string; label: string }[] }
+export interface NavLink { href: string; label: string; current: boolean; sub?: { href: string; label: string; desc?: string }[] }
 /** `href` null: this page does not exist in that language. `note`: said in the page's language. */
 export interface LanguageLink { lang: string; name: string; href: string | null; current: boolean; note: string }
 export interface NavText {
@@ -137,7 +137,7 @@ export default function SiteNav({ home, homeCurrent, links, cta, languages, page
                 />
                 <ul class="nav__sub" id={`sub-${l.href.replace(/\W+/g, "")}`}>
                   {l.sub.map((s) => (
-                    <li key={s.href}><a href={s.href} class="nav__sub-link" onClick={close}>{s.label}</a></li>
+                    <li key={s.href}><a href={s.href} class={s.desc ? "nav__sub-link nav__sub-link--desc" : "nav__sub-link"} onClick={close}>{s.desc ? <><span class="nav__sub-label">{s.label}</span><span class="nav__sub-desc">{s.desc}</span></> : s.label}</a></li>
                   ))}
                 </ul>
               </li>
