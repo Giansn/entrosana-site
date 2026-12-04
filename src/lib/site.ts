@@ -45,11 +45,10 @@ export const ext = {
 export const nav: readonly { href: string; key: string; sub?: readonly { hash?: string; url?: string; key: string }[] }[] = [
   { href: "/modules/", key: "nav.modules" },
   { href: "/service/", key: "nav.service", sub: [
+    { hash: "consulting", key: "nav.service.consulting" },
     { url: ext.overviewDemo, key: "nav.service.overview" },
     { hash: "tool-apps", key: "nav.service.apps" },
-    { hash: "tool-rust", key: "nav.service.rust" },
     { hash: "tool-mcp", key: "nav.service.mcp" },
-    { hash: "consulting", key: "nav.service.consulting" },
   ] },
   { href: "/app/", key: "nav.hub" },
   { href: "/about/", key: "nav.about", sub: [
