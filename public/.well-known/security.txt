@@ -1,0 +1,4 @@
+Contact: mailto:info@entrosana.com
+Expires: 2027-12-04T23:00:00.000Z
+Preferred-Languages: en, de
+Canonical: https://entrosana.com/.well-known/security.txt
