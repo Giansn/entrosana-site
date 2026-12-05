@@ -88,6 +88,8 @@ const noindex = import.meta.env.BASE_URL !== "/" || process.env.ASTRO_NOINDEX ==
         } catch (e) {}
       })();
     </script>
+    <!-- page-specific head content, e.g. structured data on the front page -->
+    <slot name="head" />
   </head>
   <body data-page={page}>
     <a class="skip" href="#main">{t("skip")}</a>

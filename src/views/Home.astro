@@ -15,12 +15,44 @@ const { lang } = Astro.props;
 const t = translator(bundle, lang);
 const to = linker(lang);
 const hub = appLink(ext.hub, lang);
+// Structured data (schema.org JSON-LD): only what the site itself states.
+// Address as in the imprint (src/legal/imprint.en.html); no phone number,
+// because the imprint names none. sameAs: the two source repositories the
+// footer links to. Change the imprint, change this.
+const site = Astro.site!;
+const org = {
+  "@type": "Organization",
+  "@id": new URL("/#organization", site).href,
+  name: "entrosana",
+  url: new URL("/", site).href,
+  logo: new URL("/apple-touch-icon.png", site).href,
+  email: MAIL,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Mühlestrasse 42",
+    postalCode: "3123",
+    addressLocality: "Belp",
+    addressCountry: "CH",
+  },
+  sameAs: [ext.hubSource, ext.toolsSource],
+};
+const website = {
+  "@type": "WebSite",
+  "@id": new URL("/#website", site).href,
+  name: "entrosana",
+  url: new URL("/", site).href,
+  inLanguage: lang,
+  publisher: { "@id": org["@id"] },
+};
+// «<» escaped so the JSON can never close the script element early
+const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": [org, website] }).replace(/</g, "\\u003c");
 const doors = [
   { k: "modules", href: to("/modules/") },
   { k: "office", href: to("/service/") },
 ] as const;
 ---
 <Layout lang={lang}>
+  <script slot="head" type="application/ld+json" is:inline set:html={ld} />
   <!-- First layer: speaks to all three: schools, learners, contributors; one way in for each -->
   <section class="section hero">
     <div class="wrap hero__copy">
