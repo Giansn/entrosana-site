@@ -48,14 +48,6 @@ const principles = [1, 2, 3, 4, 5];
           <p class="for">{t("team.founder.role")}</p>
           <p>{t("team.founder.body")}</p>
         </article>
-        {[1, 2].map(() => (
-          <article class="card door person person--placeholder">
-            <div class="person__pic" aria-hidden="true">?</div>
-            <h3>{t("team.ph.name")}</h3>
-            <p class="for">{t("team.ph.role")}</p>
-            <p>{t("team.ph.body")}</p>
-          </article>
-        ))}
       </div>
       <p class="team__contrib">{t("team.contrib")} <a class="link" href={appLink(ext.contribute, lang)}>{t("team.contrib.link")}</a></p>
     </div>
@@ -82,8 +74,6 @@ const principles = [1, 2, 3, 4, 5];
 .team__lede { color: var(--ink-2); max-width: 60ch; margin-bottom: 1.5rem; }
 .person__pic { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center;
   border: 1px solid var(--line); font-weight: 600; letter-spacing: .04em; margin-bottom: .9rem; color: var(--ink-2); }
-.person--placeholder { opacity: .55; }
-.person--placeholder .person__pic { border-style: dashed; }
 .team__contrib { margin-top: 1.75rem; color: var(--ink-2); }
 .section.ph + .section { padding-top: clamp(1.75rem, 1rem + 2.5vw, 3.25rem); }
 </style>
