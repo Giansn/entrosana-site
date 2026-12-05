@@ -32,7 +32,9 @@ const lang = Astro.props.lang ?? localeOf(Astro.url);
 const t = translator(ui, lang);
 const description = Astro.props.description ?? t("meta.description");
 
-const fullTitle = title ? t("meta.titleFormat", { title }) : t("meta.title");
+// A title that already names entrosana gets no « | entrosana» after it (no brand twice,
+// and the title stays within the ~60 characters a search result shows).
+const fullTitle = !title ? t("meta.title") : /entrosana/i.test(title) ? title : t("meta.titleFormat", { title });
 // hreflang for every published language of this page, once there is more than one
 const alternates = enabledLocales.length > 1 ? alternatesOf(Astro.url) : [];
 // og:locale (en_GB, de_CH; none for Spanish, see config.ts ogLocales) once more than one language is published
