@@ -11,7 +11,7 @@
   "send": "Send",
   "goesTo": "Goes to",
   "sending": "Sending…",
-  "sent": "Sent. Thank you.",
+  "sent": "Sent. Thank you. We reply by email, to the address you gave.",
   "mailAppOpens": "Your mail app opens with the message filled in. Nothing opened? ",
   "tryAgain": "Try again",
   "orWriteTo": " or write to ",

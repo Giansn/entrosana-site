@@ -28,7 +28,14 @@ const API_ERRORS: Record<string, keyof SendText> = {
   "bad email": "err.badEmail",
   "name missing": "err.nameMissing",
   "interest missing": "err.interestMissing",
+  "sending failed": "failed",   // 502: the Hub could not hand the mail to the mail server
 };
+// The answer waits until the mail is really out (server.mjs); after this long
+// the visitor gets the mail-app way out instead of a button that spins forever.
+const TIMEOUT_MS = 60_000;
+
+/** An error whose message is already a text for the visitor. */
+class Shown extends Error {}
 
 const SET = import.meta.env.PUBLIC_CONTACT_ENDPOINT as string | undefined;
 const ENDPOINT: string | undefined =
@@ -72,19 +79,23 @@ export async function send(m: Message, x: SendText): Promise<{ status: Status; s
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: m.name, org: m.org, email: m.email, interest: m.interest, msg: m.msg, ...(lang ? { lang } : {}) }),
+      // older Safari has no AbortSignal.timeout: there the browser's own limit applies
+      signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(TIMEOUT_MS) : undefined,
     });
     if (!r.ok) {
       const j = await r.json().catch(() => ({}));
       const said = j && typeof j.error === "string" ? j.error : "";
       const known = API_ERRORS[said] && x[API_ERRORS[said]];
-      throw new Error(r.status === 429 ? x.tooMany : known || said || x.failed);
+      throw new Shown(r.status === 429 ? x.tooMany : known || x.failed);
     }
     return { status: { state: "ok", parts: [x.sent] }, sent: true };
   } catch (err) {
+    // Only our own texts reach the page: a dropped connection or a timeout
+    // («Failed to fetch», «signal timed out») reads as «Sending did not work.»
     return {
       sent: false,
       status: { state: "warn", parts: [
-        `${err instanceof Error ? err.message : x.failed} ${x.stillHere}`,
+        `${err instanceof Shown ? err.message : x.failed} ${x.stillHere}`,
         [x.fromMailApp, mailto], ".",
       ] },
     };
