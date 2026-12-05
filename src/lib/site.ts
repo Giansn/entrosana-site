@@ -52,10 +52,6 @@ export const nav: readonly { href: string; key: string; sub?: readonly { hash?: 
     { hash: "tool-mcp", key: "nav.service.mcp", desc: "nav.service.mcp.desc" },
   ] },
   { href: "/app/", key: "nav.hub" },
-  { href: "/about/", key: "nav.about", sub: [
-    { hash: "team", key: "nav.about.team" },
-    { hash: "philosophy", key: "nav.about.philosophy" },
-  ] },
 ];
 
 /** Values of the "Interested in" field; `?interest=<id>` preselects one. The
