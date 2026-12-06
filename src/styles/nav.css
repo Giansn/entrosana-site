@@ -283,7 +283,7 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
 /* dropdown under a primary link (About → Team, Philosophy; owner 2026-12-03).
    Wide bar: opens on hover, on keyboard focus inside, or by the chevron button
    (touch). The link itself still goes to the page. Phone panel: the sections
-   are always listed, indented under their page. */
+   are folded under their page and unfold by the chevron (owner 2026-12-06). */
 .nav__item--sub { position: relative; align-items: center; gap: .3rem; }
 .nav__sub-toggle {
   display: inline-flex; align-items: center; justify-content: center;
@@ -346,10 +346,16 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
 }
 
 @media (max-width: 759.98px) {
-  .nav__menu .nav__links > .nav__item--sub { display: block; }
-  .nav__sub-toggle { display: none; }
+  /* phone panel: sections folded by default, the chevron beside the page link
+     unfolds them (owner 2026-12-06). Without JS they stay listed. */
+  .nav__menu .nav__links > .nav__item--sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .nav__menu .nav__item--sub > .nav__link { flex: 1 1 auto; }
+  .nav__menu .nav__sub-toggle { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 10px; }
+  .nav__menu .nav__sub-toggle::after { width: .5em; height: .5em; }
+  .nav__menu .nav__item--sub[data-sub-open="true"] > .nav__sub-toggle::after { margin-top: .3em; transform: rotate(225deg); }
+  html:not(.js) .nav__sub-toggle { display: none; }
   .nav__menu .nav__sub {
-    display: block; position: static;
+    display: none; flex: 1 1 100%; position: static;
     min-width: 0; margin: 0 0 .3rem; padding: 0 0 0 1.1rem;
     border: 0; border-left: 1px solid var(--line); border-radius: 0;
     background: none; box-shadow: none;
@@ -357,4 +363,6 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
   .nav__menu .nav__sub::before { display: none; }
   .nav__menu .nav__sub-link { min-height: 2.75rem; padding: .55rem .3rem; font-size: var(--step--1, .9rem); }
   .nav__menu .nav__sub:has(.nav__sub-link--desc) { width: auto; }
+  .nav__menu .nav__item--sub[data-sub-open="true"] > .nav__sub,
+  html:not(.js) .nav__menu .nav__sub { display: block; }
 }

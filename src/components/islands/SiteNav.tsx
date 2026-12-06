@@ -159,7 +159,7 @@ export default function SiteNav({ home, homeCurrent, links, cta, languages, page
           type="button"
           aria-expanded={open}
           aria-controls="site-menu"
-          onClick={() => setOpen(!open)}
+          onClick={() => { setOpen(!open); setSubOpen(null); }}
         >
           <span class="vh">{text.menu}</span>
           <span class="nav__burger-lines" aria-hidden="true" />
