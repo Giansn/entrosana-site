@@ -274,7 +274,7 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
 
 /* five header items (About added 2026-12-03): keep one line between 760 and 900px */
 @media (min-width: 760px) and (max-width: 899.98px) {
-  .nav__bar { gap: .9rem; padding-inline: 1rem; }
+  .nav .nav__bar { gap: .9rem; padding-inline: 1rem; }   /* .nav prefix: the base rule .nav .nav__bar otherwise wins */
   .nav__links { gap: .85rem; }
   .nav__links a, .nav__cta { white-space: nowrap; }
   .nav__cta { padding-inline: .95rem; }
