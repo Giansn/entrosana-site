@@ -231,11 +231,13 @@ const doors = [
     .hero__top {
       display: flex; flex-direction: column; justify-content: center;
       min-height: calc(100svh - var(--nav-block));
-      padding-block: 1.5rem 2.5rem;
+      padding-block: min(1.5rem, 2.5svh) min(2rem, 3.5svh);
     }
-    .hero__h { line-height: 1.14; margin: .9rem 0 1.9rem; }
-    .hero__h span + span { margin-top: .55em; }
-    .hero__top > .lede { margin: 0; }
+    /* owner 2026-12-07: type was too big, the block ran ~1.2 screens tall; eyebrow, tagline and lede
+       now fit the first screen and follow its height, so short phones shrink instead of overflowing */
+    .hero__h { font-size: min(clamp(1.65rem, 1.1rem + 2.4vw, 2rem), 4.4svh); line-height: 1.16; margin: min(.8rem, 1.4svh) 0 min(1.6rem, 2.8svh); }
+    .hero__h span + span { margin-top: .4em; }
+    .hero__top > .lede { margin: 0; font-size: min(1rem, 2.55svh); line-height: 1.55; }
     .hero .actions { margin-top: 0; }
   }
 
