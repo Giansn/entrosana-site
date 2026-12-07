@@ -235,9 +235,11 @@ const doors = [
     }
     /* owner 2026-12-07: type was too big, the block ran ~1.2 screens tall; eyebrow, tagline and lede
        now fit the first screen and follow its height, so short phones shrink instead of overflowing */
-    .hero__h { font-size: min(clamp(1.65rem, 1.1rem + 2.4vw, 2rem), 4.4svh); line-height: 1.16; margin: min(.8rem, 1.4svh) 0 min(1.6rem, 2.8svh); }
+    /* owner 2026-12-07 (2nd): sizes follow learnlife.com on phones, heading 36px/1.2 and body 18px/1.5;
+       the svh caps only bite on screens shorter than ~720px */
+    .hero__h { font-size: min(2.25rem, 5svh); line-height: 1.2; margin: min(.8rem, 1.4svh) 0 min(1.6rem, 2.8svh); }
     .hero__h span + span { margin-top: .4em; }
-    .hero__top > .lede { margin: 0; font-size: min(1rem, 2.55svh); line-height: 1.55; }
+    .hero__top > .lede { margin: 0; font-size: min(1.125rem, 2.6svh); line-height: 1.5; }
     .hero .actions { margin-top: 0; }
   }
 
