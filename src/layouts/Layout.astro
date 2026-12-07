@@ -53,7 +53,7 @@ const fallback = share === 0 ? "all" : share < 1 ? "part" : null;
 const noindex = import.meta.env.BASE_URL !== "/" || process.env.ASTRO_NOINDEX === "1";
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -78,15 +78,16 @@ const noindex = import.meta.env.BASE_URL !== "/" || process.env.ASTRO_NOINDEX ==
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={href("/favicon.svg")} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={href("/apple-touch-icon.png")} />
-    <!-- Theme before first paint. As on the live site: dark is the state
-         without an attribute; light only when the toggle stored it. The OS
-         preference is deliberately not consulted (owner's decision). -->
+    <!-- Theme before first paint. Light is the default (owner 2026-12-07):
+         the attribute ships in the HTML, so it holds without JS too; dark only
+         when the toggle stored it. The OS preference is deliberately not
+         consulted (owner's decision). -->
     <script is:inline>
       (function () {
         var d = document.documentElement;
         d.classList.add("js");
         try {
-          if (localStorage.getItem("entrosana-theme") === "light") d.setAttribute("data-theme", "light");
+          if (localStorage.getItem("entrosana-theme") === "dark") d.removeAttribute("data-theme");
         } catch (e) {}
       })();
     </script>

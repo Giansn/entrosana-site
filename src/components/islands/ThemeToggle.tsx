@@ -1,7 +1,8 @@
 import { useEffect, useState } from "preact/hooks";
 
-// Dark/light switch, as on the live site: dark is the state without an
-// attribute, light is [data-theme="light"], the choice is remembered under
+// Dark/light switch: light is [data-theme="light"] and the default (owner
+// 2026-12-07, set in Layout's <html>), dark is the state without the
+// attribute; the choice is remembered under
 // the live storage key. The OS preference is not consulted (owner's decision).
 // The glyph is the live one (◐) and the same in both themes; the island
 // adds the click and the pressed state.
