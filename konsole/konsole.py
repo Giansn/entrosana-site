@@ -47,7 +47,7 @@ PORT = int(os.environ.get("KONSOLE_PORT") or 8393)
 BIND = os.environ.get("KONSOLE_BIND") or "0.0.0.0"
 PREVIEW = os.environ.get("KONSOLE_PREVIEW") or "http://100.115.236.97:8394"
 LIVE = "https://entrosana.com"
-HUB_KONSOLE = "http://100.115.236.97:8396"
+HUB_KONSOLE = os.environ.get("KONSOLE_HUB") or "http://100.115.236.97:8396"
 PATH_ENV = f"{HOME}/.npm-global/bin:/usr/local/bin:/usr/bin:/bin:" + os.environ.get("PATH", "")
 
 # Was die Konsole kennt: (Schlüssel relativ zu src/, Name, Pfad in der Vorschau
