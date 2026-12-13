@@ -319,11 +319,12 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
 
 /* With the switcher in the bar (two or more published languages) the wide bar
    has less room, and German or Spanish labels run longer: items never break
-   inside, and between the burger breakpoint and 1100px the gaps tighten. One
-   language (today) leaves the bar exactly as it was. */
+   inside, and between the burger breakpoint and 1100px the gaps tighten. For
+   such a bar the burger breakpoint is 900px, not 760px (last block of this
+   file). One language (today) leaves the bar exactly as it was. */
 .nav:has(.nav__langs) .nav__link,
 .nav:has(.nav__langs) .nav__cta { white-space: nowrap; }
-@media (min-width: 760px) and (max-width: 1099.98px) {
+@media (min-width: 900px) and (max-width: 1099.98px) {
   .nav:has(.nav__langs) .nav__bar { --nav-gap: 1rem; padding-left: 1.1rem; }
   .nav:has(.nav__langs) .nav__links { gap: 1rem; }
   .nav:has(.nav__langs) .lang__button { padding-inline: .7rem; }
@@ -428,4 +429,133 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
   .nav__menu .nav__sub:has(.nav__sub-link--desc) { width: auto; }
   .nav__menu .nav__item--sub[data-sub-open="true"] > .nav__sub,
   html:not(.js) .nav__menu .nav__sub { display: block; }
+}
+
+/* A bar with the language button keeps the burger up to 900px (2026-12-13).
+   Brand, three links, language, theme switch and button need about 840px: at
+   760px the bar ran 58px over (64px on the German page) and the page scrolled
+   sideways. The language code for the name plus the gaps of the one-language
+   bar still left 20px at 760px, 35px beside a scrollbar; closing that takes a
+   third out of every gap and padding that may give (links 9px apart, with 8px
+   between the words inside them), and a longer translated label overflows
+   again. So from 760 to 900px such a bar is the phone bar: burger, language
+   code, theme switch, and the links in the panel under the pill.
+   Measured where the mono type runs widest (Linux at 1x, whole-pixel
+   letters). There the wide bar has 58px to spare at 900px on the German page,
+   43px beside a scrollbar: about five more letters across the labels. Measure
+   again when the labels are translated.
+
+   Every rule here repeats a rule of the three phone blocks above
+   (max-width: 759.98px) under .nav:has(.nav__langs): change them together.
+   The longer selectors also keep the wide dropdown's hover rules out of the
+   panel. Two lines at the end are not in the phone blocks; they undo
+   wide-bar rules that reach this range. The bar without the language button
+   is not touched: its burger ends at 760px as before.
+   SiteNav.tsx (WIDE_LANGS) closes an open panel at the same width. */
+@media (min-width: 760px) and (max-width: 899.98px) {
+  /* burger and floating panel */
+  .nav:has(.nav__langs) { --nav-ctl: 44px; }
+  .nav:has(.nav__langs) .nav__bar { position: relative; }
+  .nav:has(.nav__langs) .nav__menu,
+  .nav:has(.nav__langs) .nav__cta { display: none; }
+
+  html.js .nav:has(.nav__langs) .nav__burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background .18s ease;
+  }
+  html.js .nav:has(.nav__langs) .nav__burger:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+  .nav:has(.nav__langs) .theme { border-radius: 12px; }
+  .nav:has(.nav__langs) .theme::after { border-radius: 12px; }
+  .nav:has(.nav__langs) .theme:focus-visible,
+  .nav:has(.nav__langs) .lang__button:focus-visible,
+  .nav:has(.nav__langs) .nav__burger:focus-visible { border-radius: 12px; }
+  .nav:has(.nav__langs) .nav__burger-lines,
+  .nav:has(.nav__langs) .nav__burger-lines::before,
+  .nav:has(.nav__langs) .nav__burger-lines::after { display: block; width: 18px; height: 1.5px; background: currentColor; }
+  .nav:has(.nav__langs) .nav__burger-lines { position: relative; }
+  .nav:has(.nav__langs) .nav__burger-lines::before,
+  .nav:has(.nav__langs) .nav__burger-lines::after { content: ""; position: absolute; left: 0; }
+  .nav:has(.nav__langs) .nav__burger-lines::before { top: -6px; }
+  .nav:has(.nav__langs) .nav__burger-lines::after { top: 6px; }
+
+  .nav:has(.nav__langs)[data-open="true"] .nav__menu,
+  html:not(.js) .nav:has(.nav__langs) .nav__menu {
+    display: block;
+    position: absolute;
+    top: calc(100% + .9rem);
+    left: 0;
+    right: 0;
+    z-index: 60;
+    padding: .7rem .9rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 20px 44px -22px rgba(0,0,0,.7);
+  }
+  .nav:has(.nav__langs) .nav__menu .nav__links { flex-direction: column; align-items: stretch; gap: .15rem; }
+  .nav:has(.nav__langs) .nav__menu .nav__links > li { display: block; }
+  .nav:has(.nav__langs) .nav__menu .nav__link {
+    display: block;
+    margin-block: 0;
+    padding: .8rem .3rem;
+    font-size: var(--step-0);
+    border-bottom: 0;
+  }
+  .nav:has(.nav__langs) .nav__menu .nav__link[aria-current="page"] { padding-left: 1.1rem; }
+  .nav:has(.nav__langs) .nav__menu .nav__link[aria-current="page"]::after {
+    left: .25rem;
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--seal);
+  }
+  .nav:has(.nav__langs) .nav__menu .nav__links > .nav__cta-item { display: block; }
+  .nav:has(.nav__langs) .nav__menu .nav__link--cta { color: var(--seal); }
+
+  /* the language button in the narrow bar */
+  .nav:has(.nav__langs) .nav__bar { --nav-gap: .55rem; padding-inline: 1rem; }
+  .nav:has(.nav__langs) .nav__burger,
+  .nav:has(.nav__langs) .lang__button,
+  .nav:has(.nav__langs) .theme { flex: none; }
+  .nav:has(.nav__langs) .lang__name { display: none; }
+  .nav:has(.nav__langs) .lang__code { display: inline; }
+  .nav:has(.nav__langs) .lang__button { height: 44px; padding: 0 .75rem; border-radius: 12px; }
+  .nav:has(.nav__langs) .lang__menu { position: fixed; top: 5.2rem; left: var(--gutter); right: var(--gutter); min-width: 0; }
+
+  /* sections folded under their page in the panel */
+  .nav:has(.nav__langs) .nav__menu .nav__links > .nav__item--sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .nav:has(.nav__langs) .nav__menu .nav__item--sub > .nav__link { flex: 1 1 auto; }
+  .nav:has(.nav__langs) .nav__menu .nav__sub-toggle { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 10px; }
+  .nav:has(.nav__langs) .nav__menu .nav__sub-toggle::after { width: .5em; height: .5em; }
+  .nav:has(.nav__langs) .nav__menu .nav__item--sub[data-sub-open="true"] > .nav__sub-toggle::after { margin-top: .3em; transform: rotate(225deg); }
+  html:not(.js) .nav:has(.nav__langs) .nav__sub-toggle { display: none; }
+  .nav:has(.nav__langs) .nav__menu .nav__sub {
+    display: none; flex: 1 1 100%; position: static;
+    min-width: 0; margin: 0 0 .3rem; padding: 0 0 0 1.1rem;
+    border: 0; border-left: 1px solid var(--line); border-radius: 0;
+    background: none; box-shadow: none;
+  }
+  .nav:has(.nav__langs) .nav__menu .nav__sub::before { display: none; }
+  .nav:has(.nav__langs) .nav__menu .nav__sub-link { min-height: 2.75rem; padding: .55rem .3rem; font-size: var(--step--1, .9rem); }
+  .nav:has(.nav__langs) .nav__menu .nav__sub:has(.nav__sub-link--desc) { width: auto; }
+  .nav:has(.nav__langs) .nav__menu .nav__item--sub[data-sub-open="true"] > .nav__sub,
+  html:not(.js) .nav:has(.nav__langs) .nav__menu .nav__sub { display: block; }
+
+  /* not in the phone blocks: wide-bar rules that reach this range, undone */
+  .nav:has(.nav__langs) .nav__menu .nav__item--sub:not([data-sub-open="true"]) > .nav__sub-toggle::after { margin-top: -.2em; transform: rotate(45deg); }   /* the dropdown's chevron turns under the pointer (min-width: 760px) */
+  .nav:has(.nav__langs) .nav__menu .nav__sub-link--desc { white-space: normal; }   /* .nav__links a { nowrap } of the 760-900px block */
 }

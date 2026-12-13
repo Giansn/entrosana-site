@@ -7,7 +7,8 @@ import "../../styles/nav.css";
 // the header itself is the floating pill; brand, links, theme switch, then
 // the call to action as a tonal pill (soft fills, no outlines: owner
 // 2026-12-13). Below 760px: burger, theme switch, and a floating menu panel
-// under the pill.
+// under the pill. With the language button in the bar the burger stays up to
+// 900px: the links do not fit beside it below that (nav.css, last block).
 // Server-rendered first, so every link works before and without JS; with JS
 // off the narrow-screen menu simply stays expanded (see nav.css).
 
@@ -31,7 +32,8 @@ interface Props {
   text: NavText;
 }
 
-const WIDE = "(min-width: 760px)";   // live breakpoint
+const WIDE = "(min-width: 760px)";         // live breakpoint
+const WIDE_LANGS = "(min-width: 900px)";   // with the language button in the bar; nav.css must name the same width
 
 export default function SiteNav({ home, homeCurrent, links, cta, languages, pageLang, text }: Props) {
   const [open, setOpen] = useState(false);
@@ -85,12 +87,13 @@ export default function SiteNav({ home, homeCurrent, links, cta, languages, page
   }, [open]);
 
   // growing past the breakpoint must not leave a stale open panel behind
+  const wide = languages.length > 1 ? WIDE_LANGS : WIDE;   // the condition that renders .nav__langs below
   useEffect(() => {
-    const mq = matchMedia(WIDE);
+    const mq = matchMedia(wide);
     const onChange = () => setOpen(false);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
-  }, []);
+  }, [wide]);
 
   useEffect(() => {
     if (!subOpen) return;
