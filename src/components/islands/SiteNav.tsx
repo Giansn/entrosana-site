@@ -5,8 +5,9 @@ import "../../styles/nav.css";
 
 // Site header as one island (client:load), laid out as on entrosana.com:
 // the header itself is the floating pill; brand, links, theme switch, then
-// the call to action as a ghost pill. Below 760px: burger, theme switch,
-// and a floating menu panel under the pill.
+// the call to action as a tonal pill (soft fills, no outlines: owner
+// 2026-12-13). Below 760px: burger, theme switch, and a floating menu panel
+// under the pill.
 // Server-rendered first, so every link works before and without JS; with JS
 // off the narrow-screen menu simply stays expanded (see nav.css).
 
@@ -180,7 +181,7 @@ export default function SiteNav({ home, homeCurrent, links, cta, languages, page
           </nav>
         )}
         <ThemeToggle toLight={text.toLight} toDark={text.toDark} label={text.themeLabel} />
-        <a href={cta.href} class="btn btn--ghost nav__cta" aria-current={cta.current ? "page" : undefined}>{cta.label}</a>
+        <a href={cta.href} class="nav__cta" aria-current={cta.current ? "page" : undefined}>{cta.label}</a>
       </div>
     </header>
   );

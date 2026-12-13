@@ -359,7 +359,7 @@ body:not([data-page="home"]) .band :is(.intro, .evidence li) { color: #c7cbd2; }
   box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--seal) 55%, transparent);
 }
 
-/* ghost pill (header CTA, standalone secondary) */
+/* ghost pill (standalone secondary; the header button is .nav__cta in nav.css) */
 .btn--ghost {
   background: transparent;
   color: var(--ink);

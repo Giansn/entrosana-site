@@ -4,8 +4,9 @@ import { useEffect, useState } from "preact/hooks";
 // 2026-12-07, set in Layout's <html>), dark is the state without the
 // attribute; the choice is remembered under
 // the live storage key. The OS preference is not consulted (owner's decision).
-// The glyph is the live one (◐) and the same in both themes; the island
-// adds the click and the pressed state.
+// The half disc is drawn in CSS (nav.css, .theme__glyph), so it has the same
+// size and weight on every system; it turns half a turn when the theme
+// changes. The island adds the click and the pressed state.
 const KEY = "entrosana-theme";
 const isLight = () => document.documentElement.getAttribute("data-theme") === "light";
 
@@ -31,7 +32,7 @@ export default function ThemeToggle({ toLight, toDark, label }: { toLight: strin
       onClick={toggle}
     >
       <span class="vh">{label}</span>
-      <span class="theme__glyph" aria-hidden="true">◐</span>
+      <span class="theme__glyph" aria-hidden="true" />
     </button>
   );
 }
