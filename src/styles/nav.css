@@ -340,7 +340,7 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
 @media (min-width: 760px) and (max-width: 899.98px) {
   .nav .nav__bar { --nav-gap: .9rem; padding-left: 1rem; }   /* .nav prefix: the base rule .nav .nav__bar otherwise wins */
   .nav__links { gap: .85rem; }
-  .nav__links a, .nav__cta { white-space: nowrap; }
+  .nav__links .nav__link, .nav__cta { white-space: nowrap; }   /* the bar's own links: as `.nav__links a` it also reached the dropdown, whose descriptions then ran out of their box in one line */
   .nav__cta { padding-inline: .95rem; }
 }
 
@@ -448,8 +448,8 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
    Every rule here repeats a rule of the three phone blocks above
    (max-width: 759.98px) under .nav:has(.nav__langs): change them together.
    The longer selectors also keep the wide dropdown's hover rules out of the
-   panel. Two lines at the end are not in the phone blocks; they undo
-   wide-bar rules that reach this range. The bar without the language button
+   panel. The line at the end is not in the phone blocks; it undoes a
+   wide-bar rule that reaches this range. The bar without the language button
    is not touched: its burger ends at 760px as before.
    SiteNav.tsx (WIDE_LANGS) closes an open panel at the same width. */
 @media (min-width: 760px) and (max-width: 899.98px) {
@@ -555,7 +555,6 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
   .nav:has(.nav__langs) .nav__menu .nav__item--sub[data-sub-open="true"] > .nav__sub,
   html:not(.js) .nav:has(.nav__langs) .nav__menu .nav__sub { display: block; }
 
-  /* not in the phone blocks: wide-bar rules that reach this range, undone */
+  /* not in the phone blocks: a wide-bar rule that reaches this range, undone */
   .nav:has(.nav__langs) .nav__menu .nav__item--sub:not([data-sub-open="true"]) > .nav__sub-toggle::after { margin-top: -.2em; transform: rotate(45deg); }   /* the dropdown's chevron turns under the pointer (min-width: 760px) */
-  .nav:has(.nav__langs) .nav__menu .nav__sub-link--desc { white-space: normal; }   /* .nav__links a { nowrap } of the 760-900px block */
 }
