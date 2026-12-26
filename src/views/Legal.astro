@@ -19,6 +19,11 @@ const t = translator(bundle, lang);
 const files = import.meta.glob<string>("../legal/*.html", { query: "?raw", import: "default", eager: true });
 const own = files[`../legal/${page}.${lang}.html`];
 const body = own ?? files[`../legal/${page}.${defaultLocale}.html`];
+// Open points: a passage the owner still has to confirm stands in the legal file as <mark>[…]</mark>. A preview build
+// (PUBLIC_PROTOTYPE=1) shows them; any other build stops here, so a legal text with open points cannot go live.
+if (import.meta.env.PUBLIC_PROTOTYPE !== "1" && /<mark>\[/.test(body)) {
+  throw new Error(`src/legal/${page}: the text still has open points in [brackets]; confirm and remove them before a live build.`);
+}
 
 // The German privacy text predates the language prefixes: it lives at
 // /privacy/de/ until German is published, then at /de/privacy/ (the old
