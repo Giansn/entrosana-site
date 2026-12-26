@@ -51,16 +51,18 @@ const options = interests.map((id) => ({ id, value: form.en[`interest.${id}`], l
     </div>
   </section>
 
-  <!-- What to expect from a pilot: three points on a band -->
+  <!-- What to expect: consulting and pilot as the two separate offers they are (owner 2026-12-27), each with the way
+       to its own section; the third point is about how we report. -->
   <section class="section band">
     <div class="wrap">
       <div class="access__aside">
         <h2 class="eyebrow">{t("expect.eyebrow")}</h2>
         <p class="intro">{t("expect.intro")}</p>
         <ul class="facts">
-          {(["small", "measured", "honest"] as const).map((k) => (
-            <li class="fact"><span class="fact__k">{t(`expect.${k}.k`)}</span><p class="fact__v">{t(`expect.${k}.v`)}</p></li>
+          {(["consulting", "pilot"] as const).map((k) => (
+            <li class="fact"><span class="fact__k">{t(`expect.${k}.k`)}</span><p class="fact__v">{t(`expect.${k}.v`)} <a class="link" href={href(localePath(lang, "/service/") + "#" + k)}>{t(`expect.${k}.link`)}</a></p></li>
           ))}
+          <li class="fact"><span class="fact__k">{t("expect.honest.k")}</span><p class="fact__v">{t("expect.honest.v")}</p></li>
         </ul>
       </div>
     </div>

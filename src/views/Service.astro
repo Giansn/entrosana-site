@@ -25,37 +25,18 @@ const to = linker(lang);
     title={t("hero.title")}
     lede={t("hero.lede")}>
     <div class="actions">
-      <a class="btn" href={to("/request-access/?interest=accounting")}>{t("hero.cta")}</a>
+      <a class="btn" href={to("/request-access/")}>{t("hero.cta")}</a>
       <a class="link" href="#consulting">{t("hero.consulting")}</a>
+      <a class="link" href="#pilot">{t("hero.pilot")}</a>
     </div>
   </PageHero>
 
-  <!-- What we can build on request, then how we use LLMs (owner 2026-12-26): show what we can do if needed, claim nothing
-       that is not there, and say that we check what an LLM writes. The word is LLM, never «AI». -->
-  <section class="section" id="offer">
-    <div class="wrap">
-      <p class="eyebrow">{t("offer.eyebrow")}</p>
-      <h2 class="h2 h2--line">{t("offer.title")}</h2>
-      <p class="intro">{t("offer.intro")}</p>
-      <Options lang={lang} />
-      <p class="xref" set:html={t("offer.steps_html", { contact: to("/request-access/?interest=consulting") })} />
-      <p class="xref small" set:html={t("offer.xref_html", { modules: to("/modules/") })} />
-    </div>
-  </section>
-  <section class="section" id="llm">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">{t("llm.eyebrow")}</p>
-        <h2 class="h2 h2--line">{t("llm.title")}</h2>
-      </div>
-      <div>
-        <p>{t("llm.body")}</p>
-        <p set:html={t("llm.show_html", { contact: to("/request-access/?interest=consulting") })} />
-      </div>
-    </div>
-  </section>
+  <!-- Consulting and pilot are two offers with their own sections (owner 2026-12-27: «consulting is a different section
+       than pilots … out of a consulting can result a pilot. but its not the same»). Inside the consulting text the word
+       «pilot» stands in one sentence only, the one that relates the two. -->
 
-  <!-- Consulting: the procedure in five stages, simplified from the guide «Leitfaden Beratungsablauf» 2.0 -->
+  <!-- Consulting: advice on how an organisation communicates, how its work flows and how it is structured. The procedure
+       in five stages is simplified from the guide «Leitfaden Beratungsablauf» 2.0. -->
   <section class="section band" id="consulting">
     <div class="wrap split">
       <div>
@@ -63,6 +44,7 @@ const to = linker(lang);
         <h2 class="h2">{t("consulting.title")}</h2>
         <p>{t("consulting.p1")}</p>
         <p>{t("consulting.p2")}</p>
+        <p>{t("consulting.result")} <Fragment set:html={t("consulting.pilot_html")} /></p>
         <div class="actions">
           <a class="btn btn--ghost" href={to("/request-access/?interest=consulting")}>{t("consulting.cta")}</a>
         </div>
@@ -78,21 +60,48 @@ const to = linker(lang);
     </div>
   </section>
 
-  <!-- Pilot: the next step -->
-  <section class="section closing" id="pilot">
-    <div class="wrap split split--stack">
+  <!-- Pilot: an experimental service tailored to one customer and tried for a set time. The five areas show what a pilot
+       can be (owner 2026-12-26: show what we can build if needed, claim nothing that is not there). #offer is the old
+       address of the five areas. -->
+  <section class="section" id="pilot">
+    <div class="wrap">
+      <p class="eyebrow">{t("pilot.eyebrow")}</p>
+      <h2 class="h2 h2--line">{t("pilot.title")}</h2>
+      <p class="intro pilot__what">{t("pilot.what")}</p>
+      <p class="intro">{t("offer.intro")}</p>
+      <div id="offer"><Options lang={lang} /></div>
+      <p class="xref">{t("pilot.body")} <Fragment set:html={t("pilot.consulting_html")} /></p>
+      <div class="actions">
+        <a class="btn" href={to("/request-access/?interest=pilot")}>{t("pilot.cta")}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How we use LLMs when we build (owner 2026-12-26): we say that we check what an LLM writes. The word is LLM, never «AI». -->
+  <section class="section band" id="llm">
+    <div class="wrap split">
       <div>
-        <p class="eyebrow">{t("pilot.eyebrow")}</p>
-        <h2 class="h2">{t("pilot.title")}</h2>
+        <p class="eyebrow">{t("llm.eyebrow")}</p>
+        <h2 class="h2 h2--line">{t("llm.title")}</h2>
       </div>
       <div>
-        <p class="pilot__what">{t("pilot.what")}</p>
-        <p><strong>{t("pilot.price.k")}</strong> {t("pilot.price.v")}</p>
-        <p>{t("pilot.body")}</p>
-        <p class="small muted">{t("pilot.legal")}</p>
-        <div class="actions">
-          <a class="btn" href={to("/request-access/?interest=accounting")}>{t("pilot.cta")}</a>
-        </div>
+        <p>{t("llm.body")}</p>
+        <p set:html={t("llm.show_html", { contact: to("/request-access/?interest=pilot") })} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Price: the same rule for consulting and for pilots, so it has its own place and not a line inside one of them. -->
+  <section class="section closing" id="price">
+    <div class="wrap split split--stack">
+      <div>
+        <p class="eyebrow">{t("price.eyebrow")}</p>
+        <h2 class="h2">{t("price.title")}</h2>
+      </div>
+      <div>
+        <p>{t("price.body")}</p>
+        <p class="small muted">{t("price.legal")}</p>
+        <p class="xref small" set:html={t("offer.xref_html", { modules: to("/modules/") })} />
       </div>
     </div>
   </section>

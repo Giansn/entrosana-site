@@ -53,7 +53,7 @@ const doors = [
 // What a school can rely on; every statement is also made elsewhere on this site (pilot and
 // consulting: /service/, data: /privacy/, address: /imprint/).
 const trust = [
-  { k: "pilot", href: to("/service/#consulting") },
+  { k: "pilot", href: to("/service/#pilot") },
   { k: "data", href: to("/privacy/") },
   { k: "people", href: to("/request-access/") },
   { k: "open", href: null },
@@ -74,7 +74,7 @@ const trust = [
         <p class="lede">{t("hero.lede")}</p>
       </div>
       <div class="actions">
-        <a class="btn" href={to("/request-access/")}>{t("hero.cta")}</a>
+        <a class="btn" href={to("/request-access/?interest=pilot")}>{t("hero.cta")}</a>
         <a class="link" href={to("/modules/#available")}>{t("hero.tryModule")}</a>
         <a class="link" href={to("/service/#consulting")}>{t("hero.consulting")}</a>
         <a class="link" href={appLink(ext.contribute, lang)}>{t("hero.contribute")}</a>
@@ -226,7 +226,7 @@ const trust = [
       <div>
         <p set:html={t("next.body_html", { mail: MAIL })} />
         <div class="actions">
-          <a class="btn" href={to("/request-access/")}>{t("next.cta")}</a>
+          <a class="btn" href={to("/request-access/?interest=pilot")}>{t("next.cta")}</a>
           <a class="link" href={to("/modules/#available")}>{t("next.tryModule")}</a>
         </div>
       </div>

@@ -56,7 +56,7 @@ export const nav: readonly { href: string; key: string; sub?: readonly { hash: s
 /** Values of the "Interested in" field; `?interest=<id>` preselects one. The
  *  labels are in src/i18n/form (`interest.<id>`). */
 export const interests = [
-  "modules", "accounting", "hr", "consulting", "offer", "hub", "contributing", "partnership",
+  "modules", "accounting", "hr", "consulting", "pilot", "offer", "hub", "contributing", "partnership",
   "track",   // id kept for old ?interest= links
   "other",
 ] as const;
