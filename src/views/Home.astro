@@ -17,8 +17,8 @@ const to = linker(lang);
 const hub = appLink(ext.hub, lang);
 // Structured data (schema.org JSON-LD): only what the site itself states.
 // Address as in the imprint (src/legal/imprint.en.html); no phone number,
-// because the imprint names none. sameAs: the two source repositories the
-// footer links to. Change the imprint, change this.
+// because the imprint names none. sameAs: the two source repositories
+// /technology/ links to. Change the imprint, change this.
 const site = Astro.site!;
 const org = {
   "@type": "Organization",
@@ -50,6 +50,14 @@ const doors = [
   { k: "modules", href: to("/modules/") },
   { k: "office", href: to("/service/") },
 ] as const;
+// What a school can rely on; every statement is also made elsewhere on this site (pilot and
+// consulting: /service/, data: /privacy/, address: /imprint/).
+const trust = [
+  { k: "pilot", href: to("/service/#consulting") },
+  { k: "data", href: to("/privacy/") },
+  { k: "people", href: to("/request-access/") },
+  { k: "open", href: null },
+] as const;
 ---
 <Layout lang={lang}>
   <script slot="head" type="application/ld+json" is:inline set:html={ld} />
@@ -68,8 +76,8 @@ const doors = [
       <div class="actions">
         <a class="btn" href={to("/request-access/")}>{t("hero.cta")}</a>
         <a class="link" href={to("/modules/#available")}>{t("hero.tryModule")}</a>
+        <a class="link" href={to("/service/#consulting")}>{t("hero.consulting")}</a>
         <a class="link" href={appLink(ext.contribute, lang)}>{t("hero.contribute")}</a>
-        <a class="link" href={to("/voice-room/")}>{t("hero.voice")}</a>
       </div>
       <ul class="hero__facts" aria-label={t("hero.factsAria")}>
         <li>{t("hero.fact1")}</li>
@@ -132,6 +140,24 @@ const doors = [
     </div>
   </section>
 
+  <!-- What a school can rely on: terms, data, people, no lock-in (owner 2026-12-26: this before technology and prototypes) -->
+  <section class="section" id="trust">
+    <div class="wrap">
+      <p class="eyebrow">{t("trust.eyebrow")}</p>
+      <h2 class="h2 h2--wide">{t("trust.title")}</h2>
+      <p class="intro">{t("trust.intro")}</p>
+      <div class="grid grid--2 doors">
+        {trust.map((x) => (
+          <article class="card">
+            <div class="card__head"><h3>{t(`trust.${x.k}.title`)}</h3></div>
+            <p>{t(`trust.${x.k}.body`)}</p>
+            {x.href && <a class="link" href={x.href}>{t(`trust.${x.k}.link` as "trust.pilot.link")}</a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- How we work -->
   <section class="section band" id="how">
     <div class="wrap">
@@ -169,7 +195,7 @@ const doors = [
         <Disclosure summary={t("short.status.q")} id="status">
           <p set:html={t("short.status.a_html", { hub })} />
           <ul class="status-list" aria-label={t("short.status.listAria")}>
-            {([["modules", "live"], ["office", "dev"], ["signin", "built"], ["audit", "built"]] as const).map(([k, chip]) => (
+            {([["modules", "live"], ["office", "dev"]] as const).map(([k, chip]) => (
               <li><span class="what">{t(`short.status.${k}`)}</span><span class={`chip chip--${chip}`}>{t(`short.status.${k}.chip`)}</span></li>
             ))}
           </ul>
@@ -178,14 +204,6 @@ const doors = [
           <p>{t("short.data.a")}</p>
           <div class="actions">
             <a class="link" href={to("/privacy/")}>{t("short.data.privacy")}</a>
-            <a class="link" href={to("/service/#data")}>{t("short.data.link")}</a>
-          </div>
-        </Disclosure>
-        <Disclosure summary={t("short.behind.q")}>
-          <p>{t("short.behind.a")}</p>
-          <div class="actions">
-            <a class="link" href={ext.hubSource}>{t("short.behind.source")}</a>
-            <a class="link" href={ext.arboro}>{t("short.behind.showcase")}</a>
           </div>
         </Disclosure>
         <Disclosure summary={t("short.contribute.q")}>

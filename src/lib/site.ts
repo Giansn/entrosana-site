@@ -30,8 +30,7 @@ export const ext = {
   toolsSource: "https://github.com/entrosana/hub",
   hubSource: "https://github.com/Giansn/entrosana-app",
   lp21: "https://github.com/entrosana/hub/tree/main/lp21-mcp",
-  arboro: "https://arboro.entrosana.com/demo",
-  overviewDemo: "https://demo.entrosana.com/demo/",
+  overviewDemo: "https://demo.entrosana.com/",
   voiceRust: "https://github.com/entrosana/voice-room/tree/native-rust",
   voiceRoom: "https://voice.entrosana.com/#public",
   voiceSecurity: "https://voice.entrosana.com/security",
@@ -40,16 +39,16 @@ export const ext = {
 
 /** Primary navigation. One name per area, used everywhere on the site; the
  *  names are in src/i18n/ui (`key`). `sub`: a dropdown under the entry, each
- *  item a section of that page (`hash` = the section id) or, with `url`, a page
- *  of its own elsewhere (the overview tool demo); `desc`: key of a one-line
- *  description with an example, shown under the item. */
-export const nav: readonly { href: string; key: string; sub?: readonly { hash?: string; url?: string; key: string; desc?: string }[] }[] = [
+ *  item a section of that page (`hash` = the section id); `desc`: key of a
+ *  one-line description with an example, shown under the item. Order: modules,
+ *  back office, platform (entrosana.app; the page keeps its address /app/).
+ *  Prototypes and technology are on /technology/, which only the footer links
+ *  to (owner 2026-12-26). */
+export const nav: readonly { href: string; key: string; sub?: readonly { hash: string; key: string; desc?: string }[] }[] = [
   { href: "/modules/", key: "nav.modules" },
   { href: "/service/", key: "nav.service", sub: [
     { hash: "consulting", key: "nav.service.consulting", desc: "nav.service.consulting.desc" },
-    { url: ext.overviewDemo, key: "nav.service.overview", desc: "nav.service.overview.desc" },
-    { hash: "tool-apps", key: "nav.service.apps", desc: "nav.service.apps.desc" },
-    { hash: "tool-mcp", key: "nav.service.mcp", desc: "nav.service.mcp.desc" },
+    { hash: "pilot", key: "nav.service.pilot", desc: "nav.service.pilot.desc" },
   ] },
   { href: "/app/", key: "nav.hub" },
 ];

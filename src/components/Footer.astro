@@ -1,6 +1,6 @@
 ---
 import Mark from "./Mark.astro";
-import { href, ext, MAIL } from "../lib/site";
+import { href, MAIL } from "../lib/site";
 import { enabledLocales, localeNames, type Locale } from "../i18n/config";
 import { isPublished, localePath, unprefixed } from "../i18n/paths";
 import { pageShare } from "../i18n/pages";
@@ -45,8 +45,6 @@ const languages = enabledLocales.length > 1
           <li><a href={to("/modules/")}>{t("nav.modules")}</a></li>
           <li><a href={to("/service/")}>{t("nav.service")}</a></li>
           <li><a href={to("/app/")}>{t("nav.hub")}</a></li>
-          <li><a href={to("/voice-room/")}>{t("nav.voice")}</a></li>
-          <li><a href={to("/service/#deploy")}>{t("foot.whereItRuns")}</a></li>
         </ul>
       </div>
       <div>
@@ -55,8 +53,7 @@ const languages = enabledLocales.length > 1
           <li><a href={to("/request-access/")}>{t("nav.cta")}</a></li>
           <li><a href={to("/imprint/")}>{t("foot.imprint")}</a></li>
           <li><a href={to("/privacy/")}>{t("foot.privacy")}</a></li>
-          <li><a href={ext.hubSource}>{t("foot.platformSource")}</a></li>
-          <li><a href={ext.toolsSource}>{t("foot.toolsSource")}</a></li>
+          <li><a href={to("/technology/")}>{t("foot.technology")}</a></li>
         </ul>
       </div>
       {languages.length > 1 ? (

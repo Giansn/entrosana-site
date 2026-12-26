@@ -10,6 +10,7 @@ export const pages = {
   "voice-room": "/voice-room/",
   "about": "/about/",
   service: "/service/ (back office)",
+  technology: "/technology/ (footer link only)",
   modules: "/modules/",
   "request-access": "/request-access/",
   notfound: "404 page",
@@ -17,17 +18,17 @@ export const pages = {
   ui: "every page: header, footer, page titles",
   form: "/request-access/ form (some texts also in the /modules/ form)",
   "module-form": "/modules/ form (#request)",
-  figures: "/ and /service/ (figures)",
+  figures: "/app/ and /technology/ (figures)",
 };
-const figurePages = { stack: "/app/ (app figure, in the row «How the app is built»)", layers: "/service/ (data figure, #data)", table: "/service/ (deploy table, #deploy)" };
+const figurePages = { stack: "/app/ (platform figure, in the row «How the platform is built»)", layers: "/technology/ (data figure, #data)", table: "/technology/ (deploy table, #deploy)" };
 
 /** Worksheet order: the order a visitor meets the texts. */
-export const order = ["ui", "home", "hub", "voice-room", "about", "service", "modules", "request-access", "form", "module-form", "figures", "notfound", "legal"];
+export const order = ["ui", "home", "hub", "voice-room", "about", "service", "technology", "modules", "request-access", "form", "module-form", "figures", "notfound", "legal"];
 
 // [pattern on "bundle:key", where, max (number = characters, "x1.3" = 1.3 × English), note]
 // First match wins for where/max; every matching note is added.
 export const rules = [
-  [/^ui:nav\.(modules|service|hub)$/, "header menu item", "x1.25", "All four header items (Modules, Back office, App, Get in touch) together must stay under about 42 characters, or the header breaks between 760 and 860 px."],
+  [/^ui:nav\.(modules|service|hub)$/, "header menu item", "x1.25", "All four header items (Modules, Back office, Platform, Get in touch) together must stay under about 42 characters, or the header breaks between 760 and 860 px."],
   [/^ui:nav\.cta$/, "header button (pill) and footer link", "x1.15", "See nav.modules: the header items share one line."],
   [/^ui:nav\..*Aria$|Aria$|\.aria$/, "screen-reader label (not visible)", null, null],
   [/^ui:meta\.titleFormat$/, "browser tab and search result title pattern", null, "Keep {title}. Usually unchanged: «{title} | entrosana»."],
@@ -36,13 +37,13 @@ export const rules = [
   [/^ui:theme\./, "theme switch: tooltip / screen-reader label", null, null],
   [/^ui:lang\.(onlyEnglish|notYet)$/, "language list (header, phone menu, footer): small note beside a language name", 44, "Lower case, no full stop: it follows the name of a language."],
   [/^ui:lang\.fallback\./, "note at the top of a page whose texts are still English", null, null],
-  [/^ui:lang\.hubSame$/, "small line under a button that opens the entrosana app (German and Spanish pages only)", null, null],
+  [/^ui:lang\.hubSame$/, "small line under a button that opens the platform (German and Spanish pages only)", null, null],
   [/^ui:foot\.language$/, "footer: heading of the language list (two or more languages published)", 20, null],
   [/^ui:hint\./, "one-time language hint bar (off by default)", null, "Speaks to readers of YOUR language on a page in another language: name your own language (German: «Diese Seite gibt es auch auf Deutsch.»)."],
   [/^ui:og\./, "text in the link preview image (og:image, 1200×630)", "x1.2", "After translating, run node tools/og-image.mjs <lang> to draw public/og.<lang>.png."],
   [/^ui:foot\.languages$/, "footer, plain list", null, "The three languages, named in your language."],
   [/^ui:foot\./, "footer", null, null],
-  [/^voice-room:|^ui:nav\.voice$|^home:hero\.voice$|^service:offer\.tools\.example_html$/, "Voice Room page or a link to it", null, "«Voice Room» is a product name: keep it exactly «Voice Room» in every language (not «Sprachraum», not «sala de voz»)."],
+  [/^voice-room:|^technology:tech\.tools\.apps\./, "Voice Room page or a link to it", null, "«Voice Room» is a product name: keep it exactly «Voice Room» in every language (not «Sprachraum», not «sala de voz»)."],
   [/:meta\.title$|\.meta\.title$/, "browser tab and search result title (the site adds « | entrosana»)", 55, null],
   [/:meta\.description$|\.meta\.description$/, "search result snippet and link previews", 160, null],
   [/\.eyebrow$|:eyebrow$/, "small capitals label above a heading", "x1.4", null],
@@ -78,13 +79,16 @@ export const rules = [
 // Notes on single keys, independent of layout.
 export const notes = {
   "modules:avail.module": "Module name, glossary: «Value System» (singular).",
-  "home:short.behind.a": "Personal name stays as written.",
+  "home:trust.people.body": "Personal name stays as written.",
   "home:doors.hub.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
   "home:short.contribute.open": "Fixed label everywhere: «Open the Hub» (glossary).",
   "hub:hero.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
   "hub:do.find.link": "Link to the first module; «Value System» is the module's name.",
   "modules:more.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
   "request-access:other.hub.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
+  "service:llm.title": "Say LLM or large language model, never «AI», in any language (owner 2026-12-26).",
+  "service:llm.body": "Say LLM or large language model, never «AI», in any language (owner 2026-12-26).",
+  "service:options.not": "Column head; the cell reads on from it: «Not worth it if … no one can look after a server.»",
   "hub:part.account": "Account, never «profile» (glossary).",
   "hub:part.body": "Owner rule: «track» never appears visibly; the English says «new area».",
   "ui:nav.cta": "One label for the contact page everywhere (header, home, footer, closing blocks).",

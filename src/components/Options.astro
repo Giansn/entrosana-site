@@ -1,0 +1,61 @@
+---
+// What we can build on request: five areas, each with a typical case, what we can build and when it is not worth it.
+// Laptop: rows under shared column heads. Tablet: the name above three labelled columns. Phone: short labelled lines.
+// Texts: src/i18n/service (options.*).
+import type { Locale } from "../i18n/config";
+import { translator } from "../i18n/t";
+import { bundle } from "../i18n/service";
+
+interface Props { lang: Locale }
+const t = translator(bundle, Astro.props.lang);
+const areas = ["hosting", "web", "desktop", "data", "custom"] as const;
+const columns = ["example", "build", "not"] as const;
+---
+<div class="opt">
+  <div class="opt__head" aria-hidden="true">
+    <span></span>
+    <div class="opt__cols">{columns.map((c) => <span>{t(`options.${c}`)}</span>)}</div>
+  </div>
+  <ul role="list">
+    {areas.map((a) => (
+      <li class="opt__row">
+        <div class="opt__name"><h3 class="h3">{t(`options.${a}`)}</h3><p>{t(`options.${a}.tag`)}</p></div>
+        <dl class="opt__cols">
+          {columns.map((c) => <div><dt>{t(`options.${c}`)}</dt> <dd>{t(`options.${a}.${c}`)}</dd></div>)}
+        </dl>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .opt { border-top: 1px solid var(--line); }
+  .opt ul { list-style: none; margin: 0; padding: 0; }
+  .opt__head { display: none; }
+  .opt__row { padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+  .opt__name { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .7rem; }
+  .opt__name h3, .opt__name p { margin: 0; }
+  .opt__name p { font-family: var(--font-mono); font-size: var(--step--1); color: var(--seal); }
+  .opt dl { margin: 0; display: grid; gap: .55rem; }
+  .opt dt, .opt dd { display: inline; margin: 0; }
+  .opt dt { font-weight: 700; color: var(--ink); }
+  .opt dd { color: var(--ink-2); }
+  @media (max-width: 639.98px) { .opt dl > div:not(:last-child) dt::after { content: ":"; } }
+  @media (min-width: 640px) {
+    .opt .opt__cols { display: grid; grid-template-columns: 1.15fr 1.5fr .9fr; gap: 2rem; }
+    .opt dt, .opt__head {
+      font-family: var(--font-mono); font-size: var(--step--1); font-weight: 400;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--seal);
+    }
+    .opt dt, .opt dd { display: block; }
+    .opt dt { margin-bottom: .3rem; }
+  }
+  @media (min-width: 1000px) {
+    .opt__head, .opt__row { display: grid; grid-template-columns: 12.5rem 1fr; gap: 2rem; align-items: baseline; }
+    .opt__head { padding-block: .9rem; border-bottom: 1px solid var(--line); }
+    .opt__name { display: block; margin: 0; }
+    .opt__name p { margin-top: .25rem; }
+    .opt dt { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .opt dl > div { position: relative; }
+  }
+</style>

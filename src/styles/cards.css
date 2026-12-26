@@ -18,3 +18,10 @@ html:root .grid:not([data-shape]) > .card {
   html:root .grid:not([data-shape]) > .card { padding-left: 0; padding-right: 0; }
   html:root .grid:not([data-shape]) > .card + .card { border-top: 1px solid var(--line); }
 }
+/* two columns with more than one row (home, «What you can rely on»): every row starts at the left edge without a line,
+   rows are split by the same hair line */
+@media (min-width: 820px) {
+  html:root .grid--2:not([data-shape]) > .card:nth-child(odd) { border-left: 0; padding-left: 0; }
+  html:root .grid--2:not([data-shape]) > .card:nth-child(even) { padding-right: 0; }
+  html:root .grid--2:not([data-shape]) > .card:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}

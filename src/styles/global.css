@@ -1187,6 +1187,8 @@ html:not([lang="en"]) :is(h1, h2, h3) { hyphens: auto; overflow-wrap: break-word
 .door__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.25rem; }
 [data-page="home"] .door .card__head { margin-bottom: 0; }
 .h2--wide { max-width: 24ch; }
+/* a short heading that should not leave one word alone on its second line */
+.h2.h2--line { max-width: none; text-wrap: balance; }
 
 /* ── closing block: the next step, once per page ───────────────────────── */
 .closing p { color: var(--ink-2); }

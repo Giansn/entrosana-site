@@ -18,9 +18,10 @@ Signature element: the **record illustration** on the home page (`src/components
 
 ## Routes
 - `/`: home (modules and the back office, how we work, the Hub, where we stand)
-- `/service/`: back office (tools, consulting, data boundary, connectors, where it runs `#deploy`, how consulting works `#consulting`, pilot)
+- `/service/`: back office (consulting `#consulting`, tools, pilot `#pilot`)
+- `/technology/`: for IT and data protection, linked from the footer only (prototypes and tools, data boundary `#data`, where it runs `#deploy`, connectors, source code); until 2026-12-26 part of `/service/`, whose old anchors lead here
 - `/modules/`: learning modules (first module, three areas, request form; proposals go to the Hub)
-- `/hub/`: the Learning Hub (entrosana.app)
+- `/app/`: the platform (entrosana.app); `/hub/` leads there
 - `/request-access/`: contact form (`?interest=<id>` preselects; ids in `src/lib/site.ts`); it and the request form on `/modules/` send through `POST /api/contact`
 - `/imprint/`, `/privacy/`, `/privacy/de/`: legal texts (`src/legal/`)
 - `/sitemap.xml` (built from `src/pages/`), `/robots.txt`

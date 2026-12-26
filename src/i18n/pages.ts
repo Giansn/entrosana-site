@@ -10,6 +10,7 @@ import type { Bundle, Dict } from "./t";
 import { bundle as home } from "./home";
 import { bundle as modules } from "./modules";
 import { bundle as service } from "./service";
+import { bundle as technology } from "./technology";
 import { bundle as hub } from "./hub";
 import { bundle as voiceRoom } from "./voice-room";
 import { bundle as requestAccess } from "./request-access";
@@ -22,7 +23,8 @@ import { ui } from "./ui";
 const pageBundles: Record<string, Bundle<Dict>[]> = {
   "/": [home],
   "/modules/": [modules, moduleForm],
-  "/service/": [service, figures],
+  "/service/": [service],
+  "/technology/": [technology, figures],
   "/app/": [hub],
   "/voice-room/": [voiceRoom],
   "/request-access/": [requestAccess, form],

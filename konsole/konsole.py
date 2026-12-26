@@ -56,14 +56,15 @@ DATEIEN = [
     ("Seiten", [
         ("i18n/home/en.json", "Startseite", "/", "Kopf, drei Wege, Arbeitsweise, sechs Fragen («In short»), nächster Schritt"),
         ("i18n/modules/en.json", "Modules", "/modules/", "erstes Modul, drei Bereiche, Ablauf der Anfrage, Details"),
-        ("i18n/service/en.json", "Back office", "/service/", "Angebot, Beratung, Pilot, technische Details (Werkzeuge, Datenbild, Betriebsarten, Anbieter)"),
+        ("i18n/service/en.json", "Back office", "/service/", "Angebot, Beratung, Pilot"),
+        ("i18n/technology/en.json", "Technology", "/technology/", "nur im Fuss verlinkt: Prototypen und Werkzeuge, Datenbild, Betriebsarten, Anbieter, Quellcode"),
         ("i18n/hub/en.json", "Hub", "/hub/", "was man dort tun kann, Rollen, Details (Aufbau, Spur, offen, Partner), Mitmachen"),
         ("i18n/request-access/en.json", "Request access", "/request-access/", "Kontaktseite um das Formular: Kopf, andere Wege, was ein Pilot ist"),
         ("i18n/notfound/en.json", "404-Seite", "/404.html", "Text bei unbekannter Adresse"),
     ]),
     ("Bausteine", [
         ("i18n/ui/en.json", "Kopf und Fusszeile", "/", "Menüpunkte, Standardtitel und -beschreibung, Sprachwahl, Fusszeile, Sprachhinweis"),
-        ("i18n/figures/en.json", "Bilder", "/service/#data", "Hub-Bild (Hub-Seite), Datenbild und Betriebsarten (Back office)"),
+        ("i18n/figures/en.json", "Bilder", "/technology/#data", "Hub-Bild (Hub-Seite), Datenbild und Betriebsarten (Technology)"),
         ("i18n/form/en.json", "Formular", "/request-access/", "Felder, Themen, Status- und Fehlermeldungen"),
         ("i18n/module-form/en.json", "Modulformular", "/modules/#request", "Modul anfragen oder vorschlagen"),
     ]),

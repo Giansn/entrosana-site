@@ -29,9 +29,9 @@ export default defineConfig({
   redirects: {
     '/tools': `${B}/service/`,
     '/learn': `${B}/modules/`,
-    '/hosted': `${B}/service/#deploy`,
-    '/hybrid': `${B}/service/#deploy`,
-    '/on-premises': `${B}/service/#deploy`,
+    '/hosted': `${B}/technology/#deploy`,
+    '/hybrid': `${B}/technology/#deploy`,
+    '/on-premises': `${B}/technology/#deploy`,
     // The platform was called «the Hub» until December 2026.
     '/hub': `${B}/app/`,
   },
