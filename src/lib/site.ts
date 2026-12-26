@@ -19,7 +19,7 @@ export const MAIL = "info@entrosana.com";
 
 // entrosana.app links go to the page itself: the bare origin answers with a
 // redirect to /start. Two repositories, two sources: the platform, the Hub at
-// entrosana.app (Giansn/entrosana-app), and the tool collection (entrosana/hub).
+// entrosana.app (Giansn/entrosana-app), and the tool collection (entrosana/tools).
 export const ext = {
   hub: "https://entrosana.app/start",
   contribute: "https://entrosana.app/contribute",
@@ -27,9 +27,9 @@ export const ext = {
   account: "https://entrosana.app/me",
   firstModule: "https://entrosana.app/modules/your-value-system",
   lp21Tool: "https://entrosana.app/tools/lehrplan21-citation",
-  toolsSource: "https://github.com/entrosana/hub",
+  toolsSource: "https://github.com/entrosana/tools",
   hubSource: "https://github.com/Giansn/entrosana-app",
-  lp21: "https://github.com/entrosana/hub/tree/main/lp21-mcp",
+  lp21: "https://github.com/entrosana/tools/tree/main/lp21-mcp",
   overviewDemo: "https://demo.entrosana.com/",
   voiceRust: "https://github.com/entrosana/voice-room/tree/native-rust",
   voiceRoom: "https://voice.entrosana.com/#public",
