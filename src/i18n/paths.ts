@@ -26,9 +26,12 @@ const translated = new Set(
     .map((f) => f.slice("/src/pages/[lang]".length).replace(/\.astro$/, "").replace(/(^|\/)index$/, "$1").replace(/\/?$/, "/")),
 );
 
+/** The page of a link, without its ?query and #fragment: "/request-access/?interest=pilot" → "/request-access/". */
+const pageOf = (path: string) => path.split(/[?#]/)[0];
+
 /** Whether a page (English path, e.g. "/modules/") has a version per language. */
 export function isTranslated(path: string): boolean {
-  return translated.has(path.split("#")[0]);
+  return translated.has(pageOf(path));
 }
 
 /** Whether a page has its own version in `lang` in this build: English always;
@@ -36,7 +39,7 @@ export function isTranslated(path: string): boolean {
  *  [lang] route, and the language is not limited to other pages (onlyPages). */
 export function isPublished(lang: Locale, path: string): boolean {
   if (lang === defaultLocale) return true;
-  const p = path.split("#")[0];
+  const p = pageOf(path);
   const only = onlyPages[lang];
   return enabledLocales.includes(lang) && isTranslated(p) && (!only || only.includes(p));
 }

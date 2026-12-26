@@ -12,7 +12,7 @@ import { bundle } from "../i18n/voice-room";
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = translator(bundle, lang);
-const voiceMail = `mailto:${MAIL}?subject=${encodeURIComponent("Voice Room account")}`;
+const voiceMail = `mailto:${MAIL}?subject=${encodeURIComponent(t("account.subject"))}`;
 ---
 <Layout lang={lang} title={t("meta.title")} description={t("meta.description")}>
   <PageHero

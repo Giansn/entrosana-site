@@ -11,6 +11,7 @@
   "share.k": "Share it with friends",
   "share.v": "Send them the link to the public room. Whoever opens it joins the same room, under a name of their choice.",
   "account.k": "Your own account",
+  "account.subject": "Voice Room account",
   "account.v_html": "Write to <a href=\"{mail}\">info@entrosana.com</a> and ask for an account. You get a personal link that works once: open it and set your own password. With your account you log in on any device, keep contacts you can call, and open a private room with its own link and password for the people you choose. A private room with a password is end-to-end encrypted.",
   "rules.k": "House rules",
   "rules.v": "No recording. The host can mute or remove people. Children only with a teacher or parent present. Up to 12 people per room.",

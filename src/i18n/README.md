@@ -98,7 +98,16 @@ Then:
 | `<link hreflang>`, sitemap `xhtml:link` | `de` | `es` | Google accepts only ISO 639-1 + ISO 3166-1 alpha-2; it names `es-419` as unsupported |
 | dates and numbers (`intlLocales`) | `de-CH` (1’234.5) | `es-419` (1,234.5; 35%) | Latin American Spanish, not European |
 | `og:locale` (`ogLocales`) | `de_CH` | none | `es_419` is not `language_TERRITORY`; `es_LA` is Facebook-only and LA is Laos |
-| address form | «Sie» («Ihr Konto») | «usted» («su cuenta»), no «vosotros» | text only, no switch; glossary `~/entrosana-i18n/GLOSSARY.md` |
+| address form | «Sie» («Ihr Konto») | «usted» («su cuenta»), no «vosotros» | text only, no switch; term choices per language: glossary `~/entrosana-i18n/GLOSSARY.md` (outside this repo) |
+
+## Binding wording
+
+Every offer and term is defined once and means one thing (owner, 2026-12-27): consulting, pilot, platform, module,
+LLM and price. The definitions are in `tools/i18n-context.mjs` (`wording`). They are matched against the English
+text, so the worksheet prints the definition in the note column of every text that uses the term. Change a
+definition there, in one place; do not copy it into single notes.
+
+Pages that are written but not published are in `parked/` (outside `src/`), so nobody translates them.
 
 ## Publishing a language
 

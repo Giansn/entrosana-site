@@ -1232,3 +1232,32 @@ html:not([lang="en"]) :is(h1, h2, h3) { hyphens: auto; overflow-wrap: break-word
 .toc li a { display: inline-block; padding-block: .35rem; }
 @media (pointer: coarse) { .toc li a { padding-block: .6rem; } }
 .prose h2[id] { scroll-margin-top: 6.5rem; }
+
+
+/* ══ OTHER LANGUAGES: LONGER TEXTS (2026-12-27) ════════════════════════════
+   German and Spanish run about a third longer than English, in single words as
+   well as in sentences. Measured with the pseudo-locale (npm run build:pseudo)
+   at 320, 360, 390, 768, 820, 1024 and 1366 px against the English pages.
+   Every rule is scoped to pages that are not English, so the English pages
+   stay exactly as they are. */
+
+/* a long word hyphenates (the browser knows the language from <html lang>);
+   only where that is not enough, it breaks instead of running out of its box */
+html:not([lang="en"]) body { overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 12 4 4; }
+
+/* what holds one line in English may take two: buttons and links under a
+   text, state pills, and the head of a card (the pill moves below the title) */
+html:not([lang="en"]) .actions > *,
+html:not([lang="en"]) .actions .link,
+html:not([lang="en"]) .chip,
+html:not([lang="en"]) .section [data-shape] .chip { white-space: normal; }
+html:not([lang="en"]) .actions > * { max-width: 100%; }
+html:not([lang="en"]) .btn { text-align: center; }
+html:not([lang="en"]) .card__head,
+html:not([lang="en"]) .section [data-shape] > .card > .card__head { flex-wrap: wrap; }
+/* a grid or flex cell may get narrower than its longest word, which then breaks */
+html:not([lang="en"]) :is(.fact, .facts, .grid, .split, .steps) > * { min-width: 0; }
+/* the label above a heading is a flex row: its text may break anywhere rather than hold the row open */
+html:not([lang="en"]) .eyebrow { overflow-wrap: anywhere; }
+/* home, the four facts under the heading: two columns that share the width and wrap, not two as wide as their text */
+@media (min-width: 560px) { html:not([lang="en"]) .hero__facts { grid-template-columns: repeat(2, minmax(0, max-content)); } }

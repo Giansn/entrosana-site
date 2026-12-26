@@ -8,7 +8,6 @@ export const pages = {
   home: "/ (home)",
   hub: "/app/",
   "voice-room": "/voice-room/",
-  "about": "/about/",
   service: "/service/ (back office)",
   technology: "/technology/ (footer link only)",
   modules: "/modules/",
@@ -23,7 +22,7 @@ export const pages = {
 const figurePages = { stack: "/app/ (platform figure, in the row «How the platform is built»)", layers: "/technology/ (data figure, #data)", table: "/technology/ (deploy table, #deploy)" };
 
 /** Worksheet order: the order a visitor meets the texts. */
-export const order = ["ui", "home", "hub", "voice-room", "about", "service", "technology", "modules", "request-access", "form", "module-form", "figures", "notfound", "legal"];
+export const order = ["ui", "home", "hub", "voice-room", "service", "technology", "modules", "request-access", "form", "module-form", "figures", "notfound", "legal"];
 
 // [pattern on "bundle:key", where, max (number = characters, "x1.3" = 1.3 × English), note]
 // First match wins for where/max; every matching note is added.
@@ -76,18 +75,33 @@ export const rules = [
   [/_html$/, "paragraph with a link or emphasis", null, null],
 ];
 
+// Binding wording (owner, 2026-12-27): every offer and term is defined once and means one thing. Each rule is
+// matched against the English text, so the definition travels with every text that uses the term and no list of
+// keys has to be kept by hand. The worksheet prints it in the note column, as a term base does beside a segment.
+// [pattern on the English text, note]
+export const wording = [
+  [/\bconsulting\b/i, "Term «consulting»: its own offer, advice on how an organisation communicates, how its work flows and how it is structured. Not a pilot and not the first step of one. One word for it everywhere."],
+  [/\bpilots?\b/i, "Term «pilot»: an experimental service tailored to one customer and tried for a set time. A pilot can result from a consulting; it is not the same thing. One word for it everywhere."],
+  [/\bplatform\b/i, "Term «platform»: entrosana.app. One word for it everywhere; never «the app» or «the Hub»."],
+  [/\bmodules?\b/i, "Term «module»: a learning module (a lesson package). One word for it everywhere."],
+  [/\bLLMs?\b|\blanguage models?\b/i, "Term «LLM»: say LLM or large language model (German «LLM» or «grosses Sprachmodell»), never «AI» or «KI». Spell it out where the English does."],
+  [/\bprices?\b|\bincome\b/i, "Term «price»: agreed together, according to income, for all services; lack of money keeps no one out. Never «fixed price» or «reduced price»."],
+];
+
 // Notes on single keys, independent of layout.
 export const notes = {
   "modules:avail.module": "Module name, glossary: «Value System» (singular).",
   "home:trust.people.body": "Personal name stays as written.",
-  "home:doors.hub.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
-  "home:short.contribute.open": "Fixed label everywhere: «Open the Hub» (glossary).",
-  "hub:hero.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
+  "home:doors.hub.open": "Fixed label everywhere: «Open the platform». The → stays.",
+  "home:short.contribute.open": "Fixed label everywhere: «Open the platform».",
+  "hub:hero.open": "Fixed label everywhere: «Open the platform». The → stays.",
   "hub:do.find.link": "Link to the first module; «Value System» is the module's name.",
-  "modules:more.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
-  "request-access:other.hub.open": "Fixed label everywhere: «Open the Hub» (glossary). The → stays.",
-  "service:llm.title": "Say LLM or large language model, never «AI», in any language (owner 2026-12-26).",
-  "service:llm.body": "Say LLM or large language model, never «AI», in any language (owner 2026-12-26).",
+  "modules:more.open": "Fixed label everywhere: «Open the platform». The → stays.",
+  "request-access:other.hub.open": "Fixed label everywhere: «Open the platform». The → stays.",
+  "home:trust.pilot.body": "«does not change» / «stays the same»: the price we agreed holds until the end date. Do not shorten this to «fixed price» (German «Festpreis», «Fixpreis»).",
+  "home:short.cost.a": "«does not change» / «stays the same»: the price we agreed holds until the end date. Do not shorten this to «fixed price» (German «Festpreis», «Fixpreis»).",
+  "service:price.body": "«does not change» / «stays the same»: the price we agreed holds until the end date. Do not shorten this to «fixed price» (German «Festpreis», «Fixpreis»).",
+  "voice-room:account.subject": "Subject line of the e-mail that the address in «Your own account» opens in the visitor's mail program. Plain text, no markup; keep «Voice Room».",
   "service:options.not": "Column head; the cell reads on from it: «Not worth it if … no one can look after a server.»",
   "hub:part.account": "Account, never «profile» (glossary).",
   "hub:part.body": "Owner rule: «track» never appears visibly; the English says «new area».",
@@ -105,6 +119,7 @@ export function contextOf(id, english) {
     if (note) extra.push(note);
   }
   if (/\{\w+\}/.test(english)) extra.push("Keep the {placeholders}: the page puts addresses there.");
+  for (const [re, note] of wording) if (re.test(english.replace(/<[^>]*>/g, " "))) extra.push(note);
   if (notes[id]) extra.push(notes[id]);
   const fig = bundle === "figures" && figurePages[id.split(":")[1].split(".")[0]];
   return { page: fig || pages[bundle] || (bundle === "legal-file" ? "/" + id.split(":")[1].split("#")[0] + "/" : ""), where, max, note: [...new Set(extra)].join(" ") };
