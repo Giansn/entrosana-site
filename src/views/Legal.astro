@@ -30,7 +30,8 @@ if (import.meta.env.PUBLIC_PROTOTYPE !== "1" && /<mark>\[/.test(body)) {
 // address redirects, src/pages/privacy/de.astro).
 const deLive = isPublished("de", "/privacy/");
 const versionOf = (l: Locale) => (l === "de" && !deLive ? "/privacy/de/" : localePath(l, "/privacy/"));
-// privacy names the other version in its lede: German on every page but the German one
+// privacy names the other version in its lede: German on every page but the German one; where the note below
+// already links the binding German text, the lede does not repeat the link
 const other: Locale = lang === "de" ? "en" : "de";
 const alternate = page === "privacy" && !deLive && (lang === "en" || lang === "de")
   ? { lang: other, path: versionOf(other) }
@@ -40,7 +41,7 @@ const alternate = page === "privacy" && !deLive && (lang === "en" || lang === "d
 // until German is published; anything else: once its language is published)
 const bindingText = bindingLegalLocale && files[`../legal/${page}.${bindingLegalLocale}.html`];
 const bindingReachable = bindingLegalLocale && (page === "privacy" || isPublished(bindingLegalLocale, `/${page}/`));
-const binding = own && bindingText && bindingReachable && lang !== bindingLegalLocale && lang !== defaultLocale ? bindingLegalLocale : null;
+const binding = own && bindingText && bindingReachable && lang !== bindingLegalLocale ? bindingLegalLocale : null;
 // Privacy is long (twelve sections): a list of contents after the opening
 // paragraphs jumps to each section. The headings get their ids here, at build
 // time; the legal file itself stays byte for byte what was written.
@@ -60,7 +61,7 @@ const bindingHref = binding ? href(page === "privacy" ? versionOf(binding) : loc
 <Layout lang={lang} title={t(`${page}.meta.title`)} description={t(`${page}.meta.description`)} alternate={alternate}>
   {page === "privacy" ? (
     <PageHero eyebrow={t("privacy.eyebrow")} title={t("privacy.title")}>
-      <p class="lede">{t("privacy.lede")} <a href={href(versionOf(other))} hreflang={other} lang={other}>{t("privacy.otherVersion")}</a>.</p>
+      <p class="lede">{t("privacy.lede")}{!binding && <Fragment>{" "}<a href={href(versionOf(other))} hreflang={other} lang={other}>{t("privacy.otherVersion")}</a>.</Fragment>}</p>
     </PageHero>
   ) : (
     <PageHero eyebrow={t("imprint.eyebrow")} title={t("imprint.title")} />
