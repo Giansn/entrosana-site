@@ -9,7 +9,7 @@
   "other.mail.k": "By email",
   "other.mail.v_html": "Write to <a href=\"mailto:{mail}\">{mail}</a>.",
   "other.hub.k": "Propose a module or join a project",
-  "other.hub.v": "Go straight to the platform. You do not need an account.",
+  "other.hub.v": "Go straight to the platform. You can start without an account.",
   "other.hub.open": "Open the platform →",
   "other.privacy_html": "How we handle what you send is on the <a href=\"{privacy}\">privacy page</a>.",
   "expect.eyebrow": "What to expect",

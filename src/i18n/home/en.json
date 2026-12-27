@@ -69,7 +69,7 @@
   "short.data.a": "It is stored in Switzerland and the EU. Delivery runs through Cloudflare (USA), and the privacy page names every provider that processes data. Anything that touches delicate records, such as invoices, contracts or personal data, is designed to run on hardware that you or we control. Only data that is not sensitive goes to an online provider.",
   "short.data.privacy": "Read the privacy page",
   "short.contribute.q": "Can I contribute?",
-  "short.contribute.a": "Yes. You teach, build things or have an idea? Propose a module or join a project on the platform. You do not need an account for that.",
+  "short.contribute.a": "Yes. You teach, build things or have an idea? Propose a module or join a project on the platform. You can start without an account; opening the confirmation link of a proposal creates one.",
   "short.contribute.open": "Open the platform",
   "next.eyebrow": "Next step",
   "next.title": "Tell us what you need.",
