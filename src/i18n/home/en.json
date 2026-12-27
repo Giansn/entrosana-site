@@ -66,7 +66,7 @@
   "short.status.office": "Back-office workflows",
   "short.status.office.chip": "in development",
   "short.data.q": "Where is my data?",
-  "short.data.a": "It is stored in Switzerland and the EU. Delivery runs through Cloudflare (USA), and the privacy page names every provider that processes data. Anything that touches delicate records, such as invoices, contracts or personal data, is designed to run on hardware that you or we control. Only data that is not sensitive goes to an online provider.",
+  "short.data.a": "It is stored in Switzerland and the EU. Delivery runs through Cloudflare (USA), and the privacy page names every provider that processes data. The back-office tools are still being built. When they run on your premises, they are designed to keep your documents, such as invoices and contracts, there; which results leave the building and which fields they contain is agreed with you beforehand, because they can hold personal data too. If we host the tools, we settle with you beforehand which provider may read which data.",
   "short.data.privacy": "Read the privacy page",
   "short.contribute.q": "Can I contribute?",
   "short.contribute.a": "Yes. You teach, build things or have an idea? Propose a module or join a project on the platform. You can start without an account; opening the confirmation link of a proposal creates one.",
