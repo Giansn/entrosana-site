@@ -1,1 +1,14 @@
-{}
+{
+  "imprint.meta.title": "Aviso legal",
+  "imprint.meta.description": "Aviso legal de entrosana.com: identificación del proveedor, contacto y responsabilidad.",
+  "imprint.eyebrow": "Información legal",
+  "imprint.title": "Aviso legal.",
+  "privacy.meta.title": "Política de privacidad",
+  "privacy.meta.description": "Qué saben entrosana.com y la plataforma entrosana sobre usted, dónde están esos datos y dónde se procesan.",
+  "privacy.eyebrow": "Privacidad",
+  "privacy.title": "Política de privacidad",
+  "privacy.lede": "Qué saben este sitio y la plataforma entrosana sobre usted, dónde están esos datos y dónde se procesan.",
+  "privacy.otherVersion": "Deutsche Fassung",
+  "bindingNote_html": "Esto es una traducción. El texto vinculante es la <a href=\"{binding}\" hreflang=\"{lang}\">versión en alemán</a>.",
+  "fallbackNote": "Este texto todavía no está traducido; se muestra en inglés."
+}

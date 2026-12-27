@@ -1,6 +1,12 @@
 {
   "de": {
     "legal": {
+      "bindingNote_html": "9865ae8e917c",
+      "fallbackNote": "7811e2610adc",
+      "imprint.eyebrow": "1011b3a811f0",
+      "imprint.meta.description": "eb480f318ef2",
+      "imprint.meta.title": "d198ed30d09b",
+      "imprint.title": "4ae0cee843b8",
       "privacy.eyebrow": "54a57c3147c4",
       "privacy.lede": "4c182ec4ffec",
       "privacy.meta.description": "e2177ce5aa7a",
@@ -1059,6 +1065,20 @@
       "lede": "26a294fbbf10",
       "meta.title": "a469ab4ca4e5",
       "title": "3a467ad945eb"
+    },
+    "legal": {
+      "bindingNote_html": "9865ae8e917c",
+      "fallbackNote": "7811e2610adc",
+      "imprint.eyebrow": "1011b3a811f0",
+      "imprint.meta.description": "eb480f318ef2",
+      "imprint.meta.title": "d198ed30d09b",
+      "imprint.title": "4ae0cee843b8",
+      "privacy.eyebrow": "54a57c3147c4",
+      "privacy.lede": "4c182ec4ffec",
+      "privacy.meta.description": "e2177ce5aa7a",
+      "privacy.meta.title": "1e74b740d92c",
+      "privacy.otherVersion": "49dc18699ef6",
+      "privacy.title": "54a57c3147c4"
     }
   }
 }
