@@ -34,11 +34,13 @@ language has its own file).
 Legal pages keep their own note on the page (`views/Legal.astro`); in the list they are marked like
 any other page.
 
-## The Hub
+## The platform
 
 Links to entrosana.app from a German or Spanish page carry `?lang=` (`paths.ts`, `appLink`). Beside
-those buttons the page says «The Hub opens in the same language.» (`components/HubLangNote.astro`;
-English pages do not show it).
+those buttons the page says what the visitor will find there (`components/HubLangNote.astro`; English
+pages do not show it): «The platform is in English only for now.», or «The platform opens in the same
+language.» once `appLocales` in `config.ts` names the page's language. Change `appLocales` in the same
+release in which the platform publishes a language.
 
 ## The one-time hint
 
@@ -67,7 +69,7 @@ made the menu longer).
 ## Texts
 
 `ui` bundle: `lang.onlyEnglish`, `lang.notYet`, `lang.fallback.all`, `lang.fallback.part`,
-`lang.hubSame`, `foot.language`, `nav.languageAria`, `hint.*`.
+`lang.hubSame`, `lang.hubEnglish`, `foot.language`, `nav.languageAria`, `hint.*`.
 
 ## Test build
 

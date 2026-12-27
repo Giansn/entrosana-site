@@ -1,13 +1,15 @@
 ---
-// One line beside a way into the Hub, on German and Spanish pages only: the
-// link carries the language (?lang=de, i18n/paths appLink), so the Hub opens
-// in the language the visitor is reading. English pages do not need the line.
-import { appLangParam, defaultLocale, type Locale } from "../i18n/config";
+// One line beside a way into the platform, on German and Spanish pages only. The link
+// carries the page's language (?lang=de, i18n/paths appLink); the line says what the
+// visitor will find there: the same language once the platform is published in it
+// (config: appLocales), English until then. English pages do not need the line.
+import { appLangParam, appLocales, defaultLocale, type Locale } from "../i18n/config";
 import { translator } from "../i18n/t";
 import { ui } from "../i18n/ui";
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
-const show = lang !== defaultLocale && !!appLangParam;
+const same = appLocales.includes(lang) && !!appLangParam;
+const show = lang !== defaultLocale && (same || !appLocales.includes(lang));
 ---
-{show && <p class="hubnote">{translator(ui, lang)("lang.hubSame")}</p>}
+{show && <p class="hubnote">{translator(ui, lang)(same ? "lang.hubSame" : "lang.hubEnglish")}</p>}

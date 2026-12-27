@@ -36,7 +36,7 @@ export const rules = [
   [/^ui:theme\./, "theme switch: tooltip / screen-reader label", null, null],
   [/^ui:lang\.(onlyEnglish|notYet)$/, "language list (header, phone menu, footer): small note beside a language name", 44, "Lower case, no full stop: it follows the name of a language."],
   [/^ui:lang\.fallback\./, "note at the top of a page whose texts are still English", null, null],
-  [/^ui:lang\.hubSame$/, "small line under a button that opens the platform (German and Spanish pages only)", null, null],
+  [/^ui:lang\.hub(Same|English)$/, "small line under a button that opens the platform (German and Spanish pages only)", null, null],
   [/^ui:foot\.language$/, "footer: heading of the language list (two or more languages published)", 20, null],
   [/^ui:hint\./, "one-time language hint bar (off by default)", null, "Speaks to readers of YOUR language on a page in another language: name your own language (German: «Diese Seite gibt es auch auf Deutsch.»)."],
   [/^ui:og\./, "text in the link preview image (og:image, 1200×630)", "x1.2", "After translating, run node tools/og-image.mjs <lang> to draw public/og.<lang>.png."],

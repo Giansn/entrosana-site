@@ -21,6 +21,7 @@
   "lang.fallback.all": "This page is not translated yet. It is shown in English.",
   "lang.fallback.part": "Parts of this page are not translated yet. They are shown in English.",
   "lang.hubSame": "The platform opens in the same language.",
+  "lang.hubEnglish": "The platform is in English only for now.",
   "theme.toLight": "Switch to light theme",
   "theme.toDark": "Switch to dark theme",
   "theme.label": "Light theme",

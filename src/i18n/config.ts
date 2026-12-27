@@ -77,6 +77,13 @@ export const languageHint = HINT || countryHint || homeRedirect || process.env.I
  *  open in the same language. null: links stay bare. English links never get it. */
 export const appLangParam: string | null = "lang";
 
+/** Languages entrosana.app itself is published in. The line under a button that opens
+ *  the platform follows it (components/HubLangNote.astro): «opens in the same language»
+ *  where the platform has the page's language, «in English only for now» where it has
+ *  not. Checked live on 2026-12-27: English only, ?lang=de answers in English. Add a
+ *  language here in the same release in which the platform publishes it. */
+export const appLocales: readonly Locale[] = ["en"];
+
 /** Which language of the legal texts (imprint, privacy) is binding. Pages in
  *  any other language except English show a note pointing to it; null shows
  *  no note (plan, decision 5). */
