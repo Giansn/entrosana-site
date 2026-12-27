@@ -53,7 +53,7 @@
   "more.open.a": "La plataforma es pública bajo AGPL-3.0: el concepto, el servicio, la adaptación de la infraestructura y el despliegue progresivo. Solo las claves secretas del despliegue y los datos de clientes son privados. Una persona de nuestro equipo decide sobre cada propuesta; no publicamos nada que viole los derechos humanos.",
   "more.open.repo": "Ver el repositorio",
   "open.access.k": "Accesible para todo el mundo",
-  "open.access.v": "Abierta a todo el mundo, y cualquiera puede contribuir. Sin restricciones geográficas. Por ahora, la plataforma está en inglés; trabajamos en inglés, alemán y español, y se pueden pedir otros idiomas.",
+  "open.access.v": "Abierta a todo el mundo, y cualquiera puede contribuir. Sin restricciones geográficas. La plataforma está en inglés y alemán; trabajamos en inglés, alemán y español, y se pueden pedir otros idiomas.",
   "open.data.k": "Sus datos",
   "open.data.v_html": "Sus datos los guarda entrosana en Suiza, con una copia de seguridad cifrada en EE. UU.; si usted aloja la plataforma, se quedan en su propio servidor. Los detalles están en la <a href=\"{privacy}\">política de privacidad</a>.",
   "open.cloud.k": "Una nube compartida",
