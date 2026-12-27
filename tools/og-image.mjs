@@ -43,7 +43,7 @@ body { background: radial-gradient(120% 90% at 85% 0%, #1f2d33 0%, #1b1e24 60%);
 /* tagline and residency line in flow, so a longer translation pushes the line down instead of overlapping */
 .text { position: absolute; left: 96px; top: 336px; display: flex; flex-direction: column; gap: 28px; }
 .tag { max-width: 560px; font: 400 40px/1.22 Car, sans-serif; color: #F2F3F1; }
-.res { font: 400 25px/1 Inc, monospace; letter-spacing: .16em; text-transform: uppercase; color: #9298A3; }
+.res { font: 400 25px/1 Inc, monospace; letter-spacing: ${text("og.residency").length > 55 ? ".1em" : ".16em"}; text-transform: uppercase; color: #9298A3; }   /* a longer line in another language is set tighter, so it ends with the rule above it */
 </style><body>
 <div class="brand"><svg viewBox="0 0 100 100">${paths}</svg><span>entrosana</span></div>
 <div class="rule"></div>

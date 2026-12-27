@@ -1,6 +1,6 @@
 {
   "meta.title": "Kontakt aufnehmen",
-  "meta.description": "Sagen Sie uns, was Sie brauchen: Lernmodule, Beratung, Pilotprojekt, Plattform. Organisationen, Gruppen und Familien können ein individuelles Angebot anfragen.",
+  "meta.description": "Sagen Sie uns, was Sie brauchen: Lernmodule, Organisationsberatung, Pilotprojekt, Plattform. Auch Gruppen und Familien können individuelle Angebote anfragen.",
   "hero.eyebrow": "Kontakt aufnehmen",
   "hero.title": "Sagen Sie uns, was Sie brauchen.",
   "hero.lede": "Schreiben Sie uns, wer Sie sind und was Sie suchen. Ein paar Zeilen genügen. Organisationen, Gruppen und Familien können hier auch ein individuelles Angebot anfragen. Wenn das Geld knapp ist, schreiben Sie uns trotzdem: Den Preis legen wir gemeinsam fest.",
@@ -14,7 +14,7 @@
   "other.privacy_html": "Wie wir mit dem umgehen, was Sie senden, steht in der <a href=\"{privacy}\">Datenschutzerklärung</a>.",
   "expect.eyebrow": "Was Sie erwartet",
   "expect.intro": "Beratung und Pilotprojekte sind getrennte Angebote. Pilotprojekte stehen vorerst einer kleinen Gruppe von Organisationen offen, in der Schweiz und im Ausland.",
-  "expect.consulting.k": "Beratung",
+  "expect.consulting.k": "Organisationsberatung",
   "expect.consulting.v": "Wir beraten Ihre Organisation zu Kommunikation, Abläufen und Strukturen. Die Beratung endet mit einem Entscheid und einer Veränderung in der Arbeitsweise.",
   "expect.consulting.link": "Über die Beratung",
   "expect.pilot.k": "Pilot",
