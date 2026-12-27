@@ -1,1 +1,25 @@
-{}
+{
+  "meta.title": "Kontakt aufnehmen",
+  "meta.description": "Sagen Sie uns, was Sie brauchen: Lernmodule, Beratung, Pilotprojekt, Plattform. Organisationen, Gruppen und Familien können ein individuelles Angebot anfragen.",
+  "hero.eyebrow": "Kontakt aufnehmen",
+  "hero.title": "Sagen Sie uns, was Sie brauchen.",
+  "hero.lede": "Schreiben Sie uns, wer Sie sind und was Sie suchen. Ein paar Zeilen genügen. Organisationen, Gruppen und Familien können hier auch ein individuelles Angebot anfragen. Wenn das Geld knapp ist, schreiben Sie uns trotzdem: Den Preis legen wir gemeinsam fest.",
+  "form.heading": "Kontaktformular",
+  "other.title": "Andere Wege",
+  "other.mail.k": "Per E-Mail",
+  "other.mail.v_html": "Schreiben Sie an <a href=\"mailto:{mail}\">{mail}</a>.",
+  "other.hub.k": "Modul vorschlagen oder bei einem Projekt mitmachen",
+  "other.hub.v": "Gehen Sie direkt zur Plattform. Sie können ohne Konto beginnen.",
+  "other.hub.open": "Plattform öffnen →",
+  "other.privacy_html": "Wie wir mit dem umgehen, was Sie senden, steht in der <a href=\"{privacy}\">Datenschutzerklärung</a>.",
+  "expect.eyebrow": "Was Sie erwartet",
+  "expect.intro": "Beratung und Pilotprojekte sind getrennte Angebote. Pilotprojekte stehen vorerst einer kleinen Gruppe von Organisationen offen, in der Schweiz und im Ausland.",
+  "expect.consulting.k": "Beratung",
+  "expect.consulting.v": "Wir beraten Ihre Organisation zu Kommunikation, Abläufen und Strukturen. Die Beratung endet mit einem Entscheid und einer Veränderung in der Arbeitsweise.",
+  "expect.consulting.link": "Über die Beratung",
+  "expect.pilot.k": "Pilot",
+  "expect.pilot.v": "Eine experimentelle Dienstleistung, auf Sie zugeschnitten: ein einzelner Arbeitsablauf, echte Dokumente, ein Preis, den wir gemeinsam festlegen, und ein festes Enddatum. Sie wird an Ihrem heutigen Prozess gemessen, nicht an einer Demo.",
+  "expect.pilot.link": "Was ein Pilot ist",
+  "expect.honest.k": "Ehrlichkeit",
+  "expect.honest.v": "Die Plattform ist in Entwicklung, und das sagen wir auch. Was Sie in der Aufzeichnung der Plattform sehen, ist das, was geschehen ist."
+}
