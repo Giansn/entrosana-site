@@ -36,9 +36,8 @@ export const enabledLocales: readonly Locale[] = fromEnv.length
  *  pages are not built, and links from its pages go to the English ones. A
  *  published language that is not listed gets every translated page. */
 export const onlyPages: Partial<Record<Locale, readonly string[]>> = {
-  // German (2026-12-27): every page whose texts are all translated and reviewed, the binding German privacy
-  // text, and the «not found» page. Missing: "/imprint/", which has no German text yet; its page stays English.
-  de: ["/", "/service/", "/request-access/", "/modules/", "/app/", "/technology/", "/voice-room/", "/privacy/", "/404/"],
+  // German (2026-12-27): every page. The privacy statement and the imprint are the binding texts.
+  de: ["/", "/service/", "/request-access/", "/modules/", "/app/", "/technology/", "/voice-room/", "/privacy/", "/imprint/", "/404/"],
 };
 
 /** Each language named in itself, as the switcher shows it. */
@@ -88,9 +87,10 @@ export const appLangParam: string | null = "lang";
  *  language here in the same release in which the platform publishes it. */
 export const appLocales: readonly Locale[] = ["en"];
 
-/** Which language of the legal texts (imprint, privacy) is binding. Pages in
- *  any other language except English show a note pointing to it; null shows
- *  no note (plan, decision 5). */
+/** Which language of the legal texts (imprint, privacy) is binding. Every other
+ *  language, English included, shows a note pointing to it as soon as that text
+ *  exists and is published; null shows no note (owner, plan decision 5;
+ *  confirmed by the manager 2026-12-27). */
 export const bindingLegalLocale: Locale | null = "de";
 
 export function isLocale(s: string | undefined): s is Locale {

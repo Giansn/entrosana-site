@@ -1,8 +1,14 @@
 {
+  "imprint.meta.title": "Impressum",
+  "imprint.meta.description": "Impressum von entrosana.com: Anbieter, Kontakt und Verantwortung für den Inhalt.",
+  "imprint.eyebrow": "Rechtliche Angaben",
+  "imprint.title": "Impressum.",
   "privacy.meta.title": "Datenschutzerklärung",
   "privacy.meta.description": "Was entrosana.com und die entrosana-Plattform über Sie wissen, wo es liegt und wo es verarbeitet wird.",
   "privacy.eyebrow": "Datenschutz",
   "privacy.title": "Datenschutzerklärung",
   "privacy.lede": "Was diese Seite und die entrosana-Plattform über Sie wissen, wo es liegt und wo es verarbeitet wird.",
-  "privacy.otherVersion": "English version"
+  "privacy.otherVersion": "English version",
+  "bindingNote_html": "Dies ist eine Übersetzung. Verbindlich ist die <a href=\"{binding}\" hreflang=\"{lang}\">deutsche Fassung</a>.",
+  "fallbackNote": "Dieser Text ist noch nicht übersetzt; er wird auf Englisch angezeigt."
 }

@@ -9,6 +9,6 @@
   "privacy.title": "Privacy",
   "privacy.lede": "What this site and the entrosana platform know about you, where it rests, and where it is processed.",
   "privacy.otherVersion": "Deutsche Fassung",
-  "bindingNote_html": "This is a translation. The <a href=\"{binding}\" hreflang=\"{lang}\">German version</a> is binding.",
+  "bindingNote_html": "The <a href=\"{binding}\" hreflang=\"{lang}\">German version</a> of this text is binding.",
   "fallbackNote": "This text is not translated yet; it is shown in English."
 }
