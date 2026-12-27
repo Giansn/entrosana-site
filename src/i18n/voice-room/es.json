@@ -1,1 +1,20 @@
-{}
+{
+  "meta.title": "Voice Room: conversar en el navegador",
+  "meta.description": "Voice Room es un chat de voz que funciona en su navegador, sin instalar nada. La sala pública está abierta a todo el mundo y no necesita contraseña.",
+  "hero.eyebrow": "Voice Room · voice.entrosana.com",
+  "hero.title": "Hable con nosotros en Voice Room.",
+  "hero.lede": "Creamos Voice Room, un chat de voz que funciona en su navegador sin instalar nada. La sala pública está abierta a todo el mundo y no necesita contraseña.",
+  "hero.open": "Abrir la sala pública →",
+  "hero.ask": "Solicitar una cuenta",
+  "use.eyebrow": "Cómo funciona",
+  "use.title": "La sala pública o su propia cuenta.",
+  "share.k": "Compártala con amistades",
+  "share.v": "Envíeles el enlace a la sala pública. Quien lo abra entrará en la misma sala, con el nombre que elija.",
+  "account.k": "Su propia cuenta",
+  "account.subject": "Cuenta de Voice Room",
+  "account.v_html": "Escriba a <a href=\"{mail}\">info@entrosana.com</a> y solicite una cuenta. Recibirá un enlace personal que funciona una sola vez: ábralo y elija su propia contraseña. Con su cuenta puede iniciar sesión en cualquier dispositivo, guardar contactos a los que puede llamar y abrir una sala privada con su propio enlace y contraseña para las personas que elija. Una sala privada con contraseña está cifrada de extremo a extremo.",
+  "rules.k": "Normas de la sala",
+  "rules.v": "Sin grabaciones. Quien dirige la sala puede silenciar o retirar a personas. Niñas y niños solo en presencia de docentes, madres o padres. Hasta 12 personas por sala.",
+  "data": "La sala pública no está cifrada de extremo a extremo, y el servidor registra cada entrada con hora, dirección IP y nombre.",
+  "privacy": "Cómo trata Voice Room sus datos"
+}

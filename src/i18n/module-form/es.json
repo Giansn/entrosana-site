@@ -1,1 +1,21 @@
-{}
+{
+  "want": "Quiero",
+  "request": "solicitar un módulo",
+  "propose": "proponer un módulo",
+  "hubText": "Las propuestas pasan por la plataforma: usted confirma por correo electrónico, sigue la propuesta en su página de estado, y una persona decide sobre cada una y explica el motivo.",
+  "hubCta": "Proponerlo en la plataforma",
+  "youAre": "Usted es",
+  "org.school": "Escuela",
+  "org.family": "Familia que educa en casa",
+  "org.association": "Asociación u organización sin fines de lucro",
+  "org.practitioner": "Profesional independiente",
+  "org.other": "Otro",
+  "area": "Área",
+  "area.social": "Social",
+  "area.nature": "Naturaleza",
+  "area.technical": "Técnica",
+  "area.unsure": "Todavía no lo sé",
+  "details": "Detalles",
+  "storageNote": "En la misma solicitud puede pedir espacio para guardar sus materiales y documentos.",
+  "detailsHint": "Grupo de edad, tamaño del grupo y cuánto debería durar, más o menos."
+}
