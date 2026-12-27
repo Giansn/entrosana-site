@@ -24,7 +24,7 @@ export const defaultLocale: Locale = "en";
 // Test builds may override it without touching this line:
 //   I18N_LOCALES=en,de,es astro build --outDir /tmp/i18n-test
 // The deploy builds (console, deploy-com.sh) never set it.
-const PUBLISHED: readonly Locale[] = ["en"];
+const PUBLISHED: readonly Locale[] = ["en", "de"];
 
 const fromEnv = (process.env.I18N_LOCALES ?? "").split(",").map((s) => s.trim()).filter(isLocale);
 export const enabledLocales: readonly Locale[] = fromEnv.length
@@ -35,7 +35,11 @@ export const enabledLocales: readonly Locale[] = fromEnv.length
  *  pages (English paths, e.g. de: ["/", "/privacy/", "/imprint/"]); its other
  *  pages are not built, and links from its pages go to the English ones. A
  *  published language that is not listed gets every translated page. */
-export const onlyPages: Partial<Record<Locale, readonly string[]>> = {};
+export const onlyPages: Partial<Record<Locale, readonly string[]>> = {
+  // German (2026-12-27): every page whose texts are all translated and reviewed, the binding German privacy
+  // text, and the «not found» page. Missing: "/imprint/", which has no German text yet; its page stays English.
+  de: ["/", "/service/", "/request-access/", "/modules/", "/app/", "/technology/", "/voice-room/", "/privacy/", "/404/"],
+};
 
 /** Each language named in itself, as the switcher shows it. */
 export const localeNames: Record<Locale, string> = {
