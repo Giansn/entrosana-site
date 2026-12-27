@@ -939,7 +939,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* LIVE QUIRK: on subpages the state pill is a block, so it runs the full
    column width (the inline-block fix lives in the home-only stylesheet).
    For a word-sized pill: width: fit-content. */
-.section [data-shape="spectrum"] .chip { width: auto; }
+.section [data-shape="spectrum"] .chip { width: auto; align-self: flex-start; }   /* as wide as its text: the card is a column and stretched it across */
 @media (min-width: 820px) {
   .section [data-shape="spectrum"] {
     display: grid;
