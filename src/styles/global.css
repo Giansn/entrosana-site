@@ -1269,7 +1269,12 @@ html:not([lang="en"]) .eyebrow { overflow-wrap: anywhere; }
 
 
 /* ══ CONTRAST: the label above the home heading (2026-12-27) ═══════════════
-   On phones the top of the hero ground is a little darker; the small label
-   measured 4.47:1 there in the light theme (AA asks 4.5:1 for small text).
-   The darker seal tone gives 5.2:1. Dark theme: 4.64:1, unchanged. */
-:root[data-theme="light"] .hero__top > .eyebrow { color: var(--seal-2); }
+   The hero ground changes from top to bottom and carries grain, and where the
+   label lands depends on the screen and on how long the heading is in a
+   language. AA asks 4.5:1 for small text. With the seal tone the label
+   measured 4.47:1 on phones in the light theme, and in the dark theme about
+   4.8:1 against most of the ground but 3.9:1 against its lighter grain
+   (German, which sits a little higher: 4.2:1 in the page check). The second
+   seal tone is darker in the light theme and lighter in the dark one, so it
+   serves both. Measured where the label lands: pruef-site/etikett.cjs. */
+.hero__top > .eyebrow { color: var(--seal-2); }
