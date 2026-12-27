@@ -10,6 +10,8 @@
   "website": "Sitio web",
   "send": "Enviar",
   "goesTo": "Su mensaje llega a",
+  "llm": "Un modelo de lenguaje grande (LLM) puede leerlo.",
+  "mailPrivacy": "Cómo tratamos el correo",
   "sending": "Enviando…",
   "sent": "Enviado. Gracias. Le respondemos por correo electrónico, a la dirección que indicó.",
   "mailAppOpens": "Su programa de correo se abre con el mensaje ya escrito. ¿No se abrió nada? ",
