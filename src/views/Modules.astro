@@ -6,9 +6,9 @@ import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import ModuleForm from "../components/islands/ModuleForm";
 import Disclosure from "../components/Disclosure.astro";
-import { ext, MAIL } from "../lib/site";
+import { ext, href, MAIL } from "../lib/site";
 import type { Locale } from "../i18n/config";
-import { appLink } from "../i18n/paths";
+import { appLink, localePath } from "../i18n/paths";
 import { resolved, translator } from "../i18n/t";
 import { bundle } from "../i18n/modules";
 import { bundle as form } from "../i18n/form";
@@ -97,7 +97,7 @@ const areas = (["social", "nature", "technical"] as const)
         </ol>
       </div>
       <div class="card market__form">
-        <ModuleForm client:visible mail={MAIL} submit={app(ext.submit)} text={resolved(form, lang)} mtext={resolved(moduleForm, lang)} options={moduleOptions} lang={lang === "en" ? undefined : lang} />
+        <ModuleForm client:visible mail={MAIL} privacy={`${href(localePath(lang, "/privacy/"))}#mail`} submit={app(ext.submit)} text={resolved(form, lang)} mtext={resolved(moduleForm, lang)} options={moduleOptions} lang={lang === "en" ? undefined : lang} />
       </div>
     </div>
   </section>

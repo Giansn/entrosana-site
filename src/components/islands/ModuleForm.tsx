@@ -1,5 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import { idle, send, type Status } from "../../lib/contact";
+import MailNote from "./MailNote";
 import StatusLine from "./StatusLine";
 import type formEn from "../../i18n/form/en.json";
 import type moduleEn from "../../i18n/module-form/en.json";
@@ -19,6 +20,8 @@ export interface Choice { value: string; label: string }
 
 interface Props {
   mail: string;
+  /** The mail section of the privacy page. */
+  privacy: string;
   /** The Hub's proposal page, with the language passed on (i18n/paths appLink). */
   submit: string;
   text: typeof formEn;
@@ -28,7 +31,7 @@ interface Props {
   lang?: string;
 }
 
-export default function ModuleForm({ mail, submit, text, mtext, options, lang }: Props) {
+export default function ModuleForm({ mail, privacy, submit, text, mtext, options, lang }: Props) {
   const [kind, setKind] = useState<Kind>("request");
   const [status, setStatus] = useState<Status>(idle);
   const [busy, setBusy] = useState(false);
@@ -116,7 +119,7 @@ export default function ModuleForm({ mail, submit, text, mtext, options, lang }:
             <button class="btn" type="submit" disabled={busy}>{text.send}</button>
             <StatusLine status={status} />
           </div>
-          <p class="small muted">{`${mtext.storageNote} ${text.goesTo} `}<a href={`mailto:${mail}`}>{mail}</a>.</p>
+          <MailNote before={mtext.storageNote} mail={mail} text={text} privacy={privacy} />
         </>
       )}
     </form>

@@ -10,6 +10,8 @@
   "website": "Website",
   "send": "Senden",
   "goesTo": "Ihre Nachricht geht an",
+  "llm": "Ein grosses Sprachmodell (LLM) kann sie lesen.",
+  "mailPrivacy": "So gehen wir mit Mail um",
   "sending": "Wird gesendet…",
   "sent": "Gesendet. Vielen Dank. Wir antworten per E-Mail an die Adresse, die Sie angegeben haben.",
   "mailAppOpens": "Ihr Mailprogramm öffnet sich mit der ausgefüllten Nachricht. Es hat sich nichts geöffnet? ",

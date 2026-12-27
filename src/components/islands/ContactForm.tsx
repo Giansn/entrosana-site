@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { idle, send, type Status } from "../../lib/contact";
+import MailNote from "./MailNote";
 import StatusLine from "./StatusLine";
 
 // Request-access form. `?interest=<id>` (from a call to action elsewhere)
@@ -14,12 +15,14 @@ import type en from "../../i18n/form/en.json";
 interface Props {
   interests: readonly { id: string; value: string; label: string }[];
   mail: string;
+  /** The mail section of the privacy page. */
+  privacy: string;
   text: typeof en;
   /** Language of the page; English when left out. */
   lang?: string;
 }
 
-export default function ContactForm({ interests, mail, text, lang }: Props) {
+export default function ContactForm({ interests, mail, privacy, text, lang }: Props) {
   const [status, setStatus] = useState<Status>(idle);
   const [busy, setBusy] = useState(false);
   const select = useRef<HTMLSelectElement>(null);
@@ -86,7 +89,7 @@ export default function ContactForm({ interests, mail, text, lang }: Props) {
         <button class="btn" type="submit" disabled={busy}>{text.send}</button>
         <StatusLine status={status} />
       </div>
-      <p class="small muted">{`${text.goesTo} `}<a href={`mailto:${mail}`}>{mail}</a>.</p>
+      <MailNote mail={mail} text={text} privacy={privacy} />
     </form>
   );
 }
