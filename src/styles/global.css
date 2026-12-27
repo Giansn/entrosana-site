@@ -1266,6 +1266,10 @@ html:not([lang="en"]) :is(.fact, .facts, .grid, .split, .steps) > * { min-width:
 html:not([lang="en"]) .eyebrow { overflow-wrap: anywhere; }
 /* home, the four facts under the heading: two columns that share the width and wrap, not two as wide as their text */
 @media (min-width: 560px) { html:not([lang="en"]) .hero__facts { grid-template-columns: repeat(2, minmax(0, max-content)); } }
+/* headings break between words, in lines of similar length (no lone last word); only a very long word
+   on a narrow phone («Datenschutzerklärung») still gets a hyphen */
+html:not([lang="en"]) :is(h1, h2, h3) { text-wrap-style: balance; hyphenate-limit-chars: 18 6 6; }   /* not «text-wrap»: that would also undo the nowrap of a heading for screen readers (.vh) */
+@media (min-width: 560px) { html:not([lang="en"]) :is(h1, h2, h3) { hyphens: manual; } }
 
 
 /* ══ CONTRAST: the label above the home heading (2026-12-27) ═══════════════
