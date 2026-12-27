@@ -1,1 +1,20 @@
-{}
+{
+  "meta.title": "Voice Room: im Browser miteinander reden",
+  "meta.description": "Voice Room ist ein Sprachchat, der in Ihrem Browser läuft, ohne Installation. Der öffentliche Raum steht allen offen und braucht kein Passwort.",
+  "hero.eyebrow": "Voice Room · voice.entrosana.com",
+  "hero.title": "Sprechen Sie mit uns im Voice Room.",
+  "hero.lede": "Wir haben Voice Room gebaut, einen Sprachchat, der in Ihrem Browser läuft, ohne Installation. Der öffentliche Raum steht allen offen und braucht kein Passwort.",
+  "hero.open": "Öffentlichen Raum öffnen →",
+  "hero.ask": "Konto anfragen",
+  "use.eyebrow": "So funktioniert es",
+  "use.title": "Der öffentliche Raum oder Ihr eigenes Konto.",
+  "share.k": "Im Freundeskreis teilen",
+  "share.v": "Schicken Sie den Link zum öffentlichen Raum weiter. Wer ihn öffnet, kommt in denselben Raum, unter einem selbst gewählten Namen.",
+  "account.k": "Ihr eigenes Konto",
+  "account.subject": "Konto für Voice Room",
+  "account.v_html": "Schreiben Sie an <a href=\"{mail}\">info@entrosana.com</a> und fragen Sie nach einem Konto. Sie erhalten einen persönlichen Link, der nur einmal funktioniert: Öffnen Sie ihn und legen Sie Ihr eigenes Passwort fest. Mit Ihrem Konto melden Sie sich auf jedem Gerät an, speichern Kontakte, die Sie anrufen können, und öffnen einen privaten Raum mit eigenem Link und Passwort für die Menschen, die Sie auswählen. Ein privater Raum mit Passwort ist Ende-zu-Ende-verschlüsselt.",
+  "rules.k": "Hausregeln",
+  "rules.v": "Keine Tonaufnahmen. Wer den Raum leitet, kann Personen stummschalten oder entfernen. Kinder nur, wenn eine Lehrperson oder ein Elternteil dabei ist. Bis zu 12 Personen pro Raum.",
+  "data": "Der öffentliche Raum ist nicht Ende-zu-Ende-verschlüsselt, und der Server protokolliert jeden Beitritt mit Zeit, IP-Adresse und Namen.",
+  "privacy": "Wie Voice Room mit Ihren Daten umgeht"
+}

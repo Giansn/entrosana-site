@@ -1,1 +1,21 @@
-{}
+{
+  "want": "Ich möchte",
+  "request": "ein Modul anfragen",
+  "propose": "ein Modul vorschlagen",
+  "hubText": "Vorschläge laufen über die Plattform: Sie bestätigen per E-Mail, verfolgen den Vorschlag auf seiner Statusseite, und ein Mensch entscheidet über jeden einzelnen, mit Begründung.",
+  "hubCta": "Auf der Plattform vorschlagen",
+  "youAre": "Sie sind",
+  "org.school": "Schule",
+  "org.family": "Familie im Homeschooling",
+  "org.association": "Verein oder Non-Profit",
+  "org.practitioner": "Selbstständige Fachperson",
+  "org.other": "Etwas anderes",
+  "area": "Bereich",
+  "area.social": "Soziales",
+  "area.nature": "Natur",
+  "area.technical": "Technik",
+  "area.unsure": "Noch nicht sicher",
+  "details": "Details",
+  "storageNote": "Speicherplatz für Ihre Materialien und Unterlagen können Sie gleich mit anfragen.",
+  "detailsHint": "Altersgruppe, Gruppengrösse und wie lange es ungefähr dauern soll."
+}
