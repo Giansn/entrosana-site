@@ -6,7 +6,8 @@
 //
 //   node tools/og-image.mjs de [--out FILE]
 //
-// Uses headless Chrome (/usr/bin/google-chrome) and the site's own fonts.
+// Uses headless Chrome and the site's own fonts: /usr/bin/google-chrome, or the binary named in CHROME
+// (a chrome-headless-shell works too: CHROME=/path/to/chrome-headless-shell node tools/og-image.mjs de).
 
 import { spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -52,7 +53,9 @@ body { background: radial-gradient(120% 90% at 85% 0%, #1f2d33 0%, #1b1e24 60%);
 const prof = mkdtempSync(join(tmpdir(), "og-"));
 const file = join(prof, "og.html");
 writeFileSync(file, page);
-const chrome = spawn("/usr/bin/google-chrome", ["--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--hide-scrollbars",
+const bin = process.env.CHROME || "/usr/bin/google-chrome";
+if (!existsSync(bin)) { console.error(`no browser at ${bin}; set CHROME to a Chrome or chrome-headless-shell binary`); process.exit(1); }
+const chrome = spawn(bin, [...(/headless[-_]shell/.test(bin) ? [] : ["--headless=new"]), "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--hide-scrollbars",
   `--user-data-dir=${prof}`, "--force-device-scale-factor=1", "--window-size=1200,630", "--virtual-time-budget=3000", `--screenshot=${out}`, `file://${file}`], { stdio: "ignore" });
 chrome.on("exit", (code) => {
   rmSync(prof, { recursive: true, force: true });
