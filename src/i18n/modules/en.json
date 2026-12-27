@@ -1,9 +1,9 @@
 {
   "meta.title": "Learning modules for schools and homeschooling",
-  "meta.description": "Practical learning modules for schools and homeschooling families in Switzerland and abroad: social, nature-based and technical. Built on request, held online or on site.",
+  "meta.description": "Practical learning modules for schools and homeschooling families: social, nature-based and technical. Built on request, held online or on site.",
   "hero.eyebrow": "Learning modules",
   "hero.title": "Practical lessons, built for your class or family.",
-  "hero.lede": "Social, nature-based or technical, and always hands-on. We build each module for your group and hold it online, at your place, or both.",
+  "hero.lede": "A module is a lesson package: social, nature-based or technical, and always hands-on. We build each module for your group and hold it online, at your place, or both.",
   "hero.request": "Request a module",
   "hero.try": "Try the first module",
   "avail.eyebrow": "Available now · no account needed",
@@ -46,7 +46,7 @@
   "more.curriculum.q": "Curriculum: Lehrplan 21",
   "more.curriculum.a_html": "References are checked, not trusted. The Swiss education plan (Lehrplan 21) is the common ground, and the platform's <a href=\"{lp21}\">Lehrplan 21 tool</a> resolves a competence code to its exact wording.",
   "more.contributors.q": "Who builds the modules",
-  "more.contributors.a": "Social workers, nature pedagogues and engineers who teach or feel the drive to share. Every module is composed in open-source collaboration.",
+  "more.contributors.a": "Social workers, nature pedagogues and engineers who teach or feel the drive to share. Modules in the open library are composed in open-source collaboration.",
   "more.transparency.q": "What parents and teachers can see",
   "more.transparency.a": "The plan, the materials and the process stay visible to parents and teachers. The platform stays in the background and keeps plans, materials and the record transparent for learners, parents and teachers.",
   "more.open": "Open the platform →"

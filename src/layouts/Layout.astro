@@ -41,7 +41,7 @@ const alternates = enabledLocales.length > 1 ? alternatesOf(Astro.url) : [];
 const ogLocale = (l: Locale) => ogLocales[l];
 const canonical = new URL(Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/", Astro.site);
 // link preview image: public/og.<lang>.png where one exists (tools/og-image.mjs), else the English one
-const ogImage = new URL(lang !== "en" && existsSync(`public/og.${lang}.png`) ? `/og.${lang}.png` : "/og.png?v=2", Astro.site);
+const ogImage = new URL(lang !== "en" && existsSync(`public/og.${lang}.png`) ? `/og.${lang}.png` : "/og.png?v=3", Astro.site);
 // Project-page previews (GitHub Pages under /entrosana-site/) stay out of
 // search results; the canonical origin is indexable.
 // live marks the front page on <body> (home-only button and focus details)
@@ -73,6 +73,7 @@ const noindex = import.meta.env.BASE_URL !== "/" || process.env.ASTRO_NOINDEX ==
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t("og.alt")} />
     {alternates.length > 1 && ogLocale(lang) && <meta property="og:locale" content={ogLocale(lang)} />}
     {alternates.length > 1 && ogLocale(lang) && alternates.filter((a) => a.lang !== lang && ogLocale(a.lang)).map((a) => <meta property="og:locale:alternate" content={ogLocale(a.lang)} />)}
     <meta name="twitter:card" content="summary_large_image" />

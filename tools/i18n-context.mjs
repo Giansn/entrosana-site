@@ -106,6 +106,8 @@ export const notes = {
   "hub:part.account": "Account, never «profile» (glossary).",
   "hub:part.body": "Owner rule: «track» never appears visibly; the English says «new area».",
   "ui:nav.cta": "One label for the contact page everywhere (header, home, footer, closing blocks).",
+  "ui:og.residency": "Third line of the link preview image: the four offers, in this order (learning modules, consulting, pilots, platform). The key keeps its old name.",
+  "ui:og.alt": "Read out instead of the link preview image; says what the image shows.",
 };
 
 /** Context for one "bundle:key" (or "legal-file:<page>#<n>") and its English text. */
