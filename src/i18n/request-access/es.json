@@ -1,1 +1,25 @@
-{}
+{
+  "meta.title": "Contáctenos",
+  "meta.description": "Díganos qué necesita: módulos de aprendizaje, consultoría, un proyecto piloto o la plataforma. Organizaciones, grupos y familias pueden pedir ofertas a medida.",
+  "hero.eyebrow": "Contáctenos",
+  "hero.title": "Cuéntenos qué necesita.",
+  "hero.lede": "Díganos quién es y qué busca. Bastan unas líneas. Las organizaciones, los grupos y las familias también pueden pedir aquí una oferta a medida. Si el dinero no alcanza, escríbanos de todos modos: acordamos el precio juntos.",
+  "form.heading": "Formulario de contacto",
+  "other.title": "Otras vías",
+  "other.mail.k": "Por correo electrónico",
+  "other.mail.v_html": "Escriba a <a href=\"mailto:{mail}\">{mail}</a>.",
+  "other.hub.k": "Proponer un módulo o participar en un proyecto",
+  "other.hub.v": "Vaya directamente a la plataforma. Puede empezar sin cuenta.",
+  "other.hub.open": "Abrir la plataforma →",
+  "other.privacy_html": "Cómo tratamos lo que nos envía se explica en la <a href=\"{privacy}\">política de privacidad</a>.",
+  "expect.eyebrow": "Qué puede esperar",
+  "expect.intro": "La consultoría y los proyectos piloto son ofertas separadas. Por ahora, los proyectos piloto están abiertos a un grupo pequeño de organizaciones, en Suiza y en el extranjero.",
+  "expect.consulting.k": "Consultoría",
+  "expect.consulting.v": "Asesoría sobre cómo se comunica su organización, cómo fluye su trabajo y cómo está estructurado. Termina con una decisión y un cambio en la forma de trabajar.",
+  "expect.consulting.link": "Sobre la consultoría",
+  "expect.pilot.k": "Proyecto piloto",
+  "expect.pilot.v": "Un servicio experimental hecho a su medida: un solo flujo de trabajo, documentos reales, un precio que acordamos juntos y una fecha final definida. Se evalúa frente a su proceso actual, no frente a una demo.",
+  "expect.pilot.link": "Qué es un piloto",
+  "expect.honest.k": "Honestidad",
+  "expect.honest.v": "La plataforma está en desarrollo, y lo decimos. Lo que ve en el registro de la plataforma es lo que pasó."
+}
