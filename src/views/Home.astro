@@ -292,7 +292,7 @@ const trust = [
      not four chips spread across the full line; one per line on phones */
   .hero__facts {
     list-style: none; padding: 0; margin: 0;
-    display: grid; grid-template-columns: repeat(2, max-content); gap: .15rem 2.25rem;
+    display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: .15rem 2.25rem;   /* the columns share the width and wrap when the text gets wider (WCAG 1.4.12) */
   }
   @media (min-width: 1000px) { .hero__facts { margin-top: clamp(.9rem, 2vh, 1.35rem); } }
   @media (max-width: 559.98px) { .hero__facts { grid-template-columns: 1fr; } }

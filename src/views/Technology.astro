@@ -76,7 +76,7 @@ const tiers = (["hosted", "hybrid", "onprem"] as const).map((k) => ({
             {tiers.map((tier) => (
               <article class="card">
                 <p class="tag">{tier.tag}</p>
-                <h3>{tier.name}</h3>
+                <h2>{tier.name}</h2>
                 <span class="chip chip--dev">{t("deploy.chip")}</span>
                 <p>{tier.body}</p>
                 <p class="for">→ {tier.gist}</p>
