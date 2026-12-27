@@ -1,13 +1,13 @@
 {
   "meta.title": "Technology: how the tools work and where they run",
-  "meta.description": "For IT and data protection: how our tools work, how data is handled, where they run and where to read the source. In development, shown with invented data.",
+  "meta.description": "For IT and data protection: how our tools work, how they handle data, where they run and where to read the source. In development; prototypes use invented data.",
   "hero.eyebrow": "For IT and data protection",
   "hero.title": "The technical details.",
   "hero.lede": "For the people who check where data sits and how the tools work. What you find here is in development, and the prototypes run on invented data. Open what you need.",
   "tech.tools.q": "How the tools work",
   "tech.tools.a": "Each tool does one job, works with what is already in use, and its source is public. The three examples show the range, from pages people read to a server that a large language model (LLM) calls.",
   "tech.tools.overview.k": "Overview tool",
-  "tech.tools.overview.v": "A prototype in three sections: one for parents, one for teaching staff and one for the school management. Each school switches on the modules it needs. It runs on invented data and is in German.",
+  "tech.tools.overview.v": "A prototype in three sections: one for parents, one for teaching staff and one for the school management. Each school switches on the functions it needs. It runs on invented data and is in German.",
   "tech.tools.overview.link": "Open the prototype",
   "tech.tools.apps.k": "Custom apps",
   "tech.tools.apps.v": "Apps built for one need and run by us, as a web app, an Android app or a Rust application. The example is Voice Room, a voice chat we built ourselves: all three versions connect to the same rooms, and each is released under its own version number, so you can tell which one you run.",
@@ -47,7 +47,7 @@
   "tech.conn.p2": "Open to contributors: connectors and workflow adapters built by API engineers with an educational approach are welcome.",
   "tech.conn.cta": "Contribute a connector",
   "source.q": "The source code",
-  "source.a": "What we build is public, so you can check it, run it yourself or ask someone else to look after it.",
+  "source.a": "The source of the platform and the tool collection is public under AGPL-3.0, so you can check it, run it yourself or ask someone else to look after it.",
   "source.platform": "Platform source (AGPL-3.0)",
   "source.tools": "Tools source (AGPL-3.0)"
 }
