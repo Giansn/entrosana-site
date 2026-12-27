@@ -31,7 +31,7 @@
   "deploy.chip": "en desarrollo",
   "deploy.hosted": "Alojado",
   "deploy.hosted.tag": "gestionado · residencia de datos en Suiza/UE",
-  "deploy.hosted.body": "Sus datos se guardan en infraestructura situada en Suiza/UE; esa es la promesa de residencia. El resto del servicio funciona con proveedores en Suiza y EE. UU., nombrados en nuestra política de privacidad. Qué modelo puede leer qué datos se acuerda con usted antes de conectar nada. Una vez conectado su sistema principal, no hay nada que mantener de su lado.",
+  "deploy.hosted.body": "Sus datos se guardan en infraestructura situada en Suiza/UE; esa es la promesa sobre la residencia de los datos. El resto del servicio funciona con proveedores en Suiza y EE. UU., nombrados en nuestra política de privacidad. Qué modelo puede leer qué datos se acuerda con usted antes de conectar nada. Una vez conectado su sistema principal, no hay nada que mantener de su lado.",
   "deploy.hosted.gist": "nada que mantener de su lado",
   "deploy.hybrid": "Híbrido",
   "deploy.hybrid.tag": "documentos en su sede · se sincronizan resultados estructurados",
