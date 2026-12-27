@@ -23,7 +23,7 @@
   --muted:     #B8BDC7;   /* was #8F95A1: 4.5:1 also where the ground glow lightens the page (UX pass 2026-12-01) */
   --line:      #454E60;
   --line-2:    #525C70;   /* new: live --line-2 */
-  --control:   #5A6273;   /* live --line-ui */
+  --control:   #7A8497;   /* was #5A6273 (live --line-ui): 2.1:1 around a form field; a control's edge needs 3:1 (WCAG 1.4.11), now 3.4:1 */
   --seal:      #2bd4e8;
   --seal-2:    #7FE7F3;   /* new: live --seal-2 */
   --seal-ink:  #071316;   /* live --btn-fg */
@@ -651,7 +651,7 @@ body:not([data-page="home"]) .band :is(.intro, .evidence li) { color: #c7cbd2; }
   min-height: 0;
   margin: 0;
   padding: .6em .7em;                            /* 8.256px 9.632px */
-  border: 1px solid var(--control);              /* live --line-ui: #5A6273 / light #7F979E */
+  border: 1px solid var(--control);              /* #7A8497 / light #7F979E: 3.4:1 and 3.1:1 against the ground */
   border-radius: 4px;                            /* live --radius token (not the 14px panel radius) */
   background: var(--surface-2);                  /* live --field-bg: #1F232B / light #FFFFFF */
   color: var(--ink);
@@ -699,7 +699,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .market__form .field select,
 .market__form .field textarea {
   padding: .6em .75em;                           /* 8.256px 10.32px */
-  border-color: var(--line);                     /* live: --line here, not --line-ui */
+  border-color: var(--control);                  /* was --line (as live): 2.8:1 light, 1.9:1 dark; a field's edge needs 3:1 (WCAG 1.4.11) */
   border-radius: 8px;
   font-family: var(--font-sans);
 }
