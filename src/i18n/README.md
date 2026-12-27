@@ -63,7 +63,9 @@ Then:
 1. German follows the house rules: ss, never the eszett, and the `form-check` tool before review.
 2. `node tools/i18n-check.mjs` fails on STALE keys, keys no longer in English, unmarked
    translations, and placeholders or markup that differ from the English.
-   `--strict` also fails on untranslated keys: use it before publishing a language.
+   `--strict` also fails on untranslated keys: use it before publishing a language. When a language
+   is published page by page (`onlyPages`), name the bundles of its pages, for example
+   `--lang de --strict ui,home,service,request-access,form,notfound`.
 3. `node tools/i18n-check.mjs --mark de [bundle]` records a reviewed translation by hand.
 
 ## Test builds

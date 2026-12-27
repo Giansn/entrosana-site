@@ -2,7 +2,9 @@
 // State of the German and Spanish texts against English.
 //
 //   node tools/i18n-check.mjs                 report every bundle and language
-//   node tools/i18n-check.mjs --strict        also fail on untranslated keys
+//   node tools/i18n-check.mjs --strict [b,b]  also fail on untranslated keys, in every bundle or
+//                                             in the ones named (a language published page by page:
+//                                             the bundles of its pages, see onlyPages in config.ts)
 //   node tools/i18n-check.mjs --lang de       one language only (with --strict: the
 //                                             gate before publishing German)
 //   node tools/i18n-check.mjs --mark de [b]   record that the German texts (of
@@ -56,7 +58,11 @@ if (args[0] === "--mark") {
   process.exit(0);
 }
 
-const strict = args.includes("--strict");
+const strictAt = args.indexOf("--strict");
+const strictIn = strictAt >= 0 && args[strictAt + 1] && !args[strictAt + 1].startsWith("--") ? args[strictAt + 1].split(",") : null;
+const unknown = (strictIn ?? []).filter((b) => !bundles.includes(b));
+if (unknown.length) { console.error(`--strict: no bundle named ${unknown.join(", ")}`); process.exit(2); }
+const strict = (b) => strictAt >= 0 && (!strictIn || strictIn.includes(b));
 const only = args.includes("--lang") ? args[args.indexOf("--lang") + 1] : null;
 if (only && !LANGS.includes(only)) { console.error(`--lang needs one of: ${LANGS.join(", ")}`); process.exit(2); }
 let failed = false;
@@ -68,7 +74,7 @@ for (const lang of LANGS.filter((l) => !only || l === only)) {
     const keys = Object.keys(en);
     const done = keys.filter((k) => k in tr);
     const problems = [];
-    for (const k of keys.filter((k) => !(k in tr))) if (strict) problems.push(`missing  ${k}`);
+    for (const k of keys.filter((k) => !(k in tr))) if (strict(b)) problems.push(`missing  ${k}`);
     for (const k of done) {
       if (!(k in marks)) problems.push(`unmarked ${k}  (translated, but never marked; run --mark ${lang} ${b})`);
       else if (marks[k] !== hash(en[k])) problems.push(`STALE    ${k}  (English changed since the translation)`);
