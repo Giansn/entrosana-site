@@ -38,7 +38,7 @@ Prüfen ohne zu schreiben: `python3 konsole/konsole.py --pruefen`.
 ## Build-time settings
 | Variable | Effect |
 |---|---|
-| `ASTRO_BASE` | Serve from a sub-path (the Pages workflow sets it from `actions/configure-pages`) |
+| `ASTRO_BASE` | Serve from a sub-path, for a preview |
 | `PUBLIC_CONTACT_ENDPOINT` | Where forms POST JSON (`name, org, email, interest, msg`). Unset: `/api/contact` on the same host, which the web server passes to the Hub's API (it mails info@ and stores nothing; the rule is written by `~/entrosana-metanet/build-htaccess.mjs`). Set to an empty value, or built under a base path: forms open the visitor's mail app with the message filled in |
 | `ASTRO_NOINDEX=1` | Adds `noindex` (sub-path builds get it automatically) |
 
@@ -55,7 +55,6 @@ node server.mjs # serve dist/ as in production, http://127.0.0.1:4321
 | Address | How |
 |---|---|
 | `https://entrosana.com` | WordPress on e14 until the cutover in [`deploy/DEPLOY.md`](deploy/DEPLOY.md); afterwards this site, `server.mjs` on `127.0.0.1:4321`, behind the Cloudflare tunnel |
-| `https://giansn.github.io/entrosana-site/` | GitHub Pages preview copy, built on every push to `master` (sub-path, `noindex`) |
 | `https://e14-1.tailff64b5.ts.net/` | Tailscale Funnel to the same `127.0.0.1:4321` |
 
 On e14 the site runs as `entrosana-site.service` (copy in [`deploy/`](deploy/entrosana-site.service)). `pnpm deploy` builds and restarts it; logs go to `~/.sygnif/logs/entrosana-site.log`.

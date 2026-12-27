@@ -12,8 +12,7 @@
     "build:languages": "I18N_LOCALES=en,de,es astro build --outDir dist-languages",
     "build:pseudo": "I18N_LOCALES=en,de I18N_PSEUDO=de astro build --outDir dist-pseudo",
     "serve": "node server.mjs",
-    "deploy": "astro build && systemctl --user restart entrosana-site",
-    "deploy:pages": "astro build && echo 'push to master to publish the GitHub Pages preview copy (not entrosana.com)'"
+    "deploy": "astro build && systemctl --user restart entrosana-site"
   },
   "dependencies": {
     "@astrojs/preact": "^4.1.3",

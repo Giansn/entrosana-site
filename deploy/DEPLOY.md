@@ -50,4 +50,3 @@ Point the two ingress rules back at `http://127.0.0.1:8090` and restart the tunn
 
 - The LAN edge (`entrosana-edge`, Caddy) is gone from this repository. It was bound to 192.168.105.119, an address e14 no longer has, and was crash-looping. If its unit still exists on e14: `systemctl --user disable --now entrosana-edge.service`.
 - The Tailscale Funnel root keeps pointing at `127.0.0.1:4321` and so shows the same site.
-- GitHub Pages builds every push to `master` under `giansn.github.io/entrosana-site/`, with the base path and `noindex`, as a preview copy.
