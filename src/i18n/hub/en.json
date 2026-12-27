@@ -55,7 +55,7 @@
   "open.access.k": "Accessible by everyone",
   "open.access.v": "Open to everyone, and anyone can contribute. No geographic restrictions. The platform is in English for now; we work in English, German and Spanish, and other languages can be requested.",
   "open.data.k": "Your data",
-  "open.data.v_html": "Your data is stored by entrosana in Switzerland; if you host the platform yourself, it stays on your own server. Details are on the <a href=\"{privacy}\">privacy page</a>.",
+  "open.data.v_html": "Your data is stored by entrosana in Switzerland, with an encrypted backup in the USA; if you host the platform yourself, it stays on your own server. Details are on the <a href=\"{privacy}\">privacy page</a>.",
   "open.cloud.k": "One shared cloud",
   "open.cloud.v": "Contributions share one cloud that entrosana pays for: no per-partner cost negotiations, and no infrastructure bills passed on to schools or learners.",
   "more.partners.q": "Partnerships: for foundations and research",
