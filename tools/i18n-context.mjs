@@ -81,7 +81,7 @@ export const rules = [
 // [pattern on the English text, note]
 export const wording = [
   [/\bconsulting\b/i, "Term «consulting»: its own offer, advice on how an organisation communicates, how its work flows and how it is structured. Not a pilot and not the first step of one. One word for it everywhere."],
-  [/\bpilots?\b/i, "Term «pilot»: an experimental service tailored to one customer and tried for a set time. A pilot can result from a consulting; it is not the same thing. One word for it everywhere."],
+  [/\bpilots?\b/i, "Term «pilot»: an experimental service tailored to one customer and tried for a set time. A pilot can come out of consulting; it is not the same thing. One word for it everywhere."],
   [/\bplatform\b/i, "Term «platform»: entrosana.app. One word for it everywhere; never «the app» or «the Hub»."],
   [/\bmodules?\b/i, "Term «module»: a learning module (a lesson package). One word for it everywhere."],
   [/\bLLMs?\b|\blanguage models?\b/i, "Term «LLM»: say LLM or large language model (German «LLM» or «grosses Sprachmodell»), never «AI» or «KI». Spell it out where the English does."],
