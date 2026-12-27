@@ -13,7 +13,7 @@
   "avail.for": "social · 9 slides + 2-page worksheet · English and German",
   "avail.body": "A session about the values we hold and how they relate to the roles we take through the day. Run it with your class or at your kitchen table. Adapt it, develop it, and give feedback if you like. Slides, worksheet and the full description are on the platform.",
   "avail.open": "Open the module",
-  "avail.note": "This module is still in development. You can try it now and adapt it, your feedback shapes it.",
+  "avail.note": "This module is still in development. You can try it now and adapt it; your feedback shapes it.",
   "areas.eyebrow": "Module areas",
   "areas.title": "Three areas to choose from.",
   "areas.intro": "Every module is hands-on. You choose the area, and we fit it to the age and size of your group.",
@@ -44,10 +44,10 @@
   "more.propose.a": "Educators, practitioners and parents can propose a module: an idea that wants to be shared. A person reviews it on the platform, and admitted modules join the catalogue of openly available modules. We pair the proposal with concrete needs where there are any, and help with the development.",
   "more.propose.link": "Propose it on the platform",
   "more.curriculum.q": "Curriculum: Lehrplan 21",
-  "more.curriculum.a_html": "References are checked, not trusted. The Swiss education plan (Lehrplan 21) is the common ground, and the platform's <a href=\"{lp21}\">Lehrplan 21 tool</a> resolves a competence code to its exact wording.",
+  "more.curriculum.a_html": "References are checked, not trusted. The curriculum of German-speaking Switzerland (Lehrplan 21) is the common ground, and the platform's <a href=\"{lp21}\">Lehrplan 21 tool</a> resolves a competence code to its exact wording.",
   "more.contributors.q": "Who builds the modules",
   "more.contributors.a": "Social workers, nature pedagogues and engineers who teach or feel the drive to share. Modules in the catalogue are published under AGPL-3.0; anyone may use and adapt them.",
   "more.transparency.q": "What parents and teachers can see",
-  "more.transparency.a": "The plan, the materials and the process stay visible to parents and teachers. The platform stays in the background and keeps plans, materials and the record transparent for learners, parents and teachers.",
+  "more.transparency.a": "The plan, the materials and the process stay visible to parents and teachers. The platform stays in the background and keeps plans and materials open to learners, parents and teachers.",
   "more.open": "Open the platform →"
 }
