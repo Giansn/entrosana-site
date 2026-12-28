@@ -8,7 +8,7 @@ The website of [entrosana](https://entrosana.com): adaptive learning modules and
 - **Astro 5** (static MPA): real routes, static HTML by default
 - **Preact islands** only for the interactive parts: header, menu and theme (`client:load`), the record illustration (`client:visible`), the forms (`client:idle` / `client:visible`). Everything else ships no JS.
 - Hand-written CSS design system (`src/styles/global.css`), no Tailwind
-- Self-hosted fonts: **Carlito** (metric twin of Calibri) for text, **Inconsolata** for labels and the wordmark. No third-party font calls.
+- Self-hosted fonts: **Carlito** (metric twin of Calibri) for text, **Inconsolata** for labels and the wordmark. No third-party font calls. The licence texts of the fonts and of the code by others are in `public/licences.txt`, delivered as `/licences.txt`.
 - `server.mjs`: production server (sirv) with the canonical host, redirects, security headers and the 404 page
 
 ## Design
