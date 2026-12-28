@@ -65,7 +65,7 @@
   "short.status.modules.chip": "online und vor Ort",
   "short.status.office": "Arbeitsabläufe im Backoffice",
   "short.status.office.chip": "in Entwicklung",
-  "short.data.q": "Wo sind meine Daten?",
+  "short.data.q": "Wo liegen die Daten?",
   "short.data.a": "Was die Plattform speichert, liegt in der Schweiz. Eine verschlüsselte Sicherung liegt in den USA, bei einem Anbieter, der sie nicht lesen kann. Die Auslieferung läuft über Cloudflare (USA). Mail an uns kann zu weiteren Anbietern gelangen, auch in den USA; die Datenschutzerklärung nennt jeden Anbieter, der Daten verarbeitet. Die Werkzeuge fürs Backoffice werden noch gebaut. Laufen sie in euren Räumen, sind sie darauf ausgelegt, dass eure Dokumente, etwa Rechnungen und Verträge, dort bleiben; welche Ergebnisse das Haus verlassen und welche Felder sie enthalten, vereinbaren wir vorher mit euch, denn auch sie können Personendaten enthalten. Hosten wir die Werkzeuge für euch, legen wir vorher mit euch fest, welcher Anbieter welche Daten lesen darf.",
   "short.data.privacy": "Datenschutzerklärung lesen",
   "short.contribute.q": "Kann ich etwas beitragen?",
