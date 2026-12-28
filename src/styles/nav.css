@@ -4,6 +4,7 @@
 
 /* the floating pill = header.nav itself */
 .nav {
+  --nav-h: 60px;     /* the bar's height; the line under the current page takes its place from it */
   --nav-ctl: 40px;   /* one height for the controls in the bar: language, theme switch, button */
   position: sticky;
   top: .8rem;
@@ -25,7 +26,7 @@
   align-items: center;
   gap: var(--nav-gap);
   width: 100%;
-  height: 60px;
+  height: var(--nav-h);
   padding: .6rem 1.5rem;
 }
 /* wide bar: the button sits as far from the bar's end as from its top and bottom, (60 - 40) / 2 */
@@ -34,8 +35,8 @@
 }
 /* short screens: the sticky pill takes less of the height (owner 2026-12-01: fit the screen); after the 60px rule so it wins */
 @media (max-height: 720px) and (min-width: 821px) {
-  .nav { --nav-ctl: 36px; top: .5rem; margin-top: .5rem; }
-  .nav .nav__bar { height: 52px; padding-right: 8px; }   /* (52 - 36) / 2 */
+  .nav { --nav-h: 52px; --nav-ctl: 36px; top: .5rem; margin-top: .5rem; }
+  .nav .nav__bar { padding-right: 8px; }   /* (52 - 36) / 2 */
 }
 
 /* brand lockup: spiral + one-colour wordmark */
@@ -56,14 +57,16 @@
   color: var(--seal);
 }
 
-/* the tapering accent line: active tab, and on home under the wordmark */
+/* the tapering accent line: active tab, and on home under the wordmark. It stands on the lower edge of the bar,
+   border included, at every height: the word and the links are centred in the bar, so the edge is half the
+   difference of the two heights away */
 .nav__link[aria-current="page"]::after,
 .brand[aria-current="page"] .brand__word::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -6px;
+  bottom: calc((100% - var(--nav-h)) / 2 - 1px);
   height: 2px;
   pointer-events: none;
   background: linear-gradient(90deg, transparent,
@@ -72,7 +75,6 @@
   filter: drop-shadow(0 0 4px color-mix(in srgb, var(--seal) 55%, transparent));
 }
 .brand[aria-current="page"] .brand__word { position: relative; }
-.brand[aria-current="page"] .brand__word::after { bottom: -20px; }
 
 /* primary links */
 .nav__menu { display: block; }
@@ -84,7 +86,6 @@
   align-items: center;
   padding-block: .95rem;   /* hit area >= 44px ... */
   margin-block: -.95rem;   /* ... without changing the bar */
-  border-bottom: 1.5px solid transparent;
   font-family: var(--font-mono);
   font-size: .92rem;
   font-weight: 400;
@@ -223,7 +224,6 @@
     margin-block: 0;          /* live overlaps the rows' hit areas; keep 44px+ targets */
     padding: .8rem .3rem;
     font-size: var(--step-0);
-    border-bottom: 0;
   }
   .nav__menu .nav__link[aria-current="page"] { padding-left: 1.1rem; }
   .nav__menu .nav__link[aria-current="page"]::after {
@@ -509,7 +509,6 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
     margin-block: 0;
     padding: .8rem .3rem;
     font-size: var(--step-0);
-    border-bottom: 0;
   }
   .nav:has(.nav__langs) .nav__menu .nav__link[aria-current="page"] { padding-left: 1.1rem; }
   .nav:has(.nav__langs) .nav__menu .nav__link[aria-current="page"]::after {

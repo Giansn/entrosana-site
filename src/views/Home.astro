@@ -241,7 +241,8 @@ const trust = [
   /* the three doors start on the first screen of a laptop */
   .hero + :global(.section) { padding-top: min(clamp(2.25rem, 4vw, 3.5rem), max(1.75rem, 5vh)); }
   .hero__top { display: contents; }   /* only a box on phones (S10) */
-  .hero__copy > .hero__facts, .hero__top > :not(.hero__h) { max-width: 46rem; }
+  .hero__copy > .hero__facts { max-width: 46rem; }
+  .hero__top > :not(.hero__h) { max-width: none; }   /* one sentence per line: the longest one is 925px wide in German, 740px in English */
   .hero__copy > .actions { max-width: none; }   /* the four links stay on one line where the width allows */
 
   /* hero headline: the owner's three-line tagline, one sentence per line, regular weight (owner 2026-12-01) */
@@ -257,7 +258,11 @@ const trust = [
   .hero__h span { display: block; }
   .hero__h span + span { margin-top: .3em; }
   @media (min-width: 1000px) {
-    .hero__h { font-size: min(clamp(2rem, .9rem + 2.6vw, 3.6rem), max(2rem, 6.4vh)); line-height: 1.08; margin: 0 0 min(2rem, max(1.25rem, 4vh)); }
+    .hero__h { font-size: min(clamp(2rem, .9rem + 2.6vw, var(--hero-h, 3.6rem)), max(2rem, 6.4vh)); line-height: 1.08; margin: 0 0 min(2rem, max(1.25rem, 4vh)); }
+    /* German and Spanish lines are longer (the second heading line 21.9em, English 18.7em; the longest sentence 44.4em,
+       English 35.5em): 3.2rem is the most the 1140px column holds, and near 1000px both keep some room for a scrollbar */
+    :global(html:not([lang="en"])) .hero__h { --hero-h: min(3.2rem, 3.8vw); }
+    :global(html:not([lang="en"])) .hero__top > .lede { font-size: min(clamp(1.1rem, 1.02rem + .4vw, 1.3rem), 1.9vw); }
   }
 
   .hero__top > .lede { margin: 0 0 1rem; white-space: pre-line; }   /* owner 2026-12-02: one sentence per line */
@@ -265,6 +270,14 @@ const trust = [
     .hero__top > .lede { margin: 0; font-size: clamp(1.1rem, 1.02rem + .4vw, 1.3rem); line-height: 1.55; }   /* UX pass: the sentence that says what entrosana is reads at 20px */
   }
   .hero .actions { margin-top: min(1.9rem, max(1.1rem, 3vh)); }
+
+  /* short laptop screens (owner 2026-12-28, «every page has to fit the screen»): below 720px of height the space above
+     gives way first, then the gaps, so that from 600px on everything down to the four facts is on the first screen */
+  @media (min-width: 1000px) and (max-height: 720px) {
+    .hero { padding-top: max(1.5rem, 26vh - 8.2rem); }
+    .hero__top > .eyebrow { margin-bottom: 1rem; }
+    .hero__copy > .hero__facts { margin-top: .5rem; }
+  }
 
   /* phone (owner 2026-12-02, S10): the tagline and the lede fill the first screen with more air;
      links and facts follow on scroll */
