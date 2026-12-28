@@ -27,7 +27,7 @@ export default defineConfig({
   // Routes from the June 2026 version of this site, kept as redirects so old
   // links land on the page that now carries their content.
   redirects: {
-    '/tools': `${B}/service/`,
+    '/tools': `${B}/technology/#tools`,
     '/learn': `${B}/modules/`,
     '/hosted': `${B}/technology/#deploy`,
     '/hybrid': `${B}/technology/#deploy`,
