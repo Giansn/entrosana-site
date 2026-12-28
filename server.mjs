@@ -1,5 +1,5 @@
-// Production server for the built site (dist/): entrosana.com on e14, behind the
-// Cloudflare tunnel, next to entrosana.app.
+// Server for the built site (dist/), for trying it out on your own machine. The live
+// site is served by nginx.
 //
 // sirv serves dist/ (gzip/brotli negotiation, ETags, ranges; Astro's /_astro/ files
 // are content-hashed and cached for a year). Around it, what WordPress did for

@@ -1,5 +1,7 @@
 # Putting this site on entrosana.com
 
+> **History.** This describes the move away from WordPress. The site is not released this way any more.
+
 Until the cutover, entrosana.com is WordPress (Docker on e14, `127.0.0.1:8090`). This site replaces it behind the **same Cloudflare tunnel**. Nothing changes in DNS: both zones are on Cloudflare, and the tunnel already carries entrosana.com. entrosana.app is untouched, apart from the short tunnel restart.
 
 ## Before the cutover

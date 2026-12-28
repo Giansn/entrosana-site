@@ -5,7 +5,7 @@ import preact from '@astrojs/preact';
 const B = (process.env.ASTRO_BASE || '').replace(/\/$/, '');
 
 // Canonical domain is entrosana.com. `site` feeds canonical URLs and OG tags and
-// stays fixed, so every copy of the build (e14 preview, GitHub Pages backup)
+// stays fixed, so every copy of the build (a preview, a backup)
 // points search engines at the one canonical origin.
 //
 // ASTRO_BASE serves the build from a sub-path. The Pages workflow passes the
@@ -34,11 +34,5 @@ export default defineConfig({
     '/on-premises': `${B}/technology/#deploy`,
     // The platform was called «the Hub» until December 2026.
     '/hub': `${B}/app/`,
-  },
-  // The preview server sits behind a Tailscale Funnel; allow its public host
-  // (Vite blocks unknown Host headers by default as anti-DNS-rebinding).
-  vite: {
-    preview: { allowedHosts: ['e14-1.tailff64b5.ts.net'] },
-    server: { allowedHosts: ['e14-1.tailff64b5.ts.net'] },
   },
 });
