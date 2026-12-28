@@ -8,11 +8,11 @@
   "stack.hub.v": "ein Konto · eine Lizenz · offen unter AGPL‑3.0",
   "stack.record": "Versiegelte Aufzeichnung",
   "stack.record.v": "die Prüfspur unter allem",
-  "layers.zoneLocal": "Hardware vor Ort oder Ihre eigene",
+  "layers.zoneLocal": "Hardware vor Ort oder eure eigene",
   "layers.records": "Heikle Unterlagen",
   "layers.records.v": "Rechnungen · Verträge · Personen",
   "layers.local": "Lokales Modell",
-  "layers.local.v": "vor Ort oder Ihre Hardware",
+  "layers.local.v": "vor Ort oder eure Hardware",
   "layers.stop": "nicht an ein Online-Modell weitergegeben",
   "layers.stays": "bleiben auf dieser Hardware",
   "layers.mayGo": "dürfen nach aussen",
@@ -21,7 +21,7 @@
   "layers.zoneOnline": "Online-Modell",
   "layers.online": "Online-Modell",
   "layers.online.v": "optional",
-  "layers.caption": "Im Hybrid- und im On-Premises-Betrieb ist alles, was heikle Unterlagen verarbeitet, darauf ausgelegt, nur ein Modell zu nutzen, das vor Ort oder auf Ihrer eigenen Hardware läuft. Nur Daten, die nicht heikel sind, dürfen an ein Online-Modell gehen. In Entwicklung.",
+  "layers.caption": "Im Hybrid- und im On-Premises-Betrieb ist alles, was heikle Unterlagen verarbeitet, darauf ausgelegt, nur ein Modell zu nutzen, das vor Ort oder auf eurer eigenen Hardware läuft. Nur Daten, die nicht heikel sind, dürfen an ein Online-Modell gehen. In Entwicklung.",
   "table.caption": "Wo Dokumente, Modell und Ergebnisse in jeder Betriebsart liegen",
   "table.tier": "Betriebsart",
   "table.docs": "Dokumente",
@@ -36,7 +36,7 @@
   "table.hybrid.model": "vor Ort",
   "table.hybrid.storage": "Schweiz/EU",
   "table.onprem": "On-Premises",
-  "table.onprem.docs": "Ihre Hardware",
-  "table.onprem.model": "Ihre Hardware",
-  "table.onprem.storage": "Ihre Hardware"
+  "table.onprem.docs": "eure Hardware",
+  "table.onprem.model": "eure Hardware",
+  "table.onprem.storage": "eure Hardware"
 }

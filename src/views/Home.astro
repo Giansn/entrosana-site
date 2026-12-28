@@ -259,9 +259,11 @@ const trust = [
   .hero__h span + span { margin-top: .3em; }
   @media (min-width: 1000px) {
     .hero__h { font-size: min(clamp(2rem, .9rem + 2.6vw, var(--hero-h, 3.6rem)), max(2rem, 6.4vh)); line-height: 1.08; margin: 0 0 min(2rem, max(1.25rem, 4vh)); }
-    /* German and Spanish lines are longer (the second heading line 21.9em, English 18.7em; the longest sentence 44.4em,
-       English 35.5em): 3.2rem is the most the 1140px column holds, and near 1000px both keep some room for a scrollbar */
-    :global(html:not([lang="en"])) .hero__h { --hero-h: min(3.2rem, 3.8vw); }
+    /* German and Spanish lines are longer (the second heading line 22.9em and 21.9em, English 18.7em; the longest sentence
+       44.4em, English 35.5em): 3rem and 3.2rem are the most the 1140px column holds, and near 1000px both keep some room
+       for a scrollbar */
+    :global(html[lang="de"]) .hero__h { --hero-h: min(3rem, 3.7vw); }
+    :global(html[lang="es"]) .hero__h { --hero-h: min(3.2rem, 3.8vw); }
     :global(html:not([lang="en"])) .hero__top > .lede { font-size: min(clamp(1.1rem, 1.02rem + .4vw, 1.3rem), 1.9vw); }
   }
 

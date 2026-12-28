@@ -101,7 +101,7 @@ Then:
 | `<link hreflang>`, sitemap `xhtml:link` | `de` | `es` | Google accepts only ISO 639-1 + ISO 3166-1 alpha-2; it names `es-419` as unsupported |
 | dates and numbers (`intlLocales`) | `de-CH` (1’234.5) | `es-419` (1,234.5; 35%) | Latin American Spanish, not European |
 | `og:locale` (`ogLocales`) | `de_CH` | none | `es_419` is not `language_TERRITORY`; `es_LA` is Facebook-only and LA is Laos |
-| address form | «Sie» («Ihr Konto») | «usted» («su cuenta»), no «vosotros» | text only, no switch; term choices per language: glossary `~/entrosana-i18n/GLOSSARY.md` (outside this repo) |
+| address form | «du» («dein Konto»); «ihr» where a school, an organisation or a family is meant as a whole (offers, price, hosting), one form within a section; «Sie» on the legal pages; the plural instead of double forms («Beitragende», «Ingenieure») | «usted» («su cuenta»), no «vosotros» | text only, no switch; term choices per language: glossary `~/entrosana-i18n/GLOSSARY.md` (outside this repo) |
 
 ## Binding wording
 

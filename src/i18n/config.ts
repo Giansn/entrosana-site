@@ -4,10 +4,12 @@
 // Every switch about languages is one line in this file (see
 // src/i18n/README.md, "Switches"). Nothing else needs to change to publish.
 //
-// Owner decisions 2026-12-01: German addresses the reader with «Sie» (both
-// sites, mails included), Spanish with «usted», and Spanish is Latin American
-// (es-419), not European. The address form is a matter of the text alone; no
-// code switch depends on it.
+// Owner decisions: German addresses the reader with «du» (both sites, mails
+// included; 2026-12-28, before that «Sie»), and with «ihr» where a school, an
+// organisation or a family is meant as a whole; the legal pages keep «Sie».
+// Spanish uses «usted» and is Latin American (es-419), not European
+// (2026-12-01). The address form is a matter of the text alone; no code switch
+// depends on it.
 
 import { countryHint, homeRedirect } from "./country";
 
