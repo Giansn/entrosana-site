@@ -1,10 +1,11 @@
 Fonts and code by others that entrosana.com sends to your browser, each with its licence.
+This list covers the pages, not the fonts inside PDF files.
 
 1. Carlito, the font for text
 2. Inconsolata, the font for labels and the wordmark
 3. Preact, code for the menu and the forms
 4. Preact Signals, code used together with Preact
-5. Astro, code that starts the menu and the forms
+5. Astro, code that starts the menu and the forms and loads the next page ahead
 6. Vite, a small piece of code that loads other code when it is needed
 
 
@@ -264,7 +265,7 @@ SOFTWARE.
 
 
 ========================================================================
-5. Astro, code that starts the menu and the forms
+5. Astro, code that starts the menu and the forms and loads the next page ahead
 astro 5.18.2 and @astrojs/preact 4.1.3
 ========================================================================
 
