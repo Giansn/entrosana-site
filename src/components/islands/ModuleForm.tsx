@@ -40,7 +40,9 @@ export default function ModuleForm({ mail, privacy, submit, text, mtext, options
 
   useEffect(() => {
     const k = new URLSearchParams(location.search).get("kind");
-    if (k === "proposal" || location.hash === "#propose") setKind("proposal");
+    // «Back»: the browser has already marked the earlier choice again
+    const marked = form.current?.querySelector<HTMLInputElement>("[name=kind]:checked")?.value;
+    if (k === "proposal" || location.hash === "#propose" || marked === "proposal") setKind("proposal");
   }, []);
 
   const onSubmit = async (e: Event) => {
@@ -74,56 +76,56 @@ export default function ModuleForm({ mail, privacy, submit, text, mtext, options
           </label>
         </div>
       </fieldset>
-      {kind === "proposal" ? (
+      {kind === "proposal" && (
         <div class="form__hub">
           <p>{mtext.hubText}</p>
           <div class="form__foot">
             <a class="btn" href={submit}>{mtext.hubCta}</a>
           </div>
         </div>
-      ) : (
-        <>
-          <div class="form__row">
-            <label class="field">
-              <span>{text.name}</span>
-              <input name="name" type="text" autocomplete="name" required />
-            </label>
-            <label class="field">
-              <span>{text.email}</span>
-              <input name="email" type="email" autocomplete="email" required />
-            </label>
-          </div>
-          <div class="form__row">
-            <label class="field">
-              <span>{mtext.youAre}</span>
-              <select name="org" required>
-                <option value="" disabled selected>{text.choose}</option>
-                {options.org.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-              </select>
-            </label>
-            <label class="field">
-              <span>{mtext.area}</span>
-              <select name="area" required>
-                <option value="" disabled selected>{text.choose}</option>
-                {options.area.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-              </select>
-            </label>
-          </div>
-          <label class="field">
-            <span>{mtext.details}</span>
-            <span class="hint">{mtext.detailsHint}</span>
-            <textarea name="msg" rows={5} required />
-          </label>
-          <div class="vh" aria-hidden="true">
-            <label>{`${text.website} `}<input name="website" type="text" tabIndex={-1} autocomplete="off" /></label>
-          </div>
-          <div class="form__foot">
-            <button class="btn" type="submit" disabled={busy}>{text.send}</button>
-            <StatusLine status={status} />
-          </div>
-          <MailNote before={mtext.storageNote} mail={mail} text={text} privacy={privacy} />
-        </>
       )}
+      {/* While «Propose» is chosen these fields stay in the page, hidden: what was typed is still there on the way back. */}
+      <div class="form__request" hidden={kind === "proposal"}>
+        <div class="form__row">
+          <label class="field">
+            <span>{text.name}</span>
+            <input name="name" type="text" autocomplete="name" required />
+          </label>
+          <label class="field">
+            <span>{text.email}</span>
+            <input name="email" type="email" autocomplete="email" required />
+          </label>
+        </div>
+        <div class="form__row">
+          <label class="field">
+            <span>{mtext.youAre}</span>
+            <select name="org" required>
+              <option value="" disabled selected>{text.choose}</option>
+              {options.org.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+            </select>
+          </label>
+          <label class="field">
+            <span>{mtext.area}</span>
+            <select name="area" required>
+              <option value="" disabled selected>{text.choose}</option>
+              {options.area.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>{mtext.details}</span>
+          <span class="hint">{mtext.detailsHint}</span>
+          <textarea name="msg" rows={5} required />
+        </label>
+        <div class="vh" aria-hidden="true">
+          <label>{`${text.website} `}<input name="website" type="text" tabIndex={-1} autocomplete="off" /></label>
+        </div>
+        <div class="form__foot">
+          <button class="btn" type="submit" disabled={busy || kind === "proposal"}>{text.send}</button>
+          <StatusLine status={status} />
+        </div>
+      </div>
+      {kind === "request" && <MailNote before={mtext.storageNote} mail={mail} text={text} privacy={privacy} />}
     </form>
   );
 }

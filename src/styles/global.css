@@ -631,6 +631,7 @@ body:not([data-page="home"]) .band :is(.intro, .evidence li) { color: #c7cbd2; }
 /* ── forms (live site.css .form + blocks-bridge #6: request-access) ──────── */
 .form { display: grid; gap: 1rem; max-width: 560px; }
 .form__row { display: contents; }                /* live: one column, no paired fields */
+.form__request:not([hidden]) { display: contents; }   /* module form: these fields sit in the form's own grid */
 .field {
   display: grid;
   gap: .35rem;                                   /* 5.6px */
