@@ -15,6 +15,7 @@
 // " [de]" after the topic, which puts it in the subject line without a change
 // to the Hub's API. An English form sends exactly what it sent before.
 import { MAIL } from "./site";
+import { mailOpens } from "./unsent";
 
 /** Status texts, in the page's language (src/i18n/form, resolved with the English fallback). */
 export interface SendText {
@@ -64,6 +65,7 @@ export async function send(m: Message, x: SendText): Promise<{ status: Status; s
   const mailto = `mailto:${MAIL}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
 
   if (!ENDPOINT) {
+    mailOpens();
     location.href = mailto;
     return {
       sent: false,

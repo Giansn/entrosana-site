@@ -97,7 +97,8 @@ const areas = (["social", "nature", "technical"] as const)
         </ol>
       </div>
       <div class="card market__form">
-        <ModuleForm client:visible mail={MAIL} privacy={`${href(localePath(lang, "/privacy/"))}#mail`} submit={app(ext.submit)} text={resolved(form, lang)} mtext={resolved(moduleForm, lang)} options={moduleOptions} lang={lang === "en" ? undefined : lang} />
+        {/* idle, not visible: after «Back» the typed text is there before the form is in view, and the language links ask about it (lib/unsent.ts) */}
+        <ModuleForm client:idle mail={MAIL} privacy={`${href(localePath(lang, "/privacy/"))}#mail`} submit={app(ext.submit)} text={resolved(form, lang)} mtext={resolved(moduleForm, lang)} options={moduleOptions} lang={lang === "en" ? undefined : lang} />
       </div>
     </div>
   </section>

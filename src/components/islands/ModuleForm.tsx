@@ -1,5 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import { idle, send, type Status } from "../../lib/contact";
+import { useUnsent } from "../../lib/unsent";
 import MailNote from "./MailNote";
 import StatusLine from "./StatusLine";
 import type formEn from "../../i18n/form/en.json";
@@ -35,6 +36,7 @@ export default function ModuleForm({ mail, privacy, submit, text, mtext, options
   const [kind, setKind] = useState<Kind>("request");
   const [status, setStatus] = useState<Status>(idle);
   const [busy, setBusy] = useState(false);
+  const form = useUnsent(text.unsent);
 
   useEffect(() => {
     const k = new URLSearchParams(location.search).get("kind");
@@ -60,7 +62,7 @@ export default function ModuleForm({ mail, privacy, submit, text, mtext, options
   };
 
   return (
-    <form class="form" id="module-form" action={`mailto:${mail}`} method="post" encType="text/plain" onSubmit={onSubmit}>
+    <form class="form" id="module-form" ref={form} action={`mailto:${mail}`} method="post" encType="text/plain" onSubmit={onSubmit}>
       <fieldset class="field">
         <legend>{mtext.want}</legend>
         <div class="choice">

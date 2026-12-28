@@ -21,6 +21,7 @@
   "failed": "Das Senden hat nicht funktioniert.",
   "stillHere": "Ihr Text ist noch da: ",
   "fromMailApp": "Senden Sie ihn aus Ihrem Mailprogramm",
+  "unsent": "Das Formular ist noch nicht gesendet. In der anderen Sprache ist es leer. Trotzdem die Sprache wechseln?",
   "interest.accounting": "Backoffice: Buchhaltung",
   "interest.hr": "Backoffice: Personal und Löhne",
   "interest.consulting": "Backoffice: Organisationsberatung",

@@ -16,6 +16,7 @@ Nothing of this shows while only English is published (`config.ts`, `PUBLISHED`)
 Every entry is a real link to the same page in that language (`/de/modules/`), so nothing has to be
 stored. Each name is marked in its own language (`lang`), the link carries `hreflang`, the language
 being read carries `aria-current="true"` plus a tick and the accent colour. Targets are 44 px high.
+While a form on the page holds text that was not sent, the link asks first (`lib/unsent.ts`).
 
 ## When a page is not translated
 

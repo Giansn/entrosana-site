@@ -21,6 +21,7 @@
   "failed": "No se pudo enviar.",
   "stillHere": "Su texto sigue aquí: ",
   "fromMailApp": "envíelo desde su programa de correo",
+  "unsent": "Este formulario todavía no se ha enviado. En el otro idioma estará vacío. ¿Cambiar de idioma de todos modos?",
   "interest.accounting": "Administración: contabilidad",
   "interest.hr": "Administración: personal y salarios",
   "interest.consulting": "Administración: consultoría",

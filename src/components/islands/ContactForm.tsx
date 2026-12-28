@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { idle, send, type Status } from "../../lib/contact";
+import { useUnsent } from "../../lib/unsent";
 import MailNote from "./MailNote";
 import StatusLine from "./StatusLine";
 
@@ -26,6 +27,7 @@ export default function ContactForm({ interests, mail, privacy, text, lang }: Pr
   const [status, setStatus] = useState<Status>(idle);
   const [busy, setBusy] = useState(false);
   const select = useRef<HTMLSelectElement>(null);
+  const form = useUnsent(text.unsent);
 
   useEffect(() => {
     const want = new URLSearchParams(location.search).get("interest");
@@ -52,7 +54,7 @@ export default function ContactForm({ interests, mail, privacy, text, lang }: Pr
   };
 
   return (
-    <form class="form" action={`mailto:${mail}`} method="post" encType="text/plain" onSubmit={onSubmit}>
+    <form class="form" ref={form} action={`mailto:${mail}`} method="post" encType="text/plain" onSubmit={onSubmit}>
       <div class="form__row">
         <label class="field">
           <span>{text.name}</span>

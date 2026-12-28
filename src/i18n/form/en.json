@@ -21,6 +21,7 @@
   "failed": "Sending did not work.",
   "stillHere": "Your text is still here: ",
   "fromMailApp": "send it from your mail app",
+  "unsent": "This form has not been sent yet. In the other language it starts empty. Change the language anyway?",
   "interest.accounting": "Back office: accounting",
   "interest.hr": "Back office: HR and payroll",
   "interest.consulting": "Back office: consulting",
