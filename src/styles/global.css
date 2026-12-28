@@ -213,6 +213,8 @@ body:not([data-page="home"]) .band :is(.intro, .evidence li) { color: #c7cbd2; }
 .hero::before {
   content: ""; position: absolute; inset: -30% -18% auto -18%; height: 150%;
   background: radial-gradient(60% 60% at 32% 26%, var(--glow), transparent 80%);
+  /* the first screen cuts the glow off at its upper edge, a fifth down: it fades in from there, so that no step shows */
+  mask-image: linear-gradient(transparent 20%, #000 calc(20% + 9rem));
   pointer-events: none;
 }
 .hero > .wrap { position: relative; }

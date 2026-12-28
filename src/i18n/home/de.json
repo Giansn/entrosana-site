@@ -72,8 +72,8 @@
   "short.contribute.a": "Ja. Du unterrichtest, baust etwas oder hast eine Idee? Auf der Plattform kannst du ein Modul vorschlagen oder bei einem Projekt mitmachen. Du kannst ohne Konto beginnen; wenn du den Bestätigungslink eines Vorschlags öffnest, wird eines angelegt.",
   "short.contribute.open": "Plattform öffnen",
   "next.eyebrow": "Als Nächstes",
-  "next.title": "Sag uns, was du brauchst.",
-  "next.body_html": "Ein paar Zeilen genügen. Du kannst auch an <a href=\"mailto:{mail}\">{mail}</a> schreiben.",
+  "next.title": "Sagt uns, was ihr braucht.",
+  "next.body_html": "Ein paar Zeilen genügen. Ihr könnt auch an <a href=\"mailto:{mail}\">{mail}</a> schreiben.",
   "next.cta": "Pilotprojekt besprechen",
   "next.tryModule": "Erstes Modul ausprobieren"
 }
