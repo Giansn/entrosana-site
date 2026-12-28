@@ -12,7 +12,7 @@ The branch `com-live` is what is online at entrosana.com.
 - `server.mjs`: a small server (sirv) for trying out the built files on your own machine, with redirects, security headers and the 404 page
 
 ## Design
-In light, the default: paper `#f5fffe` with teal `#06606f`. In dark: graphite `#1b1e24` with cyan `#2bd4e8`. And the spiral mark. Only the switch in the header changes the theme (`localStorage["entrosana-theme"]`); the setting of the operating system does not (owner's decision).
+In light, the default: a light cyan ground `#cdeef4`, paper `#f5fffe`, teal `#06606f`. In dark: graphite `#1b1e24` with cyan `#2bd4e8`. And the spiral mark. Only the switch in the header changes the theme (`localStorage["entrosana-theme"]`); the setting of the operating system does not (owner's decision).
 
 ## Languages
 English is the source and has the plain addresses, German and Spanish have their own (`/de/…`, `/es/…`). The texts are in `src/i18n/<bundle>/{en,de,es}.json`; `pnpm i18n:check` finds missing and outdated translations. The legal texts are in `src/legal/<page>.<language>.html`; there the German version binds. More in [`src/i18n/README.md`](src/i18n/README.md).
@@ -25,12 +25,12 @@ Every page also exists under `/de/` and `/es/`.
 - `/service/`: back office (consulting `#consulting`, what we can build on request, pilot `#pilot`)
 - `/technology/`: for IT and data protection, linked from the footer only (tools `#tools`, data `#data`, where it runs `#deploy`, connectors `#connectors`, source code `#source`)
 - `/app/`: the platform
-- `/voice-room/`: the voice chat in the browser
+- `/voice-room/`: about the voice chat in the browser; the chat itself is at voice.entrosana.com
 - `/request-access/`: contact form (`?interest=<id>` preselects; ids in `src/lib/site.ts`)
 - `/imprint/`, `/privacy/`: legal texts
 - `/sitemap.xml` (built from `src/pages/`), `/robots.txt`, `/licences.txt`
 - `/wp-content/uploads/…`: files of the earlier website that others link to, kept at their old addresses
-- `/hub`, `/tools`, `/learn`, `/hosted`, `/hybrid`, `/on-premises`, `/privacy/de/`: old addresses, lead to the page that has their content today
+- `/hub`, `/tools`, `/learn`, `/hosted`, `/hybrid`, `/on-premises`, `/privacy/de/`: old addresses, forwarded to today's pages
 
 Both forms send through `POST /api/contact`.
 
@@ -54,4 +54,4 @@ pnpm serve      # serves dist/ on http://127.0.0.1:4321
 ## Where it runs
 The built files are on a virtual server in Switzerland, delivered through Cloudflare. The web server passes `/api/contact` to the platform's API, which sends the request on as one mail to info@entrosana.com and does not store it. What that means for visitors is in the [privacy statement](https://entrosana.com/privacy/).
 
-`konsole/` is a small editor for the texts, for the team only: it shows the texts of every file under `src/` as fields and writes changes back in place. `python3 konsole/konsole.py --pruefen` checks without writing.
+`konsole/` is a small editor for the texts, for the team only: it shows the texts in `src/i18n/` and some of the legal texts in `src/legal/` as fields and writes changes back in place (the list is at the top of `konsole.py`). `KONSOLE_ROOT=$PWD python3 konsole/konsole.py --pruefen` checks without writing.

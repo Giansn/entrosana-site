@@ -10,7 +10,7 @@
 //     and for WordPress-only addresses that may still be linked (?p=12, /feed/, …)
 //   · security headers on every response
 // Unknown paths get the built 404 page with status 404. sirv reads dist/ once at
-// start: after a build, restart the service (deploy/DEPLOY.md).
+// start: after a build, start it again.
 import { createServer } from "node:http";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -19,7 +19,7 @@ import sirv from "sirv";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "dist");
 const PORT = Number(process.env.PORT || 4321);
-// Loopback only: cloudflared and the Tailscale Funnel both connect locally.
+// Loopback only: for this machine.
 const HOST = process.env.HOST || "127.0.0.1";
 const CANON = "entrosana.com";
 

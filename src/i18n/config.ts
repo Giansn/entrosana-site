@@ -19,9 +19,8 @@ export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
 // `enabledLocales` decides which languages get their own pages (/de/, /es/),
-// a language switcher and hreflang links. Only English is built until a
-// translation has been reviewed; adding "de" here is the switch that
-// publishes the German pages.
+// a language switcher and hreflang links. A language is added here once its
+// translation has been reviewed; that is the switch that publishes its pages.
 //
 // Test builds may override it without touching this line:
 //   I18N_LOCALES=en,de,es astro build --outDir /tmp/i18n-test
@@ -87,9 +86,7 @@ export const appLangParam: string | null = "lang";
 /** Languages entrosana.app itself is published in. The line under a button that opens
  *  the platform follows it (components/HubLangNote.astro): «opens in the same language»
  *  where the platform has the page's language, «not in this language yet» where it has
- *  not. English and German; this commit goes live on the day the platform
- *  publishes German, not before. Add a language here in the same release in which the
- *  platform publishes it. */
+ *  not. Add a language here in the same release in which the platform publishes it. */
 export const appLocales: readonly Locale[] = ["en", "de"];
 
 /** Which language of the legal texts (imprint, privacy) is binding. Every other

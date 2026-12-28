@@ -5,8 +5,8 @@ page never shows an empty spot.
 
 ## Layout
 
-- `config.ts`: the languages and every switch (see "Switches" below). Only `"en"` is published
-  until a translation has been reviewed.
+- `config.ts`: the languages and every switch (see "Switches" below). English, German and Spanish are
+  published; a new language is added there once its translation has been reviewed.
 - `paths.ts`: URLs per language. English keeps its paths (`/modules/`), the others get a prefix
   (`/de/modules/`). Links to a page that has no translated version stay on the English page.
   `linker(lang)` makes internal links, `appLink(url, lang)` links to entrosana.app.
@@ -81,13 +81,13 @@ Then:
 
 | Switch | Default | Effect |
 |---|---|---|
-| `PUBLISHED` | `["en"]` | languages with pages, switcher, hreflang, sitemap pairs |
-| `onlyPages` | `{}` | publish a language page by page, e.g. `de: ["/", "/privacy/", "/imprint/", "/404/"]` |
+| `PUBLISHED` | `["en", "de", "es"]` | languages with pages, switcher, hreflang, sitemap pairs |
+| `onlyPages` | every page for `de` and `es` | publish a language page by page, e.g. `de: ["/", "/privacy/", "/imprint/", "/404/"]` |
 | `HINT` | `false` | one-time hint for visitors whose browser prefers another published language |
 | `COUNTRY_HINT` (`country.ts`) | `false` | the hint also uses the visitor's country (cookie `cc` from nginx); implies `HINT` |
 | `HOME_REDIRECT` (`country.ts`) | `false` | first visit to the bare `/` without a stored choice goes to the suggested language once; implies `HINT` |
 | `appLangParam` | `"lang"` | links to entrosana.app from /de/ and /es/ carry `?lang=de`; `null` turns it off |
-| `appLocales` | `["en"]` | languages entrosana.app is published in; the line under a button that opens the platform follows it |
+| `appLocales` | `["en", "de"]` | languages entrosana.app is published in; the line under a button that opens the platform follows it |
 | `bindingLegalLocale` | `"de"` | the other languages, English included, point to the German legal text as binding; `null`: no note |
 | `intlLocales` | en-GB, de-CH, es-419 | locale for dates and numbers (es-419: `1,234.5`, `35%`) |
 | `ogLocales` | en_GB, de_CH, none for es | og:locale; Latin American Spanish has no valid `language_TERRITORY` code |
