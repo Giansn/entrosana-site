@@ -55,9 +55,6 @@ export interface Message {
 }
 
 export async function send(m: Message, x: SendText): Promise<{ status: Status; sent: boolean }> {
-  // honeypot: people never see this field, bots fill it in
-  if (m.honeypot) return { status: { state: "ok", parts: [x.sent] }, sent: true };
-
   const lang = m.lang && m.lang !== "en" ? m.lang : "";
   if (lang) {
     m = { ...m, interest: `${m.interest} [${lang}]`, subject: `${m.subject} [${lang}]`, body: `${m.body}\n\nLanguage: ${lang}` };
@@ -77,6 +74,9 @@ export async function send(m: Message, x: SendText): Promise<{ status: Status; s
   }
 
   try {
+    // honeypot: a field people never see. Bots fill it in, and some password managers do it for a
+    // person; so nothing goes out, and nothing says that it did.
+    if (m.honeypot) throw new Shown(x.failed);
     const r = await fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
