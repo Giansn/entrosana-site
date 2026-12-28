@@ -55,7 +55,7 @@ export default function ModuleForm({ mail, privacy, submit, text, mtext, options
       name: f.name, email: f.email, org: f.org, interest: `Module request — ${f.area}`, msg: f.msg,
       subject: `Module request: ${f.area}`,
       body: `Module request\nName: ${f.name}\nEmail: ${f.email}\nYou are: ${f.org}\nArea: ${f.area}\n\n${f.msg}`,
-      honeypot: f.website ?? "",
+      honeypot: form.elements.namedItem("website") as HTMLInputElement,
       lang,
     }, text);
     setStatus(r.status);

@@ -49,7 +49,8 @@ export const idle: Status = { state: "", parts: [] };
 export interface Message {
   name: string; email: string; org: string; interest: string; msg: string;
   subject: string; body: string;
-  honeypot: string;
+  /** The hidden field «website» itself, not its value: send() empties it. */
+  honeypot: HTMLInputElement;
   /** Language of the page the form is on; anything but English is passed on. */
   lang?: string;
 }
@@ -73,10 +74,18 @@ export async function send(m: Message, x: SendText): Promise<{ status: Status; s
     };
   }
 
+  // honeypot: a field people never see. Bots fill it in, and some password managers do it for a
+  // person; so nothing goes out, and nothing says that it did. The field is emptied: a person's
+  // next try goes through, as on the platform.
+  if (m.honeypot.value) {
+    m.honeypot.value = "";
+    return {
+      sent: false,
+      status: { state: "warn", parts: [`${x.failed} ${x.tryAgain}`, x.orWriteTo, [MAIL, mailto], "."] },
+    };
+  }
+
   try {
-    // honeypot: a field people never see. Bots fill it in, and some password managers do it for a
-    // person; so nothing goes out, and nothing says that it did.
-    if (m.honeypot) throw new Shown(x.failed);
     const r = await fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

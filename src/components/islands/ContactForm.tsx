@@ -45,7 +45,7 @@ export default function ContactForm({ interests, mail, privacy, text, lang }: Pr
       name: f.name, email: f.email, org: f.org ?? "", interest: f.interest, msg: f.msg ?? "",
       subject: `Access request: ${f.interest}`,
       body: `Name: ${f.name}\nOrganisation: ${f.org || "—"}\nEmail: ${f.email}\nInterested in: ${f.interest}\n\n${f.msg || ""}`,
-      honeypot: f.website ?? "",
+      honeypot: form.elements.namedItem("website") as HTMLInputElement,
       lang,
     }, text);
     setStatus(r.status);
