@@ -1,5 +1,5 @@
 ---
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import "@fontsource/carlito/latin-400.css";
 import "@fontsource/carlito/latin-700.css";
 import "@fontsource/carlito/latin-ext-400.css";
@@ -40,8 +40,13 @@ const alternates = enabledLocales.length > 1 ? alternatesOf(Astro.url) : [];
 // og:locale (en_GB, de_CH; none for Spanish, see config.ts ogLocales) once more than one language is published
 const ogLocale = (l: Locale) => ogLocales[l];
 const canonical = new URL(Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/", Astro.site);
-// link preview image: public/og.<lang>.png where one exists (tools/og-image.mjs), else the English one
-const ogImage = new URL(lang !== "en" && existsSync(`public/og.${lang}.png`) ? `/og.${lang}.png` : "/og.png?v=3", Astro.site);
+// link preview image: public/og.<lang>.png where one exists (tools/og-image.mjs), else the English one. Its version comes
+// from the file's content: caches and messengers keep a picture by its address, so a new picture needs a new address.
+const contentVersion = async (file: string) =>
+  Buffer.from(await crypto.subtle.digest("SHA-256", readFileSync(file))).toString("hex").slice(0, 8);
+const ogFile = `public/og.${lang}.png`;
+const ogPath = lang !== "en" && existsSync(ogFile) ? `/og.${lang}.png?v=${await contentVersion(ogFile)}` : "/og.png?v=3";
+const ogImage = new URL(ogPath, Astro.site);
 // Project-page previews (GitHub Pages under /entrosana-site/) stay out of
 // search results; the canonical origin is indexable.
 // live marks the front page on <body> (home-only button and focus details)
