@@ -43,7 +43,7 @@
   "deploy.onprem.gist": "volle Hoheit über Daten und Rechenleistung",
   "deploy.xref_html": "Was diese Website selbst verarbeitet, steht in der <a href=\"{privacy}\">Datenschutzerklärung</a>.",
   "tech.conn.q": "Anbindungen: Die Wahl des Anbieters bleibt bei Ihnen",
-  "tech.conn.p1": "Der Code ist anpassungsfähig: Der Entwurf sieht eine neutrale API-Anbindung vor, die sich an Ihre Umgebung anpassen lässt, ob Sie nun CashCtrl, bexio oder ein anderes System nutzen. Die Anbindungen sind bisher offline geprüft, noch nicht mit einem echten Konto bei einem Anbieter.",
+  "tech.conn.p1": "Der Code ist anpassungsfähig: Der Entwurf sieht eine neutrale API-Anbindung vor, die sich an Ihre Umgebung anpassen lässt, ob Sie nun CashCtrl, bexio oder ein anderes System nutzen. Bisher gibt es zwei Anbindungen, beide noch nicht im Einsatz: Die für bexio ist in der Testumgebung von bexio geprüft, mit erfundenen Daten; die für CashCtrl ist ein Prototyp und nur offline geprüft.",
   "tech.conn.p2": "Offen für Beitragende: Willkommen sind Anbindungen und Adapter für Arbeitsabläufe, gebaut von API-Fachleuten mit pädagogischem Ansatz.",
   "tech.conn.cta": "Anbindung beitragen",
   "source.q": "Der Quellcode",

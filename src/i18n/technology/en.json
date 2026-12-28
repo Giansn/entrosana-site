@@ -43,7 +43,7 @@
   "deploy.onprem.gist": "complete data and compute sovereignty",
   "deploy.xref_html": "What this site itself processes is on the <a href=\"{privacy}\">privacy page</a>.",
   "tech.conn.q": "Connectors: the choice of provider stays yours",
-  "tech.conn.p1": "The code is adaptive: the design includes a neutral API connector that can be adjusted to your environment, whether you run CashCtrl, bexio or another system. Connectors are verified offline so far, not yet against a live provider account.",
+  "tech.conn.p1": "The code is adaptive: the design includes a neutral API connector that can be adjusted to your environment, whether you run CashCtrl, bexio or another system. So far there are two connectors, and neither is in use yet: the one for bexio has been checked in bexio's own test environment, with invented data; the one for CashCtrl is a prototype, checked offline only.",
   "tech.conn.p2": "Open to contributors: connectors and workflow adapters built by API engineers with an educational approach are welcome.",
   "tech.conn.cta": "Contribute a connector",
   "source.q": "The source code",

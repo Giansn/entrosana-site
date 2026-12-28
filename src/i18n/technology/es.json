@@ -43,7 +43,7 @@
   "deploy.onprem.gist": "soberanía completa sobre datos y cómputo",
   "deploy.xref_html": "Lo que procesa este sitio se explica en la <a href=\"{privacy}\">política de privacidad</a>.",
   "tech.conn.q": "Conectores: usted sigue eligiendo al proveedor",
-  "tech.conn.p1": "El código es adaptable: el diseño incluye un conector de API neutral que se puede ajustar a su entorno, ya sea que use CashCtrl, bexio u otro sistema. Hasta ahora, los conectores solo se han comprobado sin conexión, todavía no con una cuenta real de un proveedor.",
+  "tech.conn.p1": "El código es adaptable: el diseño incluye un conector de API neutral que se puede ajustar a su entorno, ya sea que use CashCtrl, bexio u otro sistema. Por ahora hay dos conectores y ninguno está en uso todavía: el de bexio se ha comprobado en el entorno de pruebas de bexio, con datos inventados; el de CashCtrl es un prototipo y solo se ha comprobado sin conexión.",
   "tech.conn.p2": "Abierto a quienes contribuyen: son bienvenidos los conectores y los adaptadores de flujos de trabajo creados por profesionales de API con un enfoque educativo.",
   "tech.conn.cta": "Contribuir con un conector",
   "source.q": "El código fuente",
