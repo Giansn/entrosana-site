@@ -53,7 +53,7 @@
   "more.open.a": "Die Plattform ist unter AGPL-3.0 öffentlich: das Konzept, der Dienst, die Anpassung der Infrastruktur und die schrittweise Bereitstellung. Nur die geheimen Schlüssel für den Betrieb der Plattform und die Kundendaten bleiben privat. Ein Mensch aus unserem Team entscheidet über jeden Vorschlag; wir veröffentlichen nichts, was Menschenrechte verletzt.",
   "more.open.repo": "Repository ansehen",
   "open.access.k": "Für alle zugänglich",
-  "open.access.v": "Offen für alle, und alle können beitragen. Keine geografischen Einschränkungen. Die Plattform gibt es auf Englisch und Deutsch; wir arbeiten auf Englisch, Deutsch und Spanisch, und weitere Sprachen können angefragt werden.",
+  "open.access.v": "Offen für alle, und alle können beitragen. Keine geografischen Einschränkungen. Die Plattform gibt es auf Englisch, Deutsch und Spanisch; auch wir arbeiten in diesen drei Sprachen, und weitere können angefragt werden.",
   "open.data.k": "Deine Daten",
   "open.data.v_html": "Deine Daten speichert entrosana in der Schweiz, eine verschlüsselte Sicherung liegt in den USA; wenn du die Plattform selbst betreibst, bleiben sie auf deinem eigenen Server. Details stehen in der <a href=\"{privacy}\">Datenschutzerklärung</a>.",
   "open.cloud.k": "Eine gemeinsame Cloud",

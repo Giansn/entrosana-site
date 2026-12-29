@@ -87,7 +87,7 @@ export const appLangParam: string | null = "lang";
  *  the platform follows it (components/HubLangNote.astro): «opens in the same language»
  *  where the platform has the page's language, «not in this language yet» where it has
  *  not. Add a language here in the same release in which the platform publishes it. */
-export const appLocales: readonly Locale[] = ["en", "de"];
+export const appLocales: readonly Locale[] = ["en", "de", "es"];
 
 /** Which language of the legal texts (imprint, privacy) is binding. Every other
  *  language, English included, shows a note pointing to it as soon as that text
