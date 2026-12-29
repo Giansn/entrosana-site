@@ -52,7 +52,7 @@ const options = interests.map((id) => ({ id, value: form.en[`interest.${id}`], l
   </section>
 
   <!-- What to expect: consulting and pilot as the two separate offers they are (owner 2026-12-27), each with the way
-       to its own section; the third point is about how we report. -->
+       to its own section; the third point is about how we report, the fourth about leaving partners able to go on without us (owner 2026-12-30). -->
   <section class="section band">
     <div class="wrap">
       <div class="access__aside">
@@ -63,6 +63,7 @@ const options = interests.map((id) => ({ id, value: form.en[`interest.${id}`], l
             <li class="fact"><span class="fact__k">{t(`expect.${k}.k`)}</span><p class="fact__v">{t(`expect.${k}.v`)} <a class="link" href={href(localePath(lang, "/service/") + "#" + k)}>{t(`expect.${k}.link`)}</a></p></li>
           ))}
           <li class="fact"><span class="fact__k">{t("expect.honest.k")}</span><p class="fact__v">{t("expect.honest.v")}</p></li>
+          <li class="fact"><span class="fact__k">{t("expect.side.k")}</span><p class="fact__v">{t("expect.side.v")}</p></li>
         </ul>
       </div>
     </div>
@@ -85,7 +86,7 @@ const options = interests.map((id) => ({ id, value: form.en[`interest.${id}`], l
 .other__k { font-family: var(--font-sans); font-size: var(--step-1); font-weight: 400; line-height: 1.25; letter-spacing: 0; margin: 0 0 .35rem; color: var(--ink); }
 .other p { margin: 0 0 .7rem; color: var(--ink-2); }
 
-/* What to expect: three pillars */
+/* What to expect: four points, two by two */
 .access__aside .eyebrow { margin-bottom: 1rem; }
 .access__aside .intro { margin-bottom: 0; }
 .access__aside .facts {
@@ -95,7 +96,7 @@ const options = interests.map((id) => ({ id, value: form.en[`interest.${id}`], l
   border: 0;
   list-style: none;
 }
-@media (min-width: 760px) { .access__aside .facts { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 760px) { .access__aside .facts { grid-template-columns: repeat(2, 1fr); } }
 .access__aside .facts > .fact { display: block; padding: 0; border: 0; }
 .access__aside .facts > .fact > .fact__k {
   display: block;
