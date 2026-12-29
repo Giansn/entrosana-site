@@ -87,7 +87,7 @@ Then:
 | `COUNTRY_HINT` (`country.ts`) | `false` | the hint also uses the visitor's country (cookie `cc` from nginx); implies `HINT` |
 | `HOME_REDIRECT` (`country.ts`) | `false` | first visit to the bare `/` without a stored choice goes to the suggested language once; implies `HINT` |
 | `appLangParam` | `"lang"` | links to entrosana.app from /de/ and /es/ carry `?lang=de`; `null` turns it off |
-| `appLocales` | `["en", "de"]` | languages entrosana.app is published in; the line under a button that opens the platform follows it |
+| `appLocales` | `["en", "de", "es"]` | languages entrosana.app is published in; the line under a button that opens the platform follows it |
 | `bindingLegalLocale` | `"de"` | the other languages, English included, point to the German legal text as binding; `null`: no note |
 | `intlLocales` | en-GB, de-CH, es-419 | locale for dates and numbers (es-419: `1,234.5`, `35%`) |
 | `ogLocales` | en_GB, de_CH, none for es | og:locale; Latin American Spanish has no valid `language_TERRITORY` code |
