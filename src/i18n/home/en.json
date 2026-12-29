@@ -69,7 +69,7 @@
   "short.data.a": "What the platform stores is in Switzerland. An encrypted backup is kept in the USA, at a provider that cannot read it. Delivery runs through Cloudflare (USA). Mail to us can reach further providers, also in the USA; the privacy page names every provider that processes data. The back-office tools are still being built. When they run on your premises, they are designed to keep your documents, such as invoices and contracts, there; which results leave the building and which fields they contain is agreed with you beforehand, because they can hold personal data too. If we host the tools, we settle with you beforehand which provider may read which data.",
   "short.data.privacy": "Read the privacy page",
   "short.contribute.q": "Can I contribute?",
-  "short.contribute.a": "Yes. You teach, build things or have an idea? Propose a module or join a project on the platform. You can start without an account; opening the confirmation link of a proposal creates one.",
+  "short.contribute.a": "Yes. You teach, build things or have an idea? Propose a module or join a project on the platform. You can start without an account; one is created when you confirm a proposal with the link we mail you.",
   "short.contribute.open": "Open the platform",
   "next.eyebrow": "Next step",
   "next.title": "Tell us what you need.",

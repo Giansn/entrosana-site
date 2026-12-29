@@ -69,7 +69,7 @@
   "short.data.a": "Was die Plattform speichert, liegt in der Schweiz. Eine verschlüsselte Sicherung liegt in den USA, bei einem Anbieter, der sie nicht lesen kann. Die Auslieferung läuft über Cloudflare (USA). Mail an uns kann zu weiteren Anbietern gelangen, auch in den USA; die Datenschutzerklärung nennt jeden Anbieter, der Daten verarbeitet. Die Werkzeuge fürs Backoffice werden noch gebaut. Laufen sie in euren Räumen, sind sie darauf ausgelegt, dass eure Dokumente, etwa Rechnungen und Verträge, dort bleiben; welche Ergebnisse das Haus verlassen und welche Felder sie enthalten, vereinbaren wir vorher mit euch, denn auch sie können Personendaten enthalten. Hosten wir die Werkzeuge für euch, legen wir vorher mit euch fest, welcher Anbieter welche Daten lesen darf.",
   "short.data.privacy": "Datenschutzerklärung lesen",
   "short.contribute.q": "Kann ich etwas beitragen?",
-  "short.contribute.a": "Ja. Du unterrichtest, baust etwas oder hast eine Idee? Auf der Plattform kannst du ein Modul vorschlagen oder bei einem Projekt mitmachen. Du kannst ohne Konto beginnen; wenn du den Bestätigungslink eines Vorschlags öffnest, wird eines angelegt.",
+  "short.contribute.a": "Ja. Du unterrichtest, baust etwas oder hast eine Idee? Auf der Plattform kannst du ein Modul vorschlagen oder bei einem Projekt mitmachen. Du kannst ohne Konto beginnen; es wird eines angelegt, wenn du einen Vorschlag mit dem Link aus unserer Mail bestätigst.",
   "short.contribute.open": "Plattform öffnen",
   "next.eyebrow": "Als Nächstes",
   "next.title": "Sagt uns, was ihr braucht.",
