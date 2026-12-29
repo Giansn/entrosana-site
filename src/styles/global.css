@@ -1105,6 +1105,8 @@ html:not([lang="en"]) :is(h1, h2, h3) { hyphens: auto; overflow-wrap: break-word
 /* a long word hyphenates (the browser knows the language from <html lang>);
    only where that is not enough, it breaks instead of running out of its box */
 html:not([lang="en"]) body { overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 12 4 4; }
+/* but no hyphen in a mail or web address: it would read as part of the address, and Firefox adds one */
+html:not([lang="en"]) a:is([href^="mailto:"], [href^="http"]) { hyphens: manual; }
 
 /* what holds one line in English may take two: state pills, and the head of a
    card (the pill moves below the title) */

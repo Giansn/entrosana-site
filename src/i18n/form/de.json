@@ -18,6 +18,7 @@
   "tryAgain": "Versuche es noch einmal",
   "orWriteTo": " oder schreib an ",
   "tooMany": "Von diesem Internetanschluss kamen in der letzten Stunde zu viele Nachrichten. Bitte versuche es später noch einmal.",
+  "tooLong": "Die Nachricht hat {n} Zeichen, das Formular nimmt höchstens 4’000 an. Bitte kürze sie",
   "failed": "Das Senden hat nicht funktioniert.",
   "stillHere": "Dein Text ist noch da: ",
   "fromMailApp": "Sende ihn aus deinem Mailprogramm",

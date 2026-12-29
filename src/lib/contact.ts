@@ -20,7 +20,7 @@ import { mailOpens } from "./unsent";
 /** Status texts, in the page's language (src/i18n/form, resolved with the English fallback). */
 export interface SendText {
   sent: string; mailAppOpens: string; tryAgain: string; orWriteTo: string;
-  tooMany: string; failed: string; stillHere: string; fromMailApp: string;
+  tooMany: string; tooLong: string; failed: string; stillHere: string; fromMailApp: string;
   /** The Hub API's error messages (English) in the page's language. */
   "err.badEmail"?: string; "err.nameMissing"?: string; "err.interestMissing"?: string;
 }
@@ -34,6 +34,10 @@ const API_ERRORS: Record<string, keyof SendText> = {
 // The answer waits until the mail is really out (server.mjs); after this long
 // the visitor gets the mail-app way out instead of a button that spins forever.
 const TIMEOUT_MS = 60_000;
+// The Hub cuts a message after this many characters. So a longer one is not sent, and the visitor is
+// told; maxlength on the field would cut pasted text without a word, only earlier. The mail link in
+// that sentence leaves the text out: some browsers open no mail link that is this long.
+const MAX_MSG = 4000;
 
 /** An error whose message is already a text for the visitor. */
 class Shown extends Error {}
@@ -70,6 +74,18 @@ export async function send(m: Message, x: SendText): Promise<{ status: Status; s
       status: { state: "ok", parts: [
         x.mailAppOpens,
         [x.tryAgain, mailto], x.orWriteTo, [MAIL, `mailto:${MAIL}`], ".",
+      ] },
+    };
+  }
+
+  const n = m.msg.trim().length;
+  if (n > MAX_MSG) {
+    return {
+      sent: false,
+      status: { state: "warn", parts: [
+        // German writes 4’321 as in the sentence itself; the browsers' own number format has ' or ’
+        x.tooLong.replace("{n}", lang === "de" ? String(n).replace(/\B(?=(\d{3})+$)/g, "’") : String(n)),
+        x.orWriteTo, [MAIL, `mailto:${MAIL}`], ".",
       ] },
     };
   }

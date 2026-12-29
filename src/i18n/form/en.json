@@ -18,6 +18,7 @@
   "tryAgain": "Try again",
   "orWriteTo": " or write to ",
   "tooMany": "Too many messages from here in the last hour. Please try again later.",
+  "tooLong": "Your message has {n} characters, but this form takes 4000 at most. Please shorten it",
   "failed": "Sending did not work.",
   "stillHere": "Your text is still here: ",
   "fromMailApp": "send it from your mail app",

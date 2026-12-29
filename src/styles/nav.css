@@ -222,6 +222,7 @@
     max-height: calc(100vh - var(--nav-block) - 1.8rem);    /* taller than the window (larger letters, a phone on its side): the menu scrolls in itself, */
     max-height: calc(100dvh - var(--nav-block) - 1.8rem);   /* because it hangs on the bar, and the bar stays where it is */
     overflow-y: auto;
+    scroll-padding-block: .6rem;   /* room for the focus ring of an entry reached by keyboard */
   }
   .nav__menu .nav__links { flex-direction: column; align-items: stretch; gap: .15rem; }
   .nav__menu .nav__links > li { display: block; }
@@ -230,6 +231,8 @@
     margin-block: 0;          /* live overlaps the rows' hit areas; keep 44px+ targets */
     padding: .8rem .3rem;
     font-size: var(--step-0);
+    overflow-wrap: anywhere;  /* in very large letters one word can be wider than the menu */
+    hyphens: auto;
   }
   .nav__menu .nav__link[aria-current="page"] { padding-left: 1.1rem; }
   .nav__menu .nav__link[aria-current="page"]::after {
@@ -327,9 +330,12 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
    has less room, and German or Spanish labels run longer: items never break
    inside, and between the burger breakpoint and 1100px the gaps tighten. For
    such a bar the burger breakpoint is 900px, not 760px (last block of this
-   file). One language (today) leaves the bar exactly as it was. */
-.nav:has(.nav__langs) .nav__link,
-.nav:has(.nav__langs) .nav__cta { white-space: nowrap; }
+   file). One language (today) leaves the bar exactly as it was. In the opened
+   menu below that width a long name in very large letters may wrap. */
+@media (min-width: 56.25em) {
+  .nav:has(.nav__langs) .nav__link,
+  .nav:has(.nav__langs) .nav__cta { white-space: nowrap; }
+}
 @media (min-width: 56.25em) and (max-width: 68.74875em) {
   .nav:has(.nav__langs) .nav__bar { --nav-gap: 1rem; padding-left: 1.1rem; }
   .nav:has(.nav__langs) .nav__links { gap: 1rem; }
@@ -519,6 +525,7 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
     max-height: calc(100vh - var(--nav-block) - 1.8rem);
     max-height: calc(100dvh - var(--nav-block) - 1.8rem);   /* as above */
     overflow-y: auto;
+    scroll-padding-block: .6rem;
   }
   .nav:has(.nav__langs) .nav__menu .nav__links { flex-direction: column; align-items: stretch; gap: .15rem; }
   .nav:has(.nav__langs) .nav__menu .nav__links > li { display: block; }

@@ -18,6 +18,7 @@
   "tryAgain": "Inténtelo de nuevo",
   "orWriteTo": " o escriba a ",
   "tooMany": "Desde esta conexión llegaron demasiados mensajes en la última hora. Inténtelo de nuevo más tarde.",
+  "tooLong": "El mensaje tiene {n} caracteres y este formulario admite 4000 como máximo. Acórtelo",
   "failed": "No se pudo enviar.",
   "stillHere": "Su texto sigue aquí: ",
   "fromMailApp": "envíelo desde su programa de correo",
