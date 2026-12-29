@@ -488,9 +488,8 @@ body:not([data-page="home"]) .band :is(.intro, .evidence li) { color: #c7cbd2; }
 /* "for …" line = live .tool__who */
 .card .for { font-family: var(--font-mono); font-size: var(--step--1); color: var(--seal); margin: 0; }
 
-/* a keyword stays on one line: «the elements», «self-care» never break apart (owner screenshot 2026-12-01);
-   only one that is wider than its whole column does, with larger letters */
-.for.keys > span { display: inline-block; max-width: 100%; }
+/* a keyword stays on one line: «the elements», «self-care» never break apart (owner screenshot 2026-12-01) */
+.for.keys > span { white-space: nowrap; }
 
 /* card head = live .tool__head: inline on subpages (site.css), stacked on home (design-polish.css) */
 .card__head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
@@ -1163,10 +1162,17 @@ html:not([lang="en"]) :is(h1, h2, h3) { text-wrap-style: balance; hyphenate-limi
   .section [data-shape] > .card > .card__head { flex-wrap: wrap; }
   .eyebrow { overflow-wrap: anywhere; }
 }
+/* a keyword wider than its whole column breaks inside: on the narrowest phones, and in three columns (from 760px on)
+   when these hold less than 47.5em. 760px are 47.5em with usual letters, so neither ever holds there. */
+@media (max-width: 19.98em), (min-width: 760px) and (max-width: 47.49em) {
+  .for.keys > span { display: inline-block; max-width: 100%; white-space: normal; }
+}
 
 
 /* ══ ON PAPER (2026-12-28) ═════════════════════════════════════════════════
-   Browsers leave out backgrounds: the pale letters of the main button stood on white. The menu bar is left out in nav.css. */
+   Browsers leave out backgrounds unless asked: the pale letters of the main button stood on white. On paper a button is
+   an outline with the letters of the text, right with and without backgrounds. The menu bar is left out in nav.css. */
 @media print {
-  .btn { --seal-ink: #16181d; }
+  .btn,
+  .actions .btn:not(.btn--ghost):not(.btn--hub) { background: none; border: 1px solid; color: var(--ink); box-shadow: none; transition: none; }
 }

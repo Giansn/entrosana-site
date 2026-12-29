@@ -203,6 +203,8 @@ const languages = enabledLocales.length > 1
 /* on a phone the language list takes the full width, so a note fits on its line */
 @media (max-width: 599.98px) { .foot__cols > div:has(.foot__langs) { grid-column: 1 / -1; } }
 @media (max-width: 19.98em) { .foot__cols { grid-template-columns: 1fr; } }   /* larger letters on a phone (see LARGER LETTERS in global.css) */
+/* larger letters on a tablet or laptop: the address above, the lists below (never true with usual letters) */
+@media (min-width: 760px) and (max-width: 47.49em) { .foot__inner { grid-template-columns: 1fr; } .foot__cols::before { content: none; } }
 .foot__plain li {
   display: block;
   margin: .6rem 0 .45rem;

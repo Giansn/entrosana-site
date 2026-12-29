@@ -21,7 +21,7 @@
   box-shadow: var(--shadow-1);
 }
 @media (min-width: 1260px) {
-  .nav { width: 100%; max-width: 1200px; margin-inline: auto; }
+  .nav { width: 100%; max-width: max(1200px, 50rem); margin-inline: auto; }   /* 50rem: with larger letters than 24px the links need more than 1200px */
 }
 .nav .nav__bar {
   --nav-gap: 1.5rem;

@@ -92,6 +92,12 @@ const noindex = import.meta.env.BASE_URL !== "/" || process.env.ASTRO_NOINDEX ==
         try {
           if (localStorage.getItem("entrosana-theme") === "dark") d.removeAttribute("data-theme");
         } catch (e) {}
+        // paper is white: a page printed from the dark theme prints in the light one
+        addEventListener("beforeprint", function () {
+          if (d.hasAttribute("data-theme")) return;
+          d.setAttribute("data-theme", "light");
+          addEventListener("afterprint", function () { d.removeAttribute("data-theme"); }, { once: true });
+        });
       })();
     </script>
     <!-- page-specific head content, e.g. structured data on the front page -->
