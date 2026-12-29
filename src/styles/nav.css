@@ -21,7 +21,7 @@
   box-shadow: var(--shadow-1);
 }
 @media (min-width: 1260px) {
-  .nav { width: 100%; max-width: max(1200px, 50rem); margin-inline: auto; }   /* 50rem: with larger letters than 24px the links need more than 1200px */
+  .nav { width: 100%; max-width: max(1200px, min(50rem, 100% - 2 * var(--gutter))); margin-inline: auto; }   /* 50rem: with larger letters than 24px the links need more than 1200px */
 }
 .nav .nav__bar {
   --nav-gap: 1.5rem;
@@ -219,6 +219,9 @@
     border: 1px solid var(--line);
     border-radius: 20px;
     box-shadow: 0 20px 44px -22px rgba(0,0,0,.7);
+    max-height: calc(100vh - var(--nav-block) - 1.8rem);    /* taller than the window (larger letters, a phone on its side): the menu scrolls in itself, */
+    max-height: calc(100dvh - var(--nav-block) - 1.8rem);   /* because it hangs on the bar, and the bar stays where it is */
+    overflow-y: auto;
   }
   .nav__menu .nav__links { flex-direction: column; align-items: stretch; gap: .15rem; }
   .nav__menu .nav__links > li { display: block; }
@@ -340,7 +343,7 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
 }
 
 /* larger letters on a phone: the sign, the gaps and the ends of the bar do not grow with them, so that all three
-   buttons stay in the bar (20em = 320px: with usual letters no phone is narrower) */
+   buttons stay in the bar (20em = 320px: with usual letters only a window under 320px is narrower) */
 @media (max-width: 19.98em) {
   .nav:has(.nav__langs) .nav__bar { --nav-gap: 6px; padding-inline: 12px; }
   .nav:has(.nav__langs) .brand__mark { width: 41px; height: 41px; }
@@ -513,6 +516,9 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
     border: 1px solid var(--line);
     border-radius: 20px;
     box-shadow: 0 20px 44px -22px rgba(0,0,0,.7);
+    max-height: calc(100vh - var(--nav-block) - 1.8rem);
+    max-height: calc(100dvh - var(--nav-block) - 1.8rem);   /* as above */
+    overflow-y: auto;
   }
   .nav:has(.nav__langs) .nav__menu .nav__links { flex-direction: column; align-items: stretch; gap: .15rem; }
   .nav:has(.nav__langs) .nav__menu .nav__links > li { display: block; }

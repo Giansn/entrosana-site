@@ -826,7 +826,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   gap: clamp(1rem, .5rem + 2vw, 2rem);                          /* live .grid gap */
   padding-inline: clamp(1.2rem, .6rem + 2vw, 2.6rem);           /* 38.4px */
 }
-@media (min-width: 760px) { .section [data-shape="spectrum"] { grid-template-columns: repeat(3, 1fr); } }
+/* the widths of this row stand in em, so with larger letters the three columns come later: 47.5em = 760px, 51.25em = 820px at the usual 16px */
+@media (min-width: 47.5em) { .section [data-shape="spectrum"] { grid-template-columns: repeat(3, 1fr); } }
 .section [data-shape="spectrum"] > .card { display: flex; flex-direction: column; gap: .5rem; border-radius: 14px; }
 .section [data-shape="spectrum"] > .card > .tag { max-width: none; letter-spacing: .04em; color: var(--seal); }   /* .card p would win over .tag */
 .section [data-shape="spectrum"] > .card > .card__head { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; }
@@ -835,7 +836,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
    column width (the inline-block fix lives in the home-only stylesheet).
    For a word-sized pill: width: fit-content. */
 .section [data-shape="spectrum"] .chip { width: auto; align-self: flex-start; }   /* as wide as its text: the card is a column and stretched it across */
-@media (min-width: 820px) {
+@media (min-width: 51.25em) {
   .section [data-shape="spectrum"] {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -863,7 +864,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 /* live turns the tier columns into white cards in light (ink section) with no
    padding, so the text sits flush on the card edge; kept open as in dark */
-@media (min-width: 820px) {
+@media (min-width: 51.25em) {
   :root[data-theme="light"] .band [data-shape="spectrum"] > .card { background: none; box-shadow: none; }
 }
 
@@ -883,7 +884,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   line-height: 1.6;
   color: var(--seal);
 }
-@media (min-width: 820px) {
+@media (min-width: 51.25em) {
   .section .tiers[data-shape="spectrum"] > .card { padding-bottom: 3.4rem; }        /* 54.4px */
   .section .tiers[data-shape="spectrum"] > .card > .for { position: absolute; bottom: 0; left: 0; margin: 0; }
   .section .tiers[data-shape="spectrum"] > .card + .card > .for { left: 2.2rem; }
@@ -1153,8 +1154,9 @@ html:not([lang="en"]) :is(h1, h2, h3) { text-wrap-style: balance; hyphenate-limi
 /* ══ LARGER LETTERS (2026-12-28) ═══════════════════════════════════════════
    Who sets larger letters in the browser gets less room: at 24px a phone of 320px holds what 213px hold with the
    usual 16px. In a media query em is that letter size, so what is 20em wide is the narrowest phone with usual
-   letters; below that, things that stand side by side go below each other. With usual letters no screen is
-   that narrow, and nothing changes. The menu bar does the same with its burger (nav.css). */
+   letters; below that, things that stand side by side go below each other. With usual letters only a
+   window under 320px is that narrow (a folded phone, a page at 500%), and there it helps too. The menu bar does the
+   same with its burger (nav.css). */
 @media (max-width: 19.98em) {
   .chip,
   .section [data-shape] .chip { white-space: normal; }
@@ -1171,8 +1173,10 @@ html:not([lang="en"]) :is(h1, h2, h3) { text-wrap-style: balance; hyphenate-limi
 
 /* ══ ON PAPER (2026-12-28) ═════════════════════════════════════════════════
    Browsers leave out backgrounds unless asked: the pale letters of the main button stood on white. On paper a button is
-   an outline with the letters of the text, right with and without backgrounds. The menu bar is left out in nav.css. */
+   an outline with the letters of the text, right with and without backgrounds, also with the pointer on it. A page in
+   the dark theme changes to the light one just before (Layout.astro): without transitions, every colour is there at once.
+   The menu bar is left out in nav.css. */
 @media print {
-  .btn,
-  .actions .btn:not(.btn--ghost):not(.btn--hub) { background: none; border: 1px solid; color: var(--ink); box-shadow: none; transition: none; }
+  *, ::before, ::after { transition: none !important; }
+  .btn { background: none !important; border: 1px solid !important; color: var(--ink) !important; box-shadow: none !important; filter: none !important; }
 }
