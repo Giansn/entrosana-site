@@ -1165,6 +1165,9 @@ html:not([lang="en"]) :is(h1, h2, h3) { text-wrap-style: balance; hyphenate-limi
   .card__head,
   .section [data-shape] > .card > .card__head { flex-wrap: wrap; }
   .eyebrow { overflow-wrap: anywhere; }
+  body { overflow-wrap: break-word; }            /* a long address breaks inside, in English too (the other languages do it at every width) */
+  a:is([href^="mailto:"], [href^="http"]) { overflow-wrap: anywhere; }   /* and its column may be narrower than the address */
+  .choice label { white-space: normal; }         /* the switch in the module form: its words may stand on two lines */
 }
 /* a keyword wider than its whole column breaks inside: on the narrowest phones, and in three columns (from 760px on)
    when these hold less than 47.5em. 760px are 47.5em with usual letters, so neither ever holds there. */
