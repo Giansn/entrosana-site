@@ -22,6 +22,7 @@ export const MAIL = "info@entrosana.com";
 // entrosana.app (Giansn/entrosana-app), and the tool collection (entrosana/tools).
 export const ext = {
   hub: "https://entrosana.app/start",
+  hubModules: "https://entrosana.app/modules",
   contribute: "https://entrosana.app/contribute",
   submit: "https://entrosana.app/contribute/submit",
   account: "https://entrosana.app/me",

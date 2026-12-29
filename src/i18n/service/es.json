@@ -39,7 +39,7 @@
   "offer.xref_html": "¿Busca módulos de aprendizaje para una clase? <a href=\"{modules}\">Tienen su propia página</a>.",
   "llm.eyebrow": "Modelos de lenguaje grandes",
   "llm.title": "Usamos LLM, pero no a ciegas.",
-  "llm.body": "Los modelos de lenguaje grandes (LLM) nos ayudan a escribir software. Lo que escriben se prueba antes de que alguien lo use, una persona decide qué se incorpora, y usted lo prueba con sus propios casos durante el piloto. Si algo no se ha comprobado, se lo decimos.",
+  "llm.body": "Los modelos de lenguaje grandes (LLM) nos ayudan a escribir software. Lo que escriben se prueba antes de que alguien lo use, una persona decide qué se incorpora, y usted lo prueba con sus propios casos durante el piloto.",
   "llm.show_html": "Le mostramos un prototipo en persona, con datos inventados, y decimos con claridad qué está terminado y qué no. <a href=\"{contact}\">Pida que le mostremos uno</a>.",
   "consulting.eyebrow": "Consultoría",
   "consulting.title": "De una inquietud a un cambio que funciona.",

@@ -39,7 +39,7 @@
   "offer.xref_html": "Sucht ihr Lernmodule für eine Klasse? <a href=\"{modules}\">Dafür gibt es eine eigene Seite</a>.",
   "llm.eyebrow": "Grosse Sprachmodelle",
   "llm.title": "Wir nutzen LLMs, aber nicht blind.",
-  "llm.body": "Grosse Sprachmodelle (LLMs) helfen uns, Software zu schreiben. Was sie schreiben, wird getestet, bevor es jemand benutzt; ein Mensch entscheidet, was übernommen wird, und ihr probiert es im Pilotprojekt mit euren eigenen Fällen aus. Wenn etwas nicht geprüft ist, sagen wir es euch.",
+  "llm.body": "Grosse Sprachmodelle (LLMs) helfen uns, Software zu schreiben. Was sie schreiben, wird getestet, bevor es jemand benutzt; ein Mensch entscheidet, was übernommen wird, und ihr probiert es im Pilotprojekt mit euren eigenen Fällen aus.",
   "llm.show_html": "Wir zeigen euch persönlich einen Prototyp, mit erfundenen Daten, und sagen klar, was fertig ist und was nicht. <a href=\"{contact}\">Lasst euch einen zeigen</a>.",
   "consulting.eyebrow": "Beratung",
   "consulting.title": "Vom Anliegen zur wirksamen Veränderung.",

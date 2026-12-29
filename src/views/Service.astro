@@ -4,8 +4,9 @@
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import Options from "../components/Options.astro";
+import { ext } from "../lib/site";
 import type { Locale } from "../i18n/config";
-import { linker } from "../i18n/paths";
+import { appLink, linker } from "../i18n/paths";
 import { translator } from "../i18n/t";
 import { bundle } from "../i18n/service";
 
@@ -91,7 +92,8 @@ const to = linker(lang);
     </div>
   </section>
 
-  <!-- Price: the same rule for consulting and for pilots, so it has its own place and not a line inside one of them. -->
+  <!-- Price: the same rule for consulting and for pilots, so it has its own place and not a line inside one of them.
+       The line about learning modules leads straight to them on the platform (owner 2026-12-29). -->
   <section class="section closing" id="price">
     <div class="wrap split split--stack">
       <div>
@@ -101,7 +103,7 @@ const to = linker(lang);
       <div>
         <p>{t("price.body")}</p>
         <p class="small muted">{t("price.legal")}</p>
-        <p class="xref small" set:html={t("offer.xref_html", { modules: to("/modules/") })} />
+        <p class="xref small" set:html={t("offer.xref_html", { modules: appLink(ext.hubModules, lang) })} />
       </div>
     </div>
   </section>

@@ -39,7 +39,7 @@
   "offer.xref_html": "Looking for learning modules for a class? <a href=\"{modules}\">They have their own page</a>.",
   "llm.eyebrow": "Large language models",
   "llm.title": "We use LLMs. We do not take their word for it.",
-  "llm.body": "Large language models (LLMs) help us write software. What they write is tested before anyone uses it, a person decides what goes in, and you try it with your own cases during the pilot. If something has not been checked, we tell you.",
+  "llm.body": "Large language models (LLMs) help us write software. What they write is tested before anyone uses it, a person decides what goes in, and you try it with your own cases during the pilot.",
   "llm.show_html": "We show you a prototype in person, with invented data, and say plainly what is finished and what is not. <a href=\"{contact}\">Ask to see one</a>.",
   "consulting.eyebrow": "Consulting",
   "consulting.title": "From a concern to a change that works.",
