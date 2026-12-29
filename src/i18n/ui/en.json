@@ -1,7 +1,7 @@
 {
   "meta.title": "entrosana: Made for the way you learn",
   "meta.titleFormat": "{title} | entrosana",
-  "meta.description": "Practical learning modules for schools and families, consulting and pilots for the back office, and an open-source platform. Hosted in Switzerland.",
+  "meta.description": "Practical learning modules for schools and families, consulting and pilots for the back office, and an open-source platform. Hosted in Switzerland, with international reach.",
   "skip": "Skip to content",
   "nav.homeAria": "entrosana — home",
   "nav.primaryAria": "Primary",
@@ -34,7 +34,7 @@
   "foot.technology": "Technology",
   "foot.residency": "Data and languages",
   "foot.language": "Language",
-  "foot.region": "Hosted in Switzerland",
+  "foot.region": "Hosted in Switzerland, with international reach",
   "foot.languages": "We work with you in English, German or Spanish",
   "foot.openSource": "Open source · AGPL-3.0",
   "hint.text": "This page is also available in English.",

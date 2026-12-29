@@ -1,7 +1,7 @@
 {
   "meta.title": "entrosana: Gemacht für deine Art zu lernen",
   "meta.titleFormat": "{title} | entrosana",
-  "meta.description": "Praxisnahe Lernmodule für Schulen und Familien, Beratung und Pilotprojekte fürs Backoffice und eine Open-Source-Plattform. In der Schweiz gehostet.",
+  "meta.description": "Praxisnahe Lernmodule für Schulen und Familien, Beratung und Pilotprojekte fürs Backoffice und eine Open-Source-Plattform. In der Schweiz gehostet, international tätig.",
   "skip": "Zum Inhalt springen",
   "nav.homeAria": "entrosana – Startseite",
   "nav.primaryAria": "Hauptmenü",
@@ -34,7 +34,7 @@
   "foot.technology": "Technik",
   "foot.residency": "Daten und Sprachen",
   "foot.language": "Sprache",
-  "foot.region": "In der Schweiz gehostet",
+  "foot.region": "In der Schweiz gehostet, international tätig",
   "foot.languages": "Wir arbeiten mit dir auf Deutsch, Englisch oder Spanisch",
   "foot.openSource": "Open Source · AGPL-3.0",
   "hint.text": "Diese Seite gibt es auch auf Deutsch.",

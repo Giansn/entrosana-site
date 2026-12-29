@@ -1,7 +1,7 @@
 {
   "meta.title": "entrosana: hecho para su forma de aprender",
   "meta.titleFormat": "{title} | entrosana",
-  "meta.description": "Módulos de aprendizaje prácticos para escuelas y familias, consultoría y proyectos piloto administrativos, y plataforma de código abierto. Alojada en Suiza.",
+  "meta.description": "Módulos de aprendizaje prácticos para escuelas y familias, consultoría y proyectos piloto administrativos, y plataforma de código abierto. Alojada en Suiza, con alcance internacional.",
   "skip": "Saltar al contenido",
   "nav.homeAria": "entrosana: página de inicio",
   "nav.primaryAria": "Menú principal",
@@ -34,7 +34,7 @@
   "foot.technology": "Tecnología",
   "foot.residency": "Datos e idiomas",
   "foot.language": "Idioma",
-  "foot.region": "Alojado en Suiza",
+  "foot.region": "Alojado en Suiza, con alcance internacional",
   "foot.languages": "Trabajamos con usted en español, inglés o alemán",
   "foot.openSource": "Código abierto · AGPL-3.0",
   "hint.text": "Esta página también está en español.",
