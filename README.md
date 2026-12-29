@@ -14,6 +14,8 @@ The branch `com-live` is what is online at entrosana.com.
 ## Design
 In light, the default: a light cyan ground `#cdeef4`, paper `#f5fffe`, teal `#06606f`. In dark: graphite `#1b1e24` with cyan `#2bd4e8`. And the spiral mark. Only the switch in the header changes the theme (`localStorage["entrosana-theme"]`); the setting of the operating system does not (owner's decision).
 
+There is one dividing line, everywhere and also inside boxes: it fades out at both ends (`--trenn`, upright between columns `--trenn-hoch`, both in `src/styles/global.css`). Buttons, fields, menus, chips and drawings keep a closed outline; boxes have none in light and this line on all four edges in dark. One line per heading: a section whose heading stands directly before a group with a line of its own draws none (`section--open`).
+
 ## Languages
 English is the source and has the plain addresses, German and Spanish have their own (`/de/…`, `/es/…`). The texts are in `src/i18n/<bundle>/{en,de,es}.json`; `pnpm i18n:check` finds missing and outdated translations. The legal texts are in `src/legal/<page>.<language>.html`; there the German version binds. More in [`src/i18n/README.md`](src/i18n/README.md).
 

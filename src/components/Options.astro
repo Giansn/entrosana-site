@@ -29,10 +29,10 @@ const columns = ["example", "build", "not"] as const;
 </div>
 
 <style>
-  .opt { border-top: 1px solid var(--line); }
+  .opt { border-top: 1px solid var(--line); border-image: var(--trenn) 1; }
   .opt ul { list-style: none; margin: 0; padding: 0; }
   .opt__head { display: none; }
-  .opt__row { padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+  .opt__row { padding-block: 1.4rem; border-bottom: 1px solid var(--line); border-image: var(--trenn) 1; }
   .opt__name { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .7rem; }
   .opt__name h3, .opt__name p { margin: 0; }
   .opt__name p { font-family: var(--font-mono); font-size: var(--step--1); color: var(--seal); }
@@ -52,7 +52,7 @@ const columns = ["example", "build", "not"] as const;
   }
   @media (min-width: 1000px) {
     .opt__head, .opt__row { display: grid; grid-template-columns: 12.5rem 1fr; gap: 2rem; align-items: baseline; }
-    .opt__head { padding-block: .9rem; border-bottom: 1px solid var(--line); }
+    .opt__head { padding-block: .9rem; border-bottom: 1px solid var(--line); border-image: var(--trenn) 1; }
     .opt__name { display: block; margin: 0; }
     .opt__name p { margin-top: .25rem; }
     .opt dt { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -32,7 +32,6 @@
   --ink-2:     #C6CAD1;
   --muted:     #B8BDC7;   /* was #8F95A1: 4.5:1 also where the ground glow lightens the page (UX pass 2026-12-01) */
   --line:      #454E60;
-  --line-2:    #525C70;   /* new: live --line-2 */
   --control:   #7A8497;   /* was #5A6273 (live --line-ui): 2.1:1 around a form field; a control's edge needs 3:1 (WCAG 1.4.11), now 3.4:1 */
   --seal:      #2bd4e8;
   --seal-2:    #7FE7F3;   /* new: live --seal-2 */
@@ -74,7 +73,6 @@
     --ink-2:     #CDD1D8;
     --muted:     #BCC1CA;
     --line:      #505A6E;
-    --line-2:    #5E6980;
     --surface:   #2C323E;
     --surface-2: #282D36;
   }
@@ -89,7 +87,6 @@
   --ink-2:     #3A3F49;
   --muted:     #4F545D;   /* was #6C7078: under 4.5:1 on the cyan ground */
   --line:      #86A0A6;
-  --line-2:    #2C313B;
   --control:   #7F979E;
   --seal:      #06606F;   /* was #077183: 3.6:1 as small text on the cyan ground, now 4.6:1 */
   --seal-2:    #055563;
@@ -177,35 +174,41 @@ strong, b { font-weight: 700; }
   flex-direction: column;
   justify-content: center;
 }
-/* tinted band = live .section--ink. Dark subpages: live leaves it untinted,
-   only the hairlines (the fade lives in design-polish.css, front page only). */
+/* ── the dividing line (owner 2026-12-29: «make sure you use ours always, also in the boxes») ──
+   One definition for the whole site: it fades out at both ends. --trenn lies (between sections and rows),
+   --trenn-hoch stands (between columns). Always written as «border-…: 1px solid var(--line); border-image: var(--trenn) 1»,
+   never as a background: only so do high contrast and print fall back to the plain line. A line stands between two
+   things: no closing line under a list or a group that ends its section, because the section's own line follows. */
+:root {
+  --trenn-ton: color-mix(in srgb, var(--seal) 45%, transparent);   /* dark: was 26 %, too faint to separate anything; same as on the platform's profile page */
+  --trenn: linear-gradient(90deg, transparent, var(--trenn-ton) 18%, var(--trenn-ton) 82%, transparent);
+  --trenn-hoch: linear-gradient(180deg, transparent, var(--trenn-ton) 18%, var(--trenn-ton) 82%, transparent);
+  --rand: var(--trenn), var(--trenn), var(--trenn-hoch), var(--trenn-hoch);   /* the four edges of a closed box, dark only (cards.css) */
+  --rand-ton: transparent;                                                    /* the plain edge under them */
+}
+:root[data-theme="light"] { --trenn-ton: color-mix(in srgb, var(--seal) 60%, transparent); --rand: none; }
+@media print, (forced-colors: active) { :root { --trenn: none; --trenn-hoch: none; --rand-ton: var(--line); } }
+
+/* tinted band = live .section--ink. Dark subpages: live leaves it untinted (the fade
+   lives in design-polish.css, front page only). Its lines are those of every section. */
 .band {
   background: transparent;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
 }
 [data-page="home"] .band {
   background: linear-gradient(to bottom, transparent 0, var(--bg-2) 140px, var(--bg-2) calc(100% - 140px), transparent 100%);
 }
-.band + .band { border-top: 0; }
 :root[data-theme="light"] .band { background: linear-gradient(180deg, transparent 0, #E2F1F3 8%, #E2F1F3 92%, transparent 100%); }
 
 .section + .section { position: relative; }
-.section:not(.band) + .section:not(.band)::before,
-.band + .band::before {
+.section + .section::before {
   content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-  width: min(var(--wrap, 1140px), calc(100% - 3rem)); height: 1px;
+  width: min(var(--wrap, 1140px), calc(100% - 3rem));
   pointer-events: none;
-  background: linear-gradient(90deg, transparent,
-    color-mix(in srgb, var(--seal) 26%, transparent) 18%,
-    color-mix(in srgb, var(--seal) 26%, transparent) 82%, transparent);
+  border-top: 1px solid var(--line); border-image: var(--trenn) 1;
 }
-:root[data-theme="light"] .section:not(.band) + .section:not(.band)::before,
-:root[data-theme="light"] .band + .band::before {
-  background: linear-gradient(90deg, transparent,
-    color-mix(in srgb, var(--seal) 60%, transparent) 18%,
-    color-mix(in srgb, var(--seal) 60%, transparent) 82%, transparent);
-}
+/* One line per heading (owner 2026-12-29: «this is overdone»): a section whose heading stands directly before a group
+   that starts with a line of its own draws none. With a sentence between the two, both lines stay. */
+.section + .section--open::before { content: none; }
 
 /* text inside a band */
 .band :is(h1, h2, h3) { color: #F2F3F0; }
@@ -574,7 +577,7 @@ body:not([data-page="home"]) .band :is(.intro, .evidence li) { color: #c7cbd2; }
      scrollbar's width, see .section:has(.steps)) */
   .steps::before {
     content: ""; position: absolute; top: 1.45rem; left: 0; right: calc(50% - 50vw); height: 1px;
-    background: linear-gradient(90deg, var(--seal) 0, var(--line) 45rem, var(--line));
+    background: linear-gradient(90deg, var(--seal) 0, var(--line) 45rem, transparent);   /* open end: it fades, like every line here */
   }
   .section:has(.steps) { overflow-x: clip; }
   .steps > li { padding-top: 0; }
@@ -608,13 +611,14 @@ body:not([data-page="home"]) .band :is(.intro, .evidence li) { color: #c7cbd2; }
    Replaces the blocks "facts", "forms" and the .prose block in global.css. */
 
 /* ── facts: key / value rows (live site.css .facts/.fact) ─────────────────── */
-.facts { display: grid; gap: 0; list-style: none; border-top: 1px solid var(--line); }
+.facts { display: grid; gap: 0; list-style: none; border-top: 1px solid var(--line); border-image: var(--trenn) 1; }
 .fact {
   display: grid;
   gap: .5rem;
   padding-block: 1.4rem;                         /* 22.4px */
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); border-image: var(--trenn) 1;
 }
+.facts:not(:has(+ p)) > .fact:last-child { border-bottom: 0; }
 @media (min-width: 760px) {
   .fact { grid-template-columns: 14rem 1fr; gap: 2rem; align-items: baseline; }   /* 224px | 1fr, gap 32px */
 }
@@ -632,11 +636,8 @@ body:not([data-page="home"]) .band :is(.intro, .evidence li) { color: #c7cbd2; }
    a 1rem bottom margin; that is what sets the row height there */
 .split .fact > .fact__k,
 .split .fact > .fact__v { margin: 0 0 1rem; }
-/* on a band (live .section--ink): the stronger hairline and the lighter value */
-.band .facts, .band .fact { border-color: var(--line-2); }
+/* on a band (live .section--ink): the lighter value */
 .band .fact__v { color: #c7cbd2; }
-:root[data-theme="light"] .band .facts,
-:root[data-theme="light"] .band .fact { border-color: var(--line); }
 :root[data-theme="light"] .band .fact__v { color: var(--ink-2); }
 
 
@@ -725,11 +726,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
    language of modules.css (.tabs): seal fill plus a 2px bar, on a fading rule */
 .choice { position: relative; display: flex; flex-wrap: wrap; gap: .3rem; }
 .choice::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--seal) 26%, transparent), transparent 82%);
-}
-:root[data-theme="light"] .choice::after {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--seal) 60%, transparent), transparent 82%);
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  border-top: 1px solid var(--line); border-image: var(--trenn) 1;
 }
 .choice label {
   position: relative; z-index: 1;
@@ -762,7 +760,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
                 p = prose · .link = .tool__more · .chip = .tool__state */
 .section [data-shape="offer"],
 .section [data-shape="ladder"] { display: grid; grid-template-columns: 1fr; gap: 0; }
-.section [data-shape="offer"] { border-top: 1px solid var(--line); }
+.section [data-shape="offer"] { border-top: 1px solid var(--line); border-image: var(--trenn) 1; }
 /* §2e: the ladder is one panel with the rows nested in it */
 .section [data-shape="ladder"] {
   background: color-mix(in srgb, var(--surface) 55%, transparent);
@@ -775,7 +773,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   display: flex; flex-direction: column; gap: .5rem;            /* live .tool below the breakpoint */
   background: none;
   border: 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); border-image: var(--trenn) 1;
   border-radius: 0;
   box-shadow: none;
   padding: 1.7rem 0;                                            /* 27.2px */
@@ -971,7 +969,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
     background: none; border: 0; box-shadow: none;
     padding: 0 2.2rem 0 0;                                      /* 35.2px */
   }
-  .section [data-shape="spectrum"] > .card + .card { border-left: 1px solid var(--line); padding-left: 2.2rem; }
+  .section [data-shape="spectrum"] > .card + .card { border-left: 1px solid var(--line); border-image: var(--trenn-hoch) 1; padding-left: 2.2rem; }
   /* the node on the axis above each tier */
   .section [data-shape="spectrum"] > .card::after {
     content: ""; position: absolute; top: -1.95rem; left: 0;
@@ -1133,11 +1131,9 @@ html:not([lang="en"]) :is(h1, h2, h3) { hyphens: auto; overflow-wrap: break-word
 .prose a, p a:not([class]), li a:not([class]) { text-decoration-thickness: 1px; }
 
 /* ── disclosure: the deeper layer ──────────────────────────────────────── */
-.more-list { margin-top: 1.6rem; border-top: 1px solid var(--line); }
-.band .more-list, .band .more--row { border-color: var(--line-2); }
-:root[data-theme="light"] .band .more-list,
-:root[data-theme="light"] .band .more--row { border-color: var(--line); }
-.more--row { border-bottom: 1px solid var(--line); }
+.more-list { margin-top: 1.6rem; border-top: 1px solid var(--line); border-image: var(--trenn) 1; }
+.more--row { border-bottom: 1px solid var(--line); border-image: var(--trenn) 1; }
+.more-list > .more--row:last-child { border-bottom: 0; }
 .more > summary { cursor: pointer; list-style: none; }
 .more > summary::-webkit-details-marker { display: none; }
 .more--row > summary {

@@ -1,27 +1,46 @@
 /* Card groups: B · divided frame (owner 2026-12-01, «i like the b3»; replaces the dark filled boxes).
-   One frame for the group, columns split by hair lines, like plates in a book (Oxide, IBM).
+   One line above the group, columns split by upright ones, like plates in a book (Oxide, IBM); the line itself: global.css.
    Scope: plain card grids only. Grids with a data-shape (service offer rows, deploy tiers) keep their own
    layout, so they are excluded here. `html:root` lifts the card rule above `.band .card` and the light-theme
    `:root[data-theme="light"] .band .card` in global.css, independent of import order. */
 .grid:not([data-shape]):has(> .card) {
-  gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  gap: 0; border-top: 1px solid var(--line); border-image: var(--trenn) 1;
 }
 html:root .grid:not([data-shape]) > .card {
   background: none; border: 0; border-radius: 0; box-shadow: none; padding: 1.9rem 2rem 2.1rem;
 }
 @media (min-width: 820px) {
-  html:root .grid:not([data-shape]) > .card + .card { border-left: 1px solid var(--line); }
+  html:root .grid:not([data-shape]) > .card + .card { border-left: 1px solid var(--line); border-image: var(--trenn-hoch) 1; }
   html:root .grid:not([data-shape]) > .card:first-child { padding-left: 0; }
   html:root .grid:not([data-shape]) > .card:last-child { padding-right: 0; }
 }
 @media (max-width: 819.98px) {
   html:root .grid:not([data-shape]) > .card { padding-left: 0; padding-right: 0; }
-  html:root .grid:not([data-shape]) > .card + .card { border-top: 1px solid var(--line); }
+  html:root .grid:not([data-shape]) > .card + .card { border-top: 1px solid var(--line); border-image: var(--trenn) 1; }
 }
 /* two columns with more than one row (home, «What you can rely on»): every row starts at the left edge without a line,
-   rows are split by the same hair line */
+   rows are split by one line across both columns, drawn by the first card of the row */
 @media (min-width: 820px) {
   html:root .grid--2:not([data-shape]) > .card:nth-child(odd) { border-left: 0; padding-left: 0; }
   html:root .grid--2:not([data-shape]) > .card:nth-child(even) { padding-right: 0; }
-  html:root .grid--2:not([data-shape]) > .card:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  html:root .grid--2:not([data-shape]) > .card:nth-child(2n + 3)::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 200%;
+    border-top: 1px solid var(--line); border-image: var(--trenn) 1;
+  }
+}
+
+/* Closed boxes: the first module, the forms, the contents of the privacy page, the figures; on phones the three set-ups.
+   In light their own ground is the edge, so they need no outline: our line on a white edge would make the corners look
+   flared. In dark the ground is barely lighter, there the same line stands on all four edges (--rand, global.css).
+   Things people click or fill in (buttons, fields, menus) keep a closed outline: that edge says «here». */
+html:root :is(.card.avail, .card.market__form, .card.access__form, .toc, .dl__grid, .dt, .hs, [data-shape="spectrum"] > .card) {
+  border-color: var(--rand-ton);                /* transparent, keeps the size; plain on paper and in high contrast */
+  background-image: var(--rand);
+  background-size: 100% 1px, 100% 1px, 1px 100%, 1px 100%;
+  background-position: top, bottom, left, right;
+  background-repeat: no-repeat;
+  background-origin: border-box;
+}
+@media (min-width: 820px) {
+  html:root [data-shape="spectrum"] > .card { background-image: none; }   /* columns from here on, no boxes */
 }
