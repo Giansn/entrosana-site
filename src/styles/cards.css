@@ -1,6 +1,6 @@
 /* Card groups: B · divided frame (owner 2026-12-01, «i like the b3»; replaces the dark filled boxes).
    One line above the group, columns split by upright ones, like plates in a book (Oxide, IBM); the line itself: global.css.
-   Scope: plain card grids only. Grids with a data-shape (service offer rows, deploy tiers) keep their own
+   Scope: plain card grids only. Grids with a data-shape (the columns of /technology/) keep their own
    layout, so they are excluded here. `html:root` lifts the card rule above `.band .card` and the light-theme
    `:root[data-theme="light"] .band .card` in global.css, independent of import order. */
 .grid:not([data-shape]):has(> .card) {

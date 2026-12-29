@@ -755,48 +755,14 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .choice input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 
 
-/* ── row registers (live shapes.css §2b ladder, §2k offer, §2e, §3, §3a) ────
-   markup: data-shape="offer" | "ladder" on the .grid that holds the cards.
-   card → row:  .card__head = .tool__head · .for = .tool__who ·
-                p = prose · .link = .tool__more · .chip = .tool__state */
-.section [data-shape="offer"],
-.section [data-shape="ladder"] { display: grid; grid-template-columns: 1fr; gap: 0; }
-.section [data-shape="offer"] { border-top: 1px solid var(--line); border-image: var(--trenn) 1; }
-/* §2e: the ladder is one panel with the rows nested in it */
-.section [data-shape="ladder"] {
-  background: color-mix(in srgb, var(--surface) 55%, transparent);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: .4rem clamp(1.2rem, .6rem + 2vw, 2.6rem);          /* 6.4px 38.4px */
-}
-.section [data-shape="offer"] > .card,
-.section [data-shape="ladder"] > .card {
-  display: flex; flex-direction: column; gap: .5rem;            /* live .tool below the breakpoint */
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--line); border-image: var(--trenn) 1;
-  border-radius: 0;
-  box-shadow: none;
-  padding: 1.7rem 0;                                            /* 27.2px */
-}
-.section [data-shape="offer"] > .card:last-child,
-.section [data-shape="ladder"] > .card:last-child { border-bottom: 0; }
-/* the name: these rows are .tool, not .card, on live → sans h3 at the UA 1.17em */
-.section [data-shape="offer"] > .card h3,
-.section [data-shape="ladder"] > .card h3 {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 1.17em;                                            /* 19.66px */
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -.01em;
-}
+/* ── card grids with a shape (live shapes.css) ─────────────────────────────
+   markup: data-shape on the .grid that holds the cards; in use: "spectrum" (below).
+   The rows of the first pages ("offer", "ladder", "strata") went on 2026-12-29: no page used them any more. */
 
-/* row internals shared by every register shape */
+/* the inside of a card, the same in every shape */
 .section [data-shape] > .card > .card__head {
   display: flex; flex-wrap: nowrap; align-items: baseline; justify-content: space-between; gap: .5rem;
 }
-.section [data-shape="offer"] > .card > .card__head { flex-wrap: wrap; gap: .8rem; }
 .section [data-shape] > .card > .for {
   margin: 0;
   max-width: none;
@@ -832,90 +798,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   border-color: color-mix(in srgb, var(--seal) 40%, var(--line));
 }
 
-@media (min-width: 820px) {
-  .section [data-shape="ladder"] > .card {
-    display: grid;
-    grid-template-columns: 17rem minmax(0, 1fr);                /* 272px | 1fr */
-    gap: .35rem 3rem;                                           /* 5.6px 48px */
-    align-items: start;
-  }
-  .section [data-shape="ladder"] > .card > .card__head { grid-column: 1; grid-row: 1; }
-  .section [data-shape="ladder"] > .card > .for { grid-column: 1; grid-row: 2; }
-  .section [data-shape="ladder"] > .card > :not(.card__head):not(.for) { grid-column: 2; margin: 0 0 .5rem; }
-}
-@media (min-width: 860px) {
-  .section [data-shape="offer"] > .card {
-    display: grid;
-    grid-template-columns: 17rem minmax(0, 1fr);
-    gap: .35rem 3rem;
-    align-items: start;
-  }
-  .section [data-shape="offer"] > .card > .card__head { grid-column: 1; grid-row: 1; }
-  .section [data-shape="offer"] > .card > .for { grid-column: 1; grid-row: 2; }
-  .section [data-shape="offer"] > .card > :not(.card__head):not(.for) { grid-column: 2; margin: 0 0 .6rem; }
 
-  /* §3: the name sizes row 1 alone; the label sits right under it and the
-     prose spans both tracks beside them */
-  .section [data-shape="offer"] > .card,
-  .section [data-shape="ladder"] > .card { grid-template-rows: min-content auto min-content; position: relative; }
-  .section [data-shape="offer"] > .card > .card__head,
-  .section [data-shape="ladder"] > .card > .card__head { grid-row: 1; align-self: start; }
-  .section [data-shape="offer"] > .card > .for,
-  .section [data-shape="ladder"] > .card > .for { grid-row: 2; align-self: start; margin-top: .1rem; }
-  .section [data-shape="offer"] > .card > p:not(.for):not(.tag),
-  .section [data-shape="ladder"] > .card > p:not(.for):not(.tag) { grid-row: 1 / span 2; margin: 0; }
-  .section [data-shape="offer"] > .card > .link,
-  .section [data-shape="ladder"] > .card > .link { grid-row: 3; }
-
-  /* §3a: the seal-tinted rule between the naming column and the prose */
-  .section [data-shape="offer"] > .card::before,
-  .section [data-shape="ladder"] > .card::before {
-    content: "";
-    position: absolute;
-    left: calc(17rem + 1.5rem);                                 /* 296px */
-    top: 1.7rem;
-    bottom: 1.7rem;
-    width: 1px;
-    background: color-mix(in srgb, var(--seal) 30%, transparent);
-  }
-  :root[data-theme="light"] .section [data-shape="offer"] > .card::before,
-  :root[data-theme="light"] .section [data-shape="ladder"] > .card::before {
-    background: color-mix(in srgb, var(--seal) 60%, transparent);
-  }
-}
-
-
-/* ── strata (live §2i, roadmap "The foundation is built") ───────────────────
-   markup: data-shape="strata" on #today .grid. DOM order bottom-up. */
-.section [data-shape="strata"] { display: flex; flex-direction: column-reverse; gap: .4rem; }
-.section [data-shape="strata"] > .card {
-  display: flex; flex-direction: column; gap: .5rem;
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--verify);
-  border-radius: 6px;
-  box-shadow: none;
-  padding: 1.3rem 1.5rem;                                       /* 20.8px 24px */
-}
-@media (min-width: 860px) {
-  .section [data-shape="strata"] > .card:nth-child(2) { margin-right: 3rem; }
-  .section [data-shape="strata"] > .card:nth-child(3) { margin-right: 6rem; }
-  .section [data-shape="strata"] > .card {
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);                /* 240px | 1fr */
-    grid-template-rows: min-content auto min-content;
-    gap: .3rem 2.5rem;                                          /* 4.8px 40px */
-    align-items: start;
-  }
-  .section [data-shape="strata"] > .card > .card__head { grid-column: 1; grid-row: 1; align-self: start; }
-  .section [data-shape="strata"] > .card > .for { grid-column: 1; grid-row: 2; align-self: start; margin-top: .1rem; }
-  .section [data-shape="strata"] > .card > :not(.card__head):not(.for) { grid-column: 2; margin: 0 0 .4rem; }
-  .section [data-shape="strata"] > .card > p:not(.for):not(.tag) { grid-row: 1 / span 2; margin: 0; }
-}
-/* LIVE QUIRK (light only): the ink-section card rule outranks the strata
-   rule, so the slabs turn solid white with the card shadow, and "built"
-   falls back to ink-2. Drop these two rules to keep the translucent slab. */
-:root[data-theme="light"] .band [data-shape="strata"] > .card { background: var(--surface); box-shadow: var(--shadow); }
+/* light only: in a band the state word is ink-2, "built" too (as on live) */
 :root[data-theme="light"] .band .chip { color: var(--ink-2); }
 
 
@@ -936,7 +820,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 
 /* ── spectrum (live §2c + §7/7a, the tier columns) ──────────────────────────
-   markup: data-shape="spectrum" on service .tiers and on roadmap #tiers .grid */
+   markup: data-shape="spectrum" on the .tiers of /technology/ */
 .section [data-shape="spectrum"] {
   display: grid;
   grid-template-columns: 1fr;
@@ -978,16 +862,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   }
   .section [data-shape="spectrum"] > .card + .card::after { left: 2.2rem; }
 }
-/* roadmap tiers: the "still needs" line is live .deploy__fact (mono, ink-2) */
-#tiers [data-shape="spectrum"] > .card > p:not(.tag) {
-  flex: 0 0 auto;
-  margin: .5rem 0 1rem;
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  line-height: 1.6;
-  color: var(--ink-2);
-}
-#tiers [data-shape="spectrum"] > .card > p:not(.tag) strong { font-weight: 400; }
 /* live turns the tier columns into white cards in light (ink section) with no
    padding, so the text sits flush on the card edge; kept open as in dark */
 @media (min-width: 820px) {
@@ -1017,33 +891,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 
 
-/* ── figures (live shapes.css §4): only needed if a live SVG figure is
-   pasted in (scope rings, adapters). The HTML figures style themselves. ── */
-.diagram {
-  margin-top: 2.4rem;                                           /* 38.4px */
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--surface) 55%, transparent);
-  padding: clamp(.9rem, .5rem + 1.5vw, 1.6rem);                 /* 25.6px */
-  overflow: hidden;
-}
-.diagram svg { display: block; width: 100%; height: auto; }
-.diagram text { font-family: var(--font-mono); fill: var(--ink); font-size: 12px; }
-.diagram .small { font-size: 10px; fill: var(--muted); }
-.diagram .accent { fill: var(--seal); }
-.diagram .trail { stroke: var(--verify); }
-.diagram-mobile { display: none; }
-@media (max-width: 719px) {
-  .diagram svg { display: none; }
-  .diagram-mobile { display: grid; gap: .35rem; font-family: var(--font-mono); font-size: var(--step--1); }
-  .diagram-mobile strong { font-weight: 500; color: var(--seal); }
-  .diagram-mobile .muted { color: var(--muted); }
-  .diagram-mobile .accent { color: var(--seal); }
-}
-.diagram--scope .ring { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; fill: var(--ink-2); }
-.diagram--scope .ring--in { font-size: 15px; fill: var(--seal); }
-
-
 /* ── long-form text (live .legal) ─────────────────────────────────────────── */
 .prose { max-width: 70ch; }                                     /* 595px */
 .prose h2 {
@@ -1064,9 +911,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .legal-wrap .prose > h2:first-child { margin-top: .8rem; }
 
 
-/* live ladder rows keep the card radius (shapes.css 2f): the separators curl up at the ends */
-.section [data-shape="ladder"] > .card { border-radius: 14px; }
-
 /* ── fixes from the cross-check against live ── */
 /* whole card clickable through its one link (single tab stop, as live's stretched link) */
 .card--link .link::before { content: ""; position: absolute; inset: 0; border-radius: inherit; }
@@ -1078,15 +922,13 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .tag.tag { color: var(--seal); }
 /* text-link hover: only register rows, CTA groups and jump links underline on live */
 .card .link:hover { border-bottom-color: transparent; }
-.section [data-shape="offer"] > .card .link:hover, .actions .link:hover, .toc a:hover { border-bottom-color: currentColor; }
+.actions .link:hover, .toc a:hover { border-bottom-color: currentColor; }
 /* heading measures */
 .h2:has(+ .human) { max-width: 24ch; margin-bottom: 2.5rem; }
 #hub .h2 { max-width: 20ch; margin-bottom: 2.5rem; }
 
 /* register-row links stay text-wide in the row grids (live: inline a inside p.tool__more) */
 .section [data-shape] > .card > .link { justify-self: start; border-bottom: 0; }
-/* live draws the offer hover line right under the glyphs */
-.section [data-shape="offer"] > .card > .link:hover { text-decoration: underline 1px; text-underline-offset: .2em; text-decoration-skip-ink: none; }
 /* muted notes stay muted inside cards (.card p would win) */
 .card p.muted, .card .muted { color: var(--muted); }
 /* the band before the footer: one rule, not two */
