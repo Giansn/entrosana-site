@@ -488,8 +488,9 @@ body:not([data-page="home"]) .band :is(.intro, .evidence li) { color: #c7cbd2; }
 /* "for …" line = live .tool__who */
 .card .for { font-family: var(--font-mono); font-size: var(--step--1); color: var(--seal); margin: 0; }
 
-/* a keyword stays on one line: «the elements», «self-care» never break apart (owner screenshot 2026-12-01) */
-.for.keys > span { white-space: nowrap; }
+/* a keyword stays on one line: «the elements», «self-care» never break apart (owner screenshot 2026-12-01);
+   only one that is wider than its whole column does, with larger letters */
+.for.keys > span { display: inline-block; max-width: 100%; }
 
 /* card head = live .tool__head: inline on subpages (site.css), stacked on home (design-polish.css) */
 .card__head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
@@ -1306,3 +1307,24 @@ html:not([lang="en"]) :is(h1, h2, h3) { text-wrap-style: balance; hyphenate-limi
    seal tone is darker in the light theme and lighter in the dark one, so it
    serves both. Measured where the label lands: pruef-site/etikett.cjs. */
 .hero__top > .eyebrow { color: var(--seal-2); }
+
+
+/* ══ LARGER LETTERS (2026-12-28) ═══════════════════════════════════════════
+   Who sets larger letters in the browser gets less room: at 24px a phone of 320px holds what 213px hold with the
+   usual 16px. In a media query em is that letter size, so what is 20em wide is the narrowest phone with usual
+   letters; below that, things that stand side by side go below each other. With usual letters no screen is
+   that narrow, and nothing changes. The menu bar does the same with its burger (nav.css). */
+@media (max-width: 19.98em) {
+  .chip,
+  .section [data-shape] .chip { white-space: normal; }
+  .card__head,
+  .section [data-shape] > .card > .card__head { flex-wrap: wrap; }
+  .eyebrow { overflow-wrap: anywhere; }
+}
+
+
+/* ══ ON PAPER (2026-12-28) ═════════════════════════════════════════════════
+   Browsers leave out backgrounds: the pale letters of the main button stood on white. The menu bar is left out in nav.css. */
+@media print {
+  .btn { --seal-ink: #16181d; }
+}

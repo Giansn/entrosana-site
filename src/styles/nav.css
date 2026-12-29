@@ -1,6 +1,9 @@
 /* Header island (SiteNav.tsx + ThemeToggle.tsx). Plain global CSS: Astro's
    scoped styles do not reach markup rendered by framework components.
-   Values measured on entrosana.com (site.css → blocks-bridge.css → shapes.css). */
+   Values measured on entrosana.com (site.css → blocks-bridge.css → shapes.css).
+   The widths at which the bar changes stand in em: there it is the letter size set in the browser, so with
+   larger letters the burger comes earlier and nothing leaves the bar (2026-12-28). The comments name the
+   widths at the usual 16px: 23.75em = 380px, 47.5em = 760px, 56.25em = 900px, 68.75em = 1100px. */
 
 /* the floating pill = header.nav itself */
 .nav {
@@ -30,7 +33,7 @@
   padding: .6rem 1.5rem;
 }
 /* wide bar: the button sits as far from the bar's end as from its top and bottom, (60 - 40) / 2 */
-@media (min-width: 760px) {
+@media (min-width: 47.5em) {
   .nav .nav__bar { padding-right: 10px; }
 }
 /* short screens: the sticky pill takes less of the height (owner 2026-12-01: fit the screen); after the 60px rule so it wins */
@@ -168,7 +171,7 @@
 .nav__burger { display: none; }
 
 /* below 760px: burger + floating panel under the pill */
-@media (max-width: 759.98px) {
+@media (max-width: 47.49875em) {
   .nav { --nav-ctl: 44px; }           /* full touch size */
   .nav .nav__bar { position: relative; }
   .nav__menu,
@@ -307,7 +310,7 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
 
 /* phones: the button stays in the bar, visible without opening anything
    (the burger menu carries no second language list) */
-@media (max-width: 759.98px) {
+@media (max-width: 47.49875em) {
   /* four things in the narrow bar: nothing shrinks, the gaps tighten */
   .nav:has(.nav__langs) .nav__bar { --nav-gap: .55rem; padding-inline: 1rem; }
   .nav__burger, .lang__button, .theme { flex: none; }
@@ -324,7 +327,7 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
    file). One language (today) leaves the bar exactly as it was. */
 .nav:has(.nav__langs) .nav__link,
 .nav:has(.nav__langs) .nav__cta { white-space: nowrap; }
-@media (min-width: 900px) and (max-width: 1099.98px) {
+@media (min-width: 56.25em) and (max-width: 68.74875em) {
   .nav:has(.nav__langs) .nav__bar { --nav-gap: 1rem; padding-left: 1.1rem; }
   .nav:has(.nav__langs) .nav__links { gap: 1rem; }
   .nav:has(.nav__langs) .lang__button { padding-inline: .7rem; }
@@ -332,12 +335,21 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
 }
 
 /* very narrow phones: with the language button in the bar the spiral alone is the brand */
-@media (max-width: 379.98px) {
+@media (max-width: 23.74875em) {
   .nav:has(.nav__langs) .brand__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
+/* larger letters on a phone: the sign, the gaps and the ends of the bar do not grow with them, so that all three
+   buttons stay in the bar (20em = 320px: with usual letters no phone is narrower) */
+@media (max-width: 19.98em) {
+  .nav:has(.nav__langs) .nav__bar { --nav-gap: 6px; padding-inline: 12px; }
+  .nav:has(.nav__langs) .brand__mark { width: 41px; height: 41px; }
+  .nav:has(.nav__langs) .lang__button { padding-inline: 10px; }
+  .nav .nav__langs + .theme { margin-left: 0; }
+}
+
 /* five header items (About added 2026-12-03): keep one line between 760 and 900px */
-@media (min-width: 760px) and (max-width: 899.98px) {
+@media (min-width: 47.5em) and (max-width: 56.24875em) {
   .nav .nav__bar { --nav-gap: .9rem; padding-left: 1rem; }   /* .nav prefix: the base rule .nav .nav__bar otherwise wins */
   .nav__links { gap: .85rem; }
   .nav__links .nav__link, .nav__cta { white-space: nowrap; }   /* the bar's own links: as `.nav__links a` it also reached the dropdown, whose descriptions then ran out of their box in one line */
@@ -401,7 +413,7 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
 .nav__sub-link:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .nav__sub-link:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px; }
 
-@media (min-width: 760px) {
+@media (min-width: 47.5em) {
   .nav__item--sub:hover > .nav__sub,
   .nav__item--sub:focus-within > .nav__sub,
   .nav__item--sub[data-sub-open="true"] > .nav__sub { display: block; }
@@ -409,7 +421,7 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
   .nav__item--sub[data-sub-open="true"] > .nav__sub-toggle::after { margin-top: .2em; transform: rotate(225deg); }
 }
 
-@media (max-width: 759.98px) {
+@media (max-width: 47.49875em) {
   /* phone panel: sections folded by default, the chevron beside the page link
      unfolds them (owner 2026-12-06). Without JS they stay listed. */
   .nav__menu .nav__links > .nav__item--sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
@@ -446,13 +458,13 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
    again when the labels are translated.
 
    Every rule here repeats a rule of the three phone blocks above
-   (max-width: 759.98px) under .nav:has(.nav__langs): change them together.
+   (max-width: 47.49875em) under .nav:has(.nav__langs): change them together.
    The longer selectors also keep the wide dropdown's hover rules out of the
    panel. The line at the end is not in the phone blocks; it undoes a
    wide-bar rule that reaches this range. The bar without the language button
    is not touched: its burger ends at 760px as before.
    SiteNav.tsx (WIDE_LANGS) closes an open panel at the same width. */
-@media (min-width: 760px) and (max-width: 899.98px) {
+@media (min-width: 47.5em) and (max-width: 56.24875em) {
   /* burger and floating panel */
   .nav:has(.nav__langs) { --nav-ctl: 44px; }
   .nav:has(.nav__langs) .nav__bar { position: relative; }
@@ -555,5 +567,8 @@ a.lang__opt:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px
   html:not(.js) .nav:has(.nav__langs) .nav__menu .nav__sub { display: block; }
 
   /* not in the phone blocks: a wide-bar rule that reaches this range, undone */
-  .nav:has(.nav__langs) .nav__menu .nav__item--sub:not([data-sub-open="true"]) > .nav__sub-toggle::after { margin-top: -.2em; transform: rotate(45deg); }   /* the dropdown's chevron turns under the pointer (min-width: 760px) */
+  .nav:has(.nav__langs) .nav__menu .nav__item--sub:not([data-sub-open="true"]) > .nav__sub-toggle::after { margin-top: -.2em; transform: rotate(45deg); }   /* the dropdown's chevron turns under the pointer (min-width: 47.5em) */
 }
+
+/* nothing to press on paper (2026-12-28) */
+@media print { .nav { display: none; } }

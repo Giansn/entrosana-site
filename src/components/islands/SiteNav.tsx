@@ -32,8 +32,8 @@ interface Props {
   text: NavText;
 }
 
-const WIDE = "(min-width: 760px)";         // live breakpoint
-const WIDE_LANGS = "(min-width: 900px)";   // with the language button in the bar; nav.css must name the same width
+const WIDE = "(min-width: 47.5em)";         // 760px with letters of 16px; em follows the letter size set in the browser
+const WIDE_LANGS = "(min-width: 56.25em)";  // 900px, with the language button in the bar; nav.css must name the same widths
 
 export default function SiteNav({ home, homeCurrent, links, cta, languages, pageLang, text }: Props) {
   const [open, setOpen] = useState(false);

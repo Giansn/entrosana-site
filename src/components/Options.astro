@@ -41,6 +41,7 @@ const columns = ["example", "build", "not"] as const;
   .opt dt { font-weight: 700; color: var(--ink); }
   .opt dd { color: var(--ink-2); }
   @media (max-width: 639.98px) { .opt dl > div:not(:last-child) dt::after { content: ":"; } }
+  @media (max-width: 19.98em) { .opt__name { flex-wrap: wrap; } }   /* larger letters on a phone (see LARGER LETTERS in global.css) */
   @media (min-width: 640px) {
     .opt .opt__cols { display: grid; grid-template-columns: 1.15fr 1.5fr .9fr; gap: 2rem; }
     .opt dt, .opt__head {
