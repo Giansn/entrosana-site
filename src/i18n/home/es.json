@@ -38,7 +38,7 @@
   "trust.data.body": "En nuestra consultoría, los datos personales permanecen con usted. Lo que guarda la plataforma está en Suiza, con una copia de seguridad cifrada en EE. UU. El correo que nos envía puede llegar a otros proveedores; la política de privacidad nombra a cada uno.",
   "trust.data.link": "Ver la política de privacidad",
   "trust.people.title": "Quién está detrás",
-  "trust.people.body": "entrosana fue fundada por Gianluca Kühne y tiene su sede en Belp, cerca de Berna. Quiere convertirse en una organización sin fines de lucro cuando su base financiera esté establecida.",
+  "trust.people.body_html": "entrosana fue fundada por <a href=\"{portfolio}\">Gianluca Kühne</a> y tiene su sede en Belp, cerca de Berna. Quiere convertirse en una organización sin fines de lucro cuando su base financiera esté establecida.",
   "trust.people.link": "Contáctenos",
   "trust.open.title": "Sin depender de nosotros",
   "trust.open.body": "El software que desarrollamos para usted es de código abierto. Puede operarlo por su cuenta o pedir a otra persona que lo mantenga.",

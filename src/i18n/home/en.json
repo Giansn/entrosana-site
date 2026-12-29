@@ -38,7 +38,7 @@
   "trust.data.body": "In our consulting, personal data stays with you. What the platform stores is in Switzerland, with an encrypted backup in the USA. Mail to us can reach further providers; the privacy page names each one.",
   "trust.data.link": "Read the privacy page",
   "trust.people.title": "Who is behind it",
-  "trust.people.body": "entrosana was founded by Gianluca Kühne and is based in Belp, near Bern. It intends to become a non-profit organisation once its financial base is established.",
+  "trust.people.body_html": "entrosana was founded by <a href=\"{portfolio}\">Gianluca Kühne</a> and is based in Belp, near Bern. It intends to become a non-profit organisation once its financial base is established.",
   "trust.people.link": "Get in touch",
   "trust.open.title": "Not tied to us",
   "trust.open.body": "The software we build for you is open source. You can run it yourself, or ask someone else to look after it.",

@@ -19,6 +19,9 @@ const hub = appLink(ext.hub, lang);
 // Address as in the imprint (src/legal/imprint.en.html); no phone number,
 // because the imprint names none. sameAs: the two source repositories
 // /technology/ links to. Change the imprint, change this.
+// The founder's portfolio: the name in the trust card links to it, and the JSON-LD names it,
+// so a search for the name connects both sites.
+const PORTFOLIO = "https://kuehne.entrosana.com/";
 const site = Astro.site!;
 const org = {
   "@type": "Organization",
@@ -35,6 +38,7 @@ const org = {
     addressCountry: "CH",
   },
   sameAs: [ext.hubSource, ext.toolsSource],
+  founder: { "@type": "Person", name: "Gianluca Kühne", url: PORTFOLIO },
 };
 const website = {
   "@type": "WebSite",
@@ -150,7 +154,9 @@ const trust = [
         {trust.map((x) => (
           <article class="card">
             <div class="card__head"><h3>{t(`trust.${x.k}.title`)}</h3></div>
-            <p>{t(`trust.${x.k}.body`)}</p>
+            {x.k === "people"
+              ? <p set:html={t("trust.people.body_html", { portfolio: PORTFOLIO })} />
+              : <p>{t(`trust.${x.k}.body` as "trust.pilot.body")}</p>}
             {x.href && <a class="link" href={x.href}>{t(`trust.${x.k}.link` as "trust.pilot.link")}</a>}
           </article>
         ))}

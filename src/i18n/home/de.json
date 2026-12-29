@@ -38,7 +38,7 @@
   "trust.data.body": "In unserer Beratung bleiben Personendaten bei euch. Was die Plattform speichert, liegt in der Schweiz, eine verschlüsselte Sicherung in den USA. Mail an uns kann zu weiteren Anbietern gelangen; die Datenschutzerklärung nennt jeden.",
   "trust.data.link": "Datenschutzerklärung lesen",
   "trust.people.title": "Wer dahintersteht",
-  "trust.people.body": "entrosana wurde von Gianluca Kühne gegründet und hat seinen Sitz in Belp bei Bern. Sobald die finanzielle Grundlage aufgebaut ist, will entrosana eine Non-Profit-Organisation werden.",
+  "trust.people.body_html": "entrosana wurde von <a href=\"{portfolio}\">Gianluca Kühne</a> gegründet und hat seinen Sitz in Belp bei Bern. Sobald die finanzielle Grundlage aufgebaut ist, will entrosana eine Non-Profit-Organisation werden.",
   "trust.people.link": "Kontakt aufnehmen",
   "trust.open.title": "Nicht an uns gebunden",
   "trust.open.body": "Die Software, die wir für euch bauen, ist Open Source. Ihr könnt sie selbst betreiben oder jemand anderen bitten, sie zu betreuen.",
