@@ -15,7 +15,7 @@
   "options.hosting.tag": "con Proxmox",
   "options.hosting.example": "Quiere tener sus archivos y su calendario en una máquina que usted controle.",
   "options.hosting.build": "Un servidor en su edificio o con un proveedor de su elección. Cada servicio funciona por separado y tiene copias de seguridad. Las contraseñas son suyas.",
-  "options.hosting.not": "nadie puede ocuparse de un servidor.",
+  "options.hosting.not": "no hay una conexión a internet estable.",
   "options.web": "Aplicación web",
   "options.web.tag": "en el navegador",
   "options.web.example": "Las ausencias le llegan por teléfono, por correo electrónico y en papel.",

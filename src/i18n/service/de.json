@@ -15,7 +15,7 @@
   "options.hosting.tag": "mit Proxmox",
   "options.hosting.example": "Eure Dateien und euer Kalender sollen auf einem Rechner liegen, über den ihr bestimmt.",
   "options.hosting.build": "Ein Server in eurem Gebäude oder bei einem Anbieter eurer Wahl. Jeder Dienst läuft für sich, und von jedem gibt es Sicherungskopien. Die Passwörter gehören euch.",
-  "options.hosting.not": "niemand einen Server betreuen kann.",
+  "options.hosting.not": "keine stabile Internetverbindung besteht.",
   "options.web": "Web-App",
   "options.web.tag": "im Browser",
   "options.web.example": "Absenzen werden euch per Telefon, per E-Mail und auf Papier gemeldet.",
