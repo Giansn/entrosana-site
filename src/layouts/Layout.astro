@@ -40,7 +40,7 @@ const canonical = new URL(Astro.url.pathname.replace(import.meta.env.BASE_URL.re
 const contentVersion = async (file: string) =>
   Buffer.from(await crypto.subtle.digest("SHA-256", readFileSync(file))).toString("hex").slice(0, 8);
 const ogFile = `public/og.${lang}.png`;
-const ogPath = lang !== "en" && existsSync(ogFile) ? `/og.${lang}.png?v=${await contentVersion(ogFile)}` : "/og.png?v=3";
+const ogPath = lang !== "en" && existsSync(ogFile) ? `/og.${lang}.png?v=${await contentVersion(ogFile)}` : `/og.png?v=${await contentVersion("public/og.png")}`;
 const ogImage = new URL(ogPath, Astro.site);
 // Project-page previews (GitHub Pages under /entrosana-site/) stay out of
 // search results; the canonical origin is indexable.
