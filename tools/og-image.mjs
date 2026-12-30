@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Link preview image for one language: public/og.<lang>.png, 1200×630, drawn
-// like public/og.png (the English one, which stays as it is) from the texts
+// Link preview image for one language: public/og.<lang>.png (English: --out public/og.png), 1200×630, drawn
+// the same way in every language, centred, from the texts
 // og.tagline and og.residency in src/i18n/ui/<lang>.json. The layout picks the
 // file up by itself once it exists.
 //
@@ -30,6 +30,16 @@ const mark = readFileSync(join(root, "src/lib/mark.ts"), "utf8");
 const paths = [...mark.matchAll(/"(M[^"]+)"/g)].map((m) => `<path fill="currentColor" d="${m[1]}"/>`).join("");
 const font = (f) => `data:font/woff2;base64,${readFileSync(f).toString("base64")}`;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+// the residency line on two lines of about equal length, split between two items, so no dot hangs at the break
+const resLines = (t) => {
+  const it = t.split(" · ");
+  let best = 1, diff = Infinity;
+  for (let i = 1; i < it.length; i++) {
+    const d = Math.abs(it.slice(0, i).join(" · ").length - it.slice(i).join(" · ").length);
+    if (d < diff) { diff = d; best = i; }
+  }
+  return it.length < 2 ? [t] : [it.slice(0, best).join(" · "), it.slice(best).join(" · ")];
+};
 const page = `<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>
 @font-face { font-family: Inc; src: url(${font(join(root, "src/fonts/inconsolata-latin.woff2"))}); }
 @font-face { font-family: Inc; src: url(${font(join(root, "src/fonts/inconsolata-latin-ext.woff2"))}); unicode-range: U+0100-024F, U+1E00-1EFF; }
@@ -37,17 +47,18 @@ const page = `<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>
 @font-face { font-family: Car; src: url(${font(join(root, "node_modules/@fontsource/carlito/files/carlito-latin-ext-400-normal.woff2"))}); unicode-range: U+0100-024F, U+1E00-1EFF; }
 html, body { margin: 0; width: 1200px; height: 630px; }
 body { background: radial-gradient(120% 90% at 85% 0%, #1f2d33 0%, #1b1e24 60%); color: #E9EBE7; position: relative; overflow: hidden; }
-.brand { position: absolute; left: 112px; top: 152px; display: flex; align-items: center; gap: 50px; color: #2BD4E8; font: 400 88px/1 Inc, monospace; }
-.brand svg { width: 90px; height: 90px; }
-.rule { position: absolute; left: 96px; right: 96px; top: 301px; height: 2px; background: linear-gradient(90deg, transparent, rgba(43,212,232,.55) 12%, rgba(43,212,232,.55) 88%, transparent); }
-/* tagline and residency line in flow, so a longer translation pushes the line down instead of overlapping */
-.text { position: absolute; left: 96px; top: 336px; display: flex; flex-direction: column; gap: 28px; }
-.tag { max-width: 560px; font: 400 40px/1.22 Car, sans-serif; color: #F2F3F1; }
-.res { font: 400 25px/1 Inc, monospace; letter-spacing: ${text("og.residency").length > 55 ? ".1em" : ".16em"}; text-transform: uppercase; color: #9298A3; }   /* a longer line in another language is set tighter, so it ends with the rule above it */
+/* everything centred: WhatsApp and other apps show a centred square crop (about 630×630) of the image,
+   so the mark and the name have to sit in the middle third; Telegram and others show the whole width */
+.wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.brand { display: flex; align-items: center; gap: 36px; color: #2BD4E8; font: 400 88px/1 Inc, monospace; }
+.brand svg { width: 84px; height: 84px; }
+.rule { width: 1008px; height: 2px; margin: 52px 0 40px; background: linear-gradient(90deg, transparent, rgba(43,212,232,.55) 12%, rgba(43,212,232,.55) 88%, transparent); }
+.tag { max-width: 600px; font: 400 40px/1.22 Car, sans-serif; color: #F2F3F1; }
+.res { margin-top: 24px; max-width: 600px; font: 400 23px/1.6 Inc, monospace; letter-spacing: ${text("og.residency").length > 55 ? ".08em" : ".14em"}; text-transform: uppercase; color: #9298A3; }   /* two lines (resLines), so it stays inside the centred square */
 </style><body>
-<div class="brand"><svg viewBox="0 0 100 100">${paths}</svg><span>entrosana</span></div>
+<div class="wrap"><div class="brand"><svg viewBox="0 0 100 100">${paths}</svg><span>entrosana</span></div>
 <div class="rule"></div>
-<div class="text"><div class="tag">${esc(text("og.tagline"))}</div><div class="res">${esc(text("og.residency"))}</div></div>
+<div class="tag">${esc(text("og.tagline"))}</div><div class="res">${resLines(text("og.residency")).map(esc).join("<br>")}</div></div>
 </body></html>`;
 
 const prof = mkdtempSync(join(tmpdir(), "og-"));
